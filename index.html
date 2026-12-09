@@ -136,7 +136,7 @@ textarea{min-height:92px;resize:vertical}
 </head>
 <body>
 <header>
-  <div class="brand"><b>AI <span>Replaces</span> PPT</b><button class="cta" data-go="5" data-track="top-join">Join the waitlist</button></div>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><button class="cta" data-go="5" data-track="top-join">Get a free seat</button></div>
   <nav class="syl" id="syl" aria-label="Page outline">
     <button class="st" data-go="1"><i>1</i><span>The dusty deck</span></button>
     <button class="st" data-go="2"><i>2</i><span>Attachment → link</span></button>
@@ -217,14 +217,15 @@ textarea{min-height:92px;resize:vertical}
   <div class="two">
     <div class="panel">
       <div class="eye">Step 5 · Join</div>
-      <h3 style="margin-top:6px">Get early access to the online course</h3>
-      <p class="small" style="margin-top:6px">One email when it launches, plus a free starter template. No spam.</p>
+      <h3 style="margin-top:6px">Free for the first 99 learners</h3>
+      <p class="small" style="margin-top:6px">Sign up and open the English course handout right away. Video lessons are added as they are released. The skill pack ($9.99) is sold separately and opens soon.</p>
+      <p class="small hl" id="seats" style="margin-top:4px;font-weight:800" hidden></p>
       <p class="small" style="margin-top:4px;opacity:.85">🔒 We only use your email to tell you about the course. Unsubscribe anytime — just reply "unsubscribe".</p>
       <form id="fEmail" novalidate>
         <label for="em">Your email</label>
         <input id="em" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="120">
         <input class="hp" id="hp1" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="big-btn" type="submit" data-track="join-submit" style="margin-top:4px">Join the waitlist →</button>
+        <button class="big-btn" type="submit" data-track="join-submit" style="margin-top:4px">Get my free seat →</button>
         <div class="msg" id="m1" role="status"></div>
       </form>
     </div>
@@ -281,6 +282,9 @@ const det=document.getElementById("detail");
 document.querySelectorAll(".node").forEach((n,i)=>n.onclick=()=>{document.querySelectorAll(".node").forEach(x=>x.classList.remove("on"));n.classList.add("on");det.innerHTML=n.dataset.d;track("click","flow-"+(i+1));});
 /* S3 */
 document.querySelectorAll(".fc").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("on")));
+/* free seats: a number is shown only when the backend reports one */
+function seats(r){const el=document.getElementById("seats");if(r&&typeof r.left==="number"){el.hidden=false;el.textContent=r.left>0?r.left+" of 99 free seats left":"All 99 free seats are taken";}}
+if(ok)fetch(API+"?t=seats").then(r=>r.json()).then(seats).catch(()=>{});
 /* forms */
 const re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 document.getElementById("fEmail").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("m1"),v=document.getElementById("em").value.trim();
@@ -288,7 +292,7 @@ document.getElementById("fEmail").onsubmit=async e=>{e.preventDefault();const m=
   if(!ok){m.className="msg err";m.textContent="Sign-up isn't connected yet.";return;}
   m.className="msg";m.textContent="Saving…";
   try{const r=await post({t:"email",email:v,src:location.hash||"#1",hp:document.getElementById("hp1").value});
-    if(r.ok){m.className="msg ok";m.textContent="You're on the list. Talk soon! 🎉";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong, please try again.";}}
+    if(r.ok){m.className="msg ok";if(r.full){m.textContent="The 99 free seats are taken. You're on the list for the skill pack.";}else{m.innerHTML='You\'re in 🎉 <a href="handout.html">Open your handout →</a>';}e.target.reset();seats(r);}else{m.className="msg err";m.textContent=r.error||"Something went wrong, please try again.";}}
   catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
 document.getElementById("fQ").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("m2"),t=document.getElementById("qt").value.trim(),em=document.getElementById("qe").value.trim();
   if(t.length<3){m.className="msg err";m.textContent="Write a few words first.";return;}

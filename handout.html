@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Replaces PPT — Course handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+/* Handout v0.1 (2026-12-10): Line 1 of 7 published. Same stage as the landing page: ink-black, lime + pink. */
+:root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.03) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.03) 47px 48px)}
+mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--c) 45%,transparent) 55%);color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--c)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:rgba(7,8,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(3vw,12px) 6px}
+.brand{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);align-items:center}
+.brand b{font:900 16px Inter;color:var(--ink);letter-spacing:-.02em}.brand b span{color:#c6ff3d}
+.brand a{font-size:13px}
+.st{display:flex;justify-content:space-between;gap:4px;margin-top:10px}
+.st button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;flex:1;font-size:12px;font-weight:600;color:var(--mut)}
+.st b{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#12141c;border:2px solid var(--lc);font:21px Anton,sans-serif;color:var(--lc);transition:transform .3s}
+.st button.on{color:var(--ink)}.st button.on b{background:var(--lc);color:#0b0d06;transform:rotate(-4deg) scale(1.08)}
+.st button:disabled{cursor:default;opacity:.45}.st button:disabled b{border-style:dashed}
+.l2{display:flex;align-items:center;margin:8px 0 2px;min-height:38px;overflow-x:auto}
+.l2 a{flex:none;display:flex;align-items:center;gap:8px;color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap;padding:4px}
+.l2 a i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);font:800 13px Inter;font-style:normal}
+.l2 a.on{color:var(--ink);font-weight:700}.l2 a.on i{background:var(--c);color:#0b0d06}
+.l2 .seg{width:24px;height:2px;background:var(--c);opacity:.5;flex:none}
+@media(max-width:700px){.st button span{display:none}.st b{width:34px;height:34px;font-size:17px}.l2 a span{display:none}.l2 a.on span{display:inline}}
+main{padding:clamp(16px,2.6vw,34px) max(3vw,12px) 80px;max-width:1280px;margin:0 auto}
+.page{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.eye{font:800 13px Inter;color:var(--pink);letter-spacing:.16em;text-transform:uppercase}
+h1{font:900 clamp(28px,4vw,50px)/1.05 Inter;letter-spacing:-.035em;margin:4px 0 8px;text-wrap:balance}
+.lead{font-size:18px;color:#cfd3de;margin:0 0 18px;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);gap:0;transition:grid-template-columns .45s ease,gap .45s}
+.stage.open{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:14px}
+.stage.open .flow{flex-direction:column;flex-wrap:nowrap}
+.node{flex:1 1 170px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:14px;background:var(--card);border:2px solid var(--line);transition:.25s;min-height:96px}
+.node:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.node em{font:22px Anton;font-style:normal;color:var(--c);line-height:1}
+.node strong{font-size:17px;line-height:1.3}
+.node.on{background:color-mix(in srgb,var(--c) 16%,#0b0d12);border-color:var(--c)}
+.arrow{flex:0 0 26px;align-self:center;height:3px;background:var(--c);position:relative;opacity:.75}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--c)}
+.stage.open .node{min-height:0;padding:10px 14px;flex:none}
+.stage.open .node strong{font-size:15px}
+.stage.open .arrow{display:none}
+.stage.open .flow{row-gap:8px}
+.side{overflow:hidden;opacity:0;transition:opacity .3s}
+.stage.open .side{opacity:1}
+.pan{padding:20px;border-radius:16px;background:rgba(18,21,29,.9);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.pan h2{margin:0 0 10px;font:900 24px/1.25 Inter;letter-spacing:-.02em}
+.blk{margin:0 0 12px}
+.blk b{display:inline-block;font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#0b0d06;background:var(--c);padding:2px 8px;border-radius:4px;margin-bottom:4px}
+.blk.try b{background:var(--pink);color:#fff}
+.blk p{font-size:17px}
+.prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prow button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.hint{margin-top:14px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.stage.open{grid-template-columns:1fr}.stage.open .flow{flex-direction:row;flex-wrap:wrap}.stage.open .node{flex:1 1 40%}.arrow{display:none}}
+.hook{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;perspective:900px}
+@media(max-width:760px){.hook{grid-template-columns:1fr}}
+.flip{position:relative;min-height:112px;border:0;padding:0;background:none;text-align:left}
+.flip>div{position:absolute;inset:0;padding:12px 14px;border-radius:12px;backface-visibility:hidden;transition:transform .6s;display:flex;flex-direction:column;gap:4px}
+.flip .f{background:var(--card);border:1px dashed var(--line)}
+.flip .b{background:color-mix(in srgb,var(--pink) 16%,#10131a);border:1px solid var(--pink);transform:rotateY(180deg)}
+.flip.on .f{transform:rotateY(-180deg)}.flip.on .b{transform:rotateY(0)}
+.flip small{font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.flip span{font-size:15px}
+.pager{display:flex;justify-content:space-between;margin-top:22px}
+.pager a{padding:10px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.soon{margin-top:22px;padding:12px 16px;border-radius:12px;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.1 · <a href="./">Back to the site</a></span></div>
+  <nav class="st" id="st" aria-label="Course outline"></nav>
+  <nav class="l2" id="l2" aria-label="Pages in this section"></nav>
+</header>
+<main id="main"></main>
+<script>
+{
+const L=[
+ {n:"Why",c:"#ff3d8b",subs:[
+  {t:"One proposal, from attachment to link",lead:"Start at the <mark>finish line</mark>: when they receive it, do they close it — or keep tapping?",
+   hook:["How many slides of your last deck did the other person really open?","A 50-slide attachment sitting in someone's inbox, growing dust and cobwebs."],
+   flow:[["Old way: a PPT attachment","You send a .pptx. They have to download it, and it only reads well on a laptop with the right app.","Write down the last deck you sent: who got it, and what did they reply?"],
+         ["They read it once and close it","An attachment has no next step. It ends when they close it, and you never learn where they stopped.",""],
+         ["New way: a web page","The same proposal rebuilt as a web page: one link, and every step can be tapped on a phone.","Open one of your decks on your phone. Then open this page on your phone. Compare the two."],
+         ["They tap, forward, come back","A page gets forwarded to the boss and the team, and every screen has its own link.",""]]},
+  {t:"One rule: everything becomes a web page",lead:"Decks, documents, handover notes — <mark>all of them as web pages</mark>. No more .doc or .ppt files.",
+   hook:["How many versions of the same file do you edit every week?","A desk stacked with final_REALLY_final_v12.pptx files, piled into a tower."],
+   flow:[["Decks","What you present on stage becomes a page you can click through.",""],
+         ["Documents","Reports, explainers and specs become pages with tabs.",""],
+         ["Handover notes","Handover notes become a page too, with a visible update log so everyone knows which version they are reading.",""],
+         ["All of it, one format","One format for everything: a single link, works on phone and laptop, interactive, and always up to date.","Pick one document of your own. That is the first one you will rebuild as a page in this course."]]},
+  {t:"Rules grow one at a time",lead:"You don't design the whole method up front. <mark>Each page you make adds one rule.</mark>",
+   hook:["Are your working rules written down anywhere — and do they get better over time?","A rulebook that grows one new page every day by itself, like a houseplant."],
+   flow:[["Bolder every time","Don't stop at one look. Each new page tries at least one technique the last one didn't have.",""],
+         ["Less scrolling, everywhere","What started as a rule for decks now applies to every page, tool and app: each view fits one screen.",""],
+         ["Make it memorable, make it save","Learning content has to stick in memory, and anything people type into a page has to be really saved.",""],
+         ["Start from the full data set","Collect the whole population from an official source first, then choose from it. If you get stuck, stop and check before going on.","Look at a list you work from. Is it everything, or just the few you happened to pick?"],
+         ["Update without overwriting","Updates never erase the old version, they leave an update log — and the page must work on both phone and laptop.",""]]}]},
+ {n:"Structure",c:"#36e2ff",subs:[]},
+ {n:"Less scrolling",c:"#22c55e",subs:[]},
+ {n:"Visuals",c:"#ff8a1f",subs:[]},
+ {n:"Learning",c:"#a855f7",subs:[]},
+ {n:"Principles",c:"#14b8a6",subs:[]},
+ {n:"Skills",c:"#facc15",subs:[]}
+];
+const P=[];L.forEach((l,li)=>l.subs.forEach((s,si)=>P.push({li,si,id:`p${li+1}-${si+1}`})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let cur=0,sel=-1;
+$("st").innerHTML=L.map((l,i)=>`<button data-i="${i}" style="--lc:${l.c}" ${l.subs.length?"":"disabled"} aria-label="${esc(l.n)}${l.subs.length?"":" (in preparation)"}"><b>${i+1}</b><span>${esc(l.n)}${l.subs.length?"":" · soon"}</span></button>`).join("");
+$("st").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)go(P.findIndex(p=>p.li==b.dataset.i))};
+function render(){const p=P[cur],l=L[p.li],s=l.subs[p.si];
+ document.documentElement.style.setProperty("--c",l.c);
+ [...$("st").children].forEach((b,i)=>b.classList.toggle("on",i===p.li));
+ $("l2").innerHTML=l.subs.map((x,i)=>`${i?'<span class="seg"></span>':""}<a href="#p${p.li+1}-${i+1}" class="${i===p.si?"on":""}"><i>${i+1}</i><span>${esc(x.t)}</span></a>`).join("");
+ const pv=P[cur-1],nx=P[cur+1];
+ $("main").innerHTML=`<section class="page"><div class="eye">Section ${p.li+1} · ${esc(l.n)} · page ${p.si+1} of ${l.subs.length}</div><h1>${esc(s.t)}</h1><p class="lead">${s.lead}</p>
+ <div class="stage" id="stage"><div class="flow">${s.flow.map((f,i)=>`${i?'<span class="arrow"></span>':""}<button class="node" data-n="${i}"><em>${i+1}</em><strong>${esc(f[0])}</strong></button>`).join("")}</div><div class="side" id="side"></div></div>
+ <p class="hint" id="hint">Tap any step to open its detail.</p>
+ <div class="hook">${[["Why this matters to you","Tap to flip",s.hook[0]],["A picture to remember it by","Tap to flip",s.hook[1]]].map(h=>`<button class="flip"><div class="f"><small>${h[0]}</small><span>${h[1]}</span></div><div class="b"><small>${h[0]}</small><span>${esc(h[2])}</span></div></button>`).join("")}</div>
+ <div class="pager">${pv?`<a href="#${pv.id}">← Previous</a>`:"<span></span>"}${nx?`<a href="#${nx.id}">Next →</a>`:"<span></span>"}</div>
+ ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 2 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
+ sel=-1;window.scrollTo(0,0)}
+function pick(i){const s=L[P[cur].li].subs[P[cur].si];const st=$("stage");
+ if(i===sel||i<0){sel=-1;st.classList.remove("open");$("side").innerHTML="";$("hint").style.display="";mark();return}
+ sel=i;const f=s.flow[i];st.classList.add("open");$("hint").style.display="none";
+ $("side").innerHTML=`<div class="pan"><div class="eye">Step ${i+1} of ${s.flow.length}</div><h2>${esc(f[0])}</h2><div class="blk"><b>The idea</b><p>${esc(f[1])}</p></div>${f[2]?`<div class="blk try"><b>Try it</b><p>${esc(f[2])}</p></div>`:""}<div class="prow"><button data-s="-1">← Previous step</button><button data-s="1">Next step →</button><button data-s="x">Close</button></div></div>`;mark()}
+function mark(){document.querySelectorAll(".node").forEach((n,i)=>n.classList.toggle("on",i===sel))}
+$("main").addEventListener("click",e=>{const n=e.target.closest(".node");if(n){pick(+n.dataset.n);return}
+ const b=e.target.closest("[data-s]");if(b){const len=L[P[cur].li].subs[P[cur].si].flow.length;if(b.dataset.s==="x")pick(-1);else pick((sel+ +b.dataset.s+len)%len);return}
+ const f=e.target.closest(".flip");if(f)f.classList.toggle("on")});
+function go(i){if(i>=0&&i<P.length)location.hash=P[i].id}
+function route(){const i=P.findIndex(p=>"#"+p.id===location.hash);cur=i<0?0:i;render()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel>=0)pick(-1);else if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
