@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Replaces PPT — Turn your slide decks into interactive web pages</title>
+<meta name="description" content="Stop sending PowerPoint attachments nobody opens. Learn to turn decks, reports and proposals into interactive web pages with AI — one link, works on any phone. Online course by Flow Chain Tech.">
+<meta property="og:title" content="AI Replaces PPT">
+<meta property="og:description" content="Turn slide decks into interactive web pages with AI. One link. Works on any phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI Replaces PPT","description":"Turn slide decks, reports and proposals into interactive web pages with AI.","provider":{"@type":"Organization","name":"Flow Chain Tech","sameAs":"https://flowchaintech.com"},"inLanguage":"en"}</script>
+<style>
+/* VOICE: confident, short, a little cheeky — talking to busy professionals tired of PPT
+   IDEA: a slide deck being "broken out of its frame" — each section is a slide that escaped into the web
+   PICTURE: dusty slide with cobwebs that turns into a live card; attachment-vs-link flow; flip cards
+   COLOUR/TYPE: ink-black stage, electric lime + hot pink accents; Anton numerals, Inter text */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--cy:#36e2ff;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.13),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.14),transparent 70%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.03) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.03) 47px 48px)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top syllabus */
+header{position:fixed;inset:0 0 auto 0;z-index:10;padding:12px clamp(12px,3vw,32px) 8px;background:linear-gradient(#07080cf2,#07080cd9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand b{font:900 18px Inter;letter-spacing:-.02em}.brand b span{color:var(--lime)}
+.brand .cta{padding:8px 16px;border-radius:99px;background:var(--lime);color:#0b0d06;font-weight:800;font-size:14px}
+.syl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.syl::before{content:"";position:absolute;left:4%;right:4%;top:19px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--lime),var(--cy));opacity:.35}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 2px;color:var(--mut);font-size:12.5px;font-weight:600;text-align:center;line-height:1.25}
+.st i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#12141c;border:2px solid var(--line);font:22px Anton;font-style:normal;color:var(--mut);transition:.35s}
+.st.on{color:var(--ink)}
+.st.on i{background:var(--lime);color:#0b0d06;border-color:var(--lime);box-shadow:0 0 0 6px rgba(198,255,61,.18),0 0 30px rgba(198,255,61,.6);transform:translateY(-2px) rotate(-4deg)}
+.st.done i{color:var(--lime);border-color:rgba(198,255,61,.5)}
+#slide{position:absolute;top:-6px;width:26px;height:18px;border-radius:3px;background:#fff;box-shadow:0 0 14px var(--pink);transition:left .6s cubic-bezier(.6,0,.3,1);pointer-events:none;margin-left:-13px}
+#slide::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:3px;background:var(--pink);box-shadow:0 5px 0 #bbb,0 9px 0 #ddd}
+@media(max-width:640px){.st span{font-size:10.5px}.st i{width:34px;height:34px;font-size:19px}.syl::before{top:16px}.brand .cta{display:none}}
+
+/* stage */
+main{position:fixed;inset:0;padding:150px clamp(14px,4vw,56px) 64px;overflow:hidden}
+section{position:absolute;inset:150px clamp(14px,4vw,56px) 64px;display:none;overflow:auto}
+section.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.eye{font:800 13px Inter;letter-spacing:.18em;color:var(--pink);text-transform:uppercase}
+h1,h2{font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(36px,6.2vw,78px)}
+h2{font-size:clamp(30px,4.4vw,56px)}
+.hl{color:var(--lime)}.pk{color:var(--pink)}
+.lead{margin-top:14px;font-size:clamp(16px,1.6vw,20px);color:#cfd3de;max-width:56ch}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,48px);align-items:center;height:100%}
+@media(max-width:860px){.two{grid-template-columns:1fr;height:auto;gap:22px}}
+footer{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px clamp(14px,4vw,56px);font-size:13px;color:var(--mut);border-top:1px solid var(--line);background:#07080ce6}
+.nav button{padding:6px 14px;border-radius:99px;border:1px solid var(--line);margin-left:6px}
+.nav button:hover{border-color:var(--lime)}
+
+/* S1 dusty slide */
+.deck{position:relative;aspect-ratio:16/10;max-height:52vh;margin:0 auto;width:100%;perspective:1200px}
+.dusty,.live{position:absolute;inset:0;border-radius:18px;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+.dusty{background:#c9c6bd;color:#5b5850;padding:7%;box-shadow:0 30px 80px #000a;filter:sepia(.35) contrast(.85);overflow:hidden}
+.dusty h3{font:700 clamp(16px,2vw,26px) Georgia,serif}
+.dusty .bul{margin-top:6%;display:grid;gap:10px}
+.dusty .bul div{height:12px;border-radius:6px;background:#9e9a90;width:var(--w)}
+.dusty .num{position:absolute;right:6%;bottom:6%;font:14px Georgia}
+.web{position:absolute;inset:0;pointer-events:none}
+.web svg{position:absolute;width:42%;opacity:.75}
+.spider{position:absolute;right:20%;top:0;width:2px;height:28%;background:#555;animation:dangle 3s ease-in-out infinite;transform-origin:top}
+.spider::after{content:"🕷";position:absolute;left:-9px;bottom:-14px;font-size:20px}
+@keyframes dangle{50%{height:36%}}
+.live{background:linear-gradient(150deg,#141826,#0c0f18);border:2px solid var(--lime);box-shadow:0 0 60px rgba(198,255,61,.35);padding:6%;opacity:0;transform:rotateY(-90deg);display:grid;grid-template-columns:repeat(3,1fr);gap:4%;align-content:center}
+.live div{border-radius:12px;padding:10%;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:clamp(11px,1.3vw,15px);animation:bob 2.4s ease-in-out infinite}
+.live div:nth-child(2){animation-delay:.3s;border-color:var(--pink)}.live div:nth-child(3){animation-delay:.6s;border-color:var(--cy)}
+.live div b{display:block;font:clamp(22px,3vw,40px) Anton;color:var(--lime)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.deck.flip .dusty{transform:rotateY(90deg) scale(.9);opacity:0}
+.deck.flip .live{transform:none;opacity:1}
+.big-btn{margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:16px;background:var(--lime);color:#0b0d06;font-weight:900;font-size:18px;box-shadow:0 10px 30px rgba(198,255,61,.3);transition:transform .2s}
+.big-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.ghost{margin-left:10px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);font-weight:700}
+
+/* S2 flow */
+.flow{display:flex;gap:0;align-items:stretch;margin-top:26px}
+.node{flex:1;padding:18px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:left;transition:.3s;position:relative}
+.node em{font:30px Anton;font-style:normal;color:var(--pink)}
+.node strong{display:block;font-size:17px;line-height:1.3;margin-top:6px}
+.node.good em{color:var(--lime)}
+.node.on{border-color:var(--lime);background:rgba(198,255,61,.08);transform:translateY(-4px)}
+.ar{flex:0 0 28px;align-self:center;height:3px;background:var(--mut);position:relative}
+.ar::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--mut)}
+.detail{margin-top:18px;min-height:110px;padding:20px 22px;border-radius:16px;border:1px dashed rgba(198,255,61,.45);background:rgba(10,12,18,.8);font-size:clamp(16px,1.5vw,19px)}
+.detail b{color:var(--lime)}
+@media(max-width:760px){.flow{flex-direction:column;gap:8px}.ar{display:none}}
+
+/* S3 flip cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;perspective:1000px}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.fc .b{font-size:12.5px;padding:12px}.fc .f strong{font-size:16px}}
+.fc{position:relative;height:clamp(150px,22vh,190px)}
+.fc>div{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;transition:transform .6s;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.fc .f{background:var(--card);border:1px solid var(--line)}
+.fc .f em{font:40px Anton;font-style:normal;color:var(--lime)}
+.fc .f strong{font-size:19px;line-height:1.2}
+.fc .f small{color:var(--mut);font-size:12px}
+.fc .b{background:linear-gradient(150deg,#ff3d8b,#7a1bff);transform:rotateY(180deg);font-size:15px;line-height:1.45}
+.fc .b strong{font-size:16px}
+.fc.on .f{transform:rotateY(-180deg)}.fc.on .b{transform:none}
+
+/* S4 proof */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.stat{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:clamp(48px,6vw,84px)/1 Anton;color:var(--lime)}
+.stat span{color:#cfd3de}
+.vs{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs div{padding:16px 18px;border-radius:16px;border:1px solid var(--line);font-size:15px}
+.vs .bad{background:rgba(255,61,139,.08);border-color:rgba(255,61,139,.4)}
+.vs .ok{background:rgba(198,255,61,.07);border-color:rgba(198,255,61,.4)}
+.vs h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:640px){.stats,.vs{grid-template-columns:1fr}}
+
+/* S5 join */
+form{display:grid;gap:12px;margin-top:20px;max-width:520px}
+label{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#10121a;color:var(--ink);font:inherit}
+input:focus,textarea:focus{border-color:var(--lime);outline:none}
+textarea{min-height:92px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:22px;font-weight:700}
+.msg.ok{color:var(--lime)}.msg.err{color:var(--pink)}
+.panel{padding:clamp(18px,3vw,30px);border-radius:22px;background:rgba(14,16,24,.85);border:1px solid var(--line)}
+.panel h3{font-size:22px;font-weight:900}
+.small{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><button class="cta" data-go="5" data-track="top-join">Join the waitlist</button></div>
+  <nav class="syl" id="syl" aria-label="Page outline">
+    <button class="st" data-go="1"><i>1</i><span>The dusty deck</span></button>
+    <button class="st" data-go="2"><i>2</i><span>Attachment → link</span></button>
+    <button class="st" data-go="3"><i>3</i><span>What you'll learn</span></button>
+    <button class="st" data-go="4"><i>4</i><span>This page is the proof</span></button>
+    <button class="st" data-go="5"><i>5</i><span>Join</span></button>
+    <div id="slide"></div>
+  </nav>
+</header>
+
+<main>
+<section id="p1" data-n="1">
+  <div class="two">
+    <div>
+      <div class="eye">For anyone who still sends .pptx</div>
+      <h1>Your 50-slide deck is <span class="pk">collecting dust.</span></h1>
+      <p class="lead">You spent a week on it. They opened slide 1, closed the attachment, and never came back. With AI, the same content becomes an <b class="hl">interactive web page</b>: one link, works on any phone, and people actually click through it.</p>
+      <button class="big-btn" id="flipBtn" data-track="hero-flip">⚡ Turn it into a web page</button><button class="ghost" data-go="2" data-track="hero-why">Why it works →</button>
+    </div>
+    <div class="deck" id="deck" aria-label="A dusty slide turning into a live web page">
+      <div class="dusty">
+        <h3>Q3 Strategic Alignment Overview</h3>
+        <div class="bul"><div style="--w:80%"></div><div style="--w:65%"></div><div style="--w:72%"></div><div style="--w:50%"></div></div>
+        <div class="num">Slide 1 of 50</div>
+        <div class="web"><svg viewBox="0 0 100 100" style="left:0;top:0"><g fill="none" stroke="#fff" stroke-width=".6"><path d="M0 0L60 60M0 0L80 20M0 0L20 80M0 0L45 75M0 0L75 45"/><path d="M15 3Q12 12 3 15M30 6Q25 24 6 30M45 9Q38 36 9 45M60 12Q50 50 12 60"/></g></svg><svg viewBox="0 0 100 100" style="right:0;bottom:0;transform:rotate(180deg)"><g fill="none" stroke="#fff" stroke-width=".6"><path d="M0 0L60 60M0 0L80 20M0 0L20 80"/><path d="M15 3Q12 12 3 15M30 6Q25 24 6 30M45 9Q38 36 9 45"/></g></svg></div>
+        <div class="spider"></div>
+      </div>
+      <div class="live"><div><b>01</b>Tap a step</div><div><b>02</b>See the detail</div><div><b>03</b>Share one link</div><div><b>✓</b>clear outline</div><div><b>📱</b>on a phone</div><div><b>∞</b>always up to date</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="p2" data-n="2">
+  <div class="eye">Step 2 · Why it works</div>
+  <h2>An attachment ends the conversation. <span class="hl">A link keeps it going.</span></h2>
+  <div class="flow" id="flow">
+    <button class="node" data-d="You email a .pptx. They need a laptop, a download and the right app. On a phone it's a squint-fest."><em>01</em><strong>Old way: PPT attachment</strong></button>
+    <div class="ar"></div>
+    <button class="node" data-d="No next step, no feedback. You never learn which slide they stopped on — so you can't follow up on what mattered."><em>02</em><strong>They read once and close it</strong></button>
+    <div class="ar"></div>
+    <button class="node good" data-d="Same content, rebuilt with AI as a web page: a clear outline on top, one idea per screen, tap a step to open its detail. <b>No coding background needed.</b>"><em>03</em><strong>New way: a web page</strong></button>
+    <div class="ar"></div>
+    <button class="node good" data-d="Every page has its own link, so it gets forwarded to the boss and the team. You update it once — everyone sees the latest version. <b>No more final_v12_REAL.pptx.</b>"><em>04</em><strong>They click, share, come back</strong></button>
+  </div>
+  <div class="detail" id="detail">👆 Tap any step to see what changes.</div>
+</section>
+
+<section id="p3" data-n="3">
+  <div class="eye">Step 3 · The online course</div>
+  <h2>Six skills. <span class="hl">Zero slide decks.</span></h2>
+  <p class="lead">Tap a card to flip it. Built from a 3-hour live workshop, now being remade as a self-paced online course.</p>
+  <div class="cards" id="cards">
+    <button class="fc" data-track="card-1"><div class="f"><em>01</em><strong>From attachment to link</strong><small>tap to flip</small></div><div class="b"><strong>Why web pages win</strong>Rebuild one real proposal as a page people can open on any phone and forward in one tap.</div></button>
+    <button class="fc" data-track="card-2"><div class="f"><em>02</em><strong>Structure people can see</strong><small>tap to flip</small></div><div class="b"><strong>Outline on top, flow inside</strong>A fixed outline so readers never get lost, and content as flowcharts instead of walls of text.</div></button>
+    <button class="fc" data-track="card-3"><div class="f"><em>03</em><strong>One screen, no scrolling</strong><small>tap to flip</small></div><div class="b"><strong>Four ways to kill long pages</strong>Tabs, one-question steps, page flips and side panels — every view fits one screen.</div></button>
+    <button class="fc" data-track="card-4"><div class="f"><em>04</em><strong>Visuals that don't look like AI</strong><small>tap to flip</small></div><div class="b"><strong>Bolder every time</strong>Take colours and type from your own topic, avoid the generic AI look, and add a signature character.</div></button>
+    <button class="fc" data-track="card-5"><div class="f"><em>05</em><strong>Make it stick</strong><small>tap to flip</small></div><div class="b"><strong>Meaning, emotion, absurdity</strong>The three conditions that make people remember — built in with flip cards and animation.</div></button>
+    <button class="fc" data-track="card-6"><div class="f"><em>06</em><strong>Publish for free</strong><small>tap to flip</small></div><div class="b"><strong>A real URL, no hosting bill</strong>Put your page online for free and collect sign-ups — exactly how this page was built.</div></button>
+  </div>
+</section>
+
+<section id="p4" data-n="4">
+  <div class="eye">Step 4 · Proof</div>
+  <h2>You're not reading a deck. <span class="hl">You're using one.</span></h2>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>PowerPoint files were used to make this page</span></div>
+    <div class="stat"><b>1</b><span>link — share it anywhere, it works on any phone</span></div>
+    <div class="stat"><b>$0</b><span>hosting cost: free URL, sign-ups saved to a free spreadsheet</span></div>
+  </div>
+  <div class="vs">
+    <div class="bad"><h4 class="pk">The deck</h4>Download → open app → pinch and zoom → close. Version 12 lives in someone's inbox forever.</div>
+    <div class="ok"><h4 class="hl">The page</h4>Tap → explore → forward. Fix a typo once and everyone sees it instantly.</div>
+  </div>
+  <p class="lead small" style="margin-top:14px">Made by Flow Chain Tech, a Taiwan team that spent 10+ years improving factories across Asia — and got tired of decks nobody read.</p>
+</section>
+
+<section id="p5" data-n="5">
+  <div class="two">
+    <div class="panel">
+      <div class="eye">Step 5 · Join</div>
+      <h3 style="margin-top:6px">Get early access to the online course</h3>
+      <p class="small" style="margin-top:6px">One email when it launches, plus a free starter template. No spam.</p>
+      <form id="fEmail" novalidate>
+        <label for="em">Your email</label>
+        <input id="em" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="120">
+        <input class="hp" id="hp1" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="big-btn" type="submit" data-track="join-submit" style="margin-top:4px">Join the waitlist →</button>
+        <div class="msg" id="m1" role="status"></div>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Which deck would you rebuild first?</h3>
+      <p class="small" style="margin-top:6px">Tell us — we read every answer and use them to shape the course.</p>
+      <form id="fQ" novalidate>
+        <label for="qt">Your answer or question</label>
+        <textarea id="qt" maxlength="1000" placeholder="e.g. Our monthly sales report — 40 slides nobody reads."></textarea>
+        <label for="qe">Email (optional, if you want a reply)</label>
+        <input id="qe" type="email" maxlength="120" placeholder="you@company.com">
+        <input class="hp" id="hp2" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="big-btn" type="submit" data-track="question-submit" style="background:var(--pink);color:#fff">Send →</button>
+        <div class="msg" id="m2" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© Flow Chain Tech · ai-replaces-ppt</span><span class="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></footer>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbyKA7urw59GY33s1OH4E657v3iYyQQYHKfA-7UdL6Ev8YyTStZFV_JnL_qtG8q1ZM6P/exec";
+const ok=API.startsWith("https://");
+let q=[],cur=0;
+function flush(){if(!ok||!q.length)return;const items=q.splice(0,30);
+  fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"batch",items})}).catch(()=>{});}
+function track(k,n){q.push({k,n});if(q.length>=20)flush();}
+setInterval(flush,15000);
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
+async function post(obj){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)});return r.json();}
+
+/* navigation */
+const secs=[...document.querySelectorAll("section")],sts=[...document.querySelectorAll(".st")],slide=document.getElementById("slide");
+function go(n,push=true){n=Math.max(1,Math.min(5,n));if(n===cur)return;cur=n;
+  secs.forEach(s=>s.classList.toggle("on",+s.dataset.n===n));
+  sts.forEach((s,i)=>{s.classList.toggle("on",i+1===n);s.classList.toggle("done",i+1<n);});
+  const b=sts[n-1];slide.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";
+  if(push)history.replaceState(null,"","#"+n);track("view","s"+n);}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(+g.dataset.go);
+  const t=e.target.closest("[data-track]");if(t)track("click",t.dataset.track);});
+document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);});
+addEventListener("resize",()=>{const b=sts[cur-1];if(b)slide.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";});
+go(+(location.hash||"#1").slice(1)||1,false);
+addEventListener("hashchange",()=>go(+location.hash.slice(1)||1,false));
+track("view","home");setTimeout(flush,1500);
+
+/* S1 */
+document.getElementById("flipBtn").onclick=e=>{const d=document.getElementById("deck");d.classList.toggle("flip");e.currentTarget.textContent=d.classList.contains("flip")?"↺ Show the old deck":"⚡ Turn it into a web page";};
+/* S2 */
+const det=document.getElementById("detail");
+document.querySelectorAll(".node").forEach((n,i)=>n.onclick=()=>{document.querySelectorAll(".node").forEach(x=>x.classList.remove("on"));n.classList.add("on");det.innerHTML=n.dataset.d;track("click","flow-"+(i+1));});
+/* S3 */
+document.querySelectorAll(".fc").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("on")));
+/* forms */
+const re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+document.getElementById("fEmail").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("m1"),v=document.getElementById("em").value.trim();
+  if(!re.test(v)){m.className="msg err";m.textContent="Please enter a valid email.";return;}
+  if(!ok){m.className="msg err";m.textContent="Sign-up isn't connected yet.";return;}
+  m.className="msg";m.textContent="Saving…";
+  try{const r=await post({t:"email",email:v,src:location.hash||"#1",hp:document.getElementById("hp1").value});
+    if(r.ok){m.className="msg ok";m.textContent="You're on the list. Talk soon! 🎉";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong, please try again.";}}
+  catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
+document.getElementById("fQ").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("m2"),t=document.getElementById("qt").value.trim(),em=document.getElementById("qe").value.trim();
+  if(t.length<3){m.className="msg err";m.textContent="Write a few words first.";return;}
+  if(em&&!re.test(em)){m.className="msg err";m.textContent="That email doesn't look right.";return;}
+  if(!ok){m.className="msg err";m.textContent="Not connected yet.";return;}
+  m.className="msg";m.textContent="Sending…";
+  try{const r=await post({t:"question",text:t,email:em,hp:document.getElementById("hp2").value});
+    if(r.ok){m.className="msg ok";m.textContent="Got it — thank you!";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong.";}}
+  catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
+</script>
+</body>
+</html>
