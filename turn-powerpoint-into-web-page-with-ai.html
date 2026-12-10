@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to turn a PowerPoint into a web page with AI (5 steps)</title>
+<meta name="description" content="Paste your slide text into an AI chatbot, ask for one self-contained HTML page, and publish it to a free link. Here are the 5 steps, a prompt you can copy, and when a web page beats a .pptx.">
+<link rel="canonical" href="https://ai-replaces-ppt.github.io/turn-powerpoint-into-web-page-with-ai.html">
+<meta property="og:title" content="How to turn a PowerPoint into a web page with AI">
+<meta property="og:description" content="5 steps, one prompt to copy, and a free link at the end.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-replaces-ppt.github.io/turn-powerpoint-into-web-page-with-ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to turn a PowerPoint into a web page with AI","description":"Turn the content of a slide deck into one interactive web page using an AI chatbot, then publish it to a free link.","totalTime":"PT30M","step":[{"@type":"HowToStep","name":"Copy the text out of your deck","text":"Open the deck, switch to Outline View, and copy the titles and bullet text. Leave the layout behind."},{"@type":"HowToStep","name":"Decide the one thing the reader should do","text":"Write one sentence: who reads this, and what they should decide or do after reading."},{"@type":"HowToStep","name":"Ask the AI for one self-contained HTML page","text":"Paste the text and ask for a single HTML file with the outline fixed on top, one section on screen at a time, and no scrolling."},{"@type":"HowToStep","name":"Open it on your phone and fix what breaks","text":"Check that every section fits one screen, every button works, and every number matches your source."},{"@type":"HowToStep","name":"Publish it to a free link","text":"Put the HTML file on a free static host such as GitHub Pages and send the link instead of an attachment."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can AI convert a .pptx file directly into a web page?","acceptedAnswer":{"@type":"Answer","text":"Some AI tools accept a .pptx upload, but the result is usually better when you paste the text and let the AI redesign it for the web. A slide layout is built for a projector; a web page is built for a phone."}},{"@type":"Question","name":"Do I need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"No. You describe what you want in plain language and the AI writes the HTML. You only need to open the file, check it, and tell the AI what to change."}},{"@type":"Question","name":"Is this free?","acceptedAnswer":{"@type":"Answer","text":"It can be. Free tiers of AI chatbots can write a single HTML page, and static hosts such as GitHub Pages publish it at no cost. Longer or more complex pages may need a paid AI plan."}},{"@type":"Question","name":"When should I still use PowerPoint?","acceptedAnswer":{"@type":"Answer","text":"When you present live with a clicker, when the audience requires a .pptx file, or when the deck must be edited by colleagues who only use PowerPoint."}}]}</script>
+<style>
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:#07080cf2;border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:18px;letter-spacing:-.02em}header b span{color:var(--lime)}
+header a.cta,.cta{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,24px) 64px}
+.eye{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 18px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:44px 0 12px}
+p{margin:0 0 14px}
+.answer{border:1px solid var(--lime);border-radius:14px;padding:16px 18px;background:rgba(198,255,61,.07)}
+.answer b{color:var(--lime)}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 14px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--lime);color:#07080c;font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block;font-size:18px}
+pre{white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:14px 16px;font:14.5px/1.6 ui-monospace,Consolas,monospace;color:#e9ecf3;margin:10px 0 6px}
+.copy{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:700}
+td:first-child{font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details p{margin:10px 0 2px;color:#dfe3ec}
+.end{margin-top:44px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);text-align:center}
+.end p{color:var(--mut)}
+footer{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,24px) 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/" style="text-decoration:none;color:inherit"><b>AI <span>Replaces</span> PPT</b></a><a class="cta" href="/">Free for the first 99</a></header>
+<main>
+<div class="eye">Guide · 5 steps</div>
+<h1>How to turn a PowerPoint into a web page with AI</h1>
+<div class="answer"><p style="margin:0"><b>Short answer:</b> copy the text out of your deck, paste it into an AI chatbot, and ask for <b>one self-contained HTML page</b> with the outline on top and one section on screen at a time. Check it on your phone, then publish the file to a free static host and send the link instead of the attachment. A first version takes about half an hour.</p></div>
+
+<h2>The 5 steps</h2>
+<ol class="steps">
+<li><b>Copy the text, leave the layout</b>In PowerPoint, switch to Outline View and copy the titles and bullets. The slide layout was made for a projector. You are about to make something for a phone, so only the words come with you.</li>
+<li><b>Write the one thing the reader should do</b>One sentence: who reads this, and what should they decide or do afterwards? This sentence goes at the top of your prompt. Without it the AI gives you a prettier copy of the same deck.</li>
+<li><b>Ask for one self-contained HTML page</b>Paste the text and use the prompt below. "Self-contained" matters: styles and scripts in one file means you can open it by double-clicking and host it anywhere.</li>
+<li><b>Open it on your phone and fix what breaks</b>Check three things: every section fits one screen, every button does something, and every number matches your source. Tell the AI what is wrong in plain words and ask for the full file again.</li>
+<li><b>Publish to a free link</b>Upload the file to a free static host such as GitHub Pages and name it <code>index.html</code>. You now have a URL. Send that, not a 12 MB attachment.</li>
+</ol>
+
+<h2>A prompt you can copy</h2>
+<pre id="prompt">Turn the content below into ONE self-contained HTML page (CSS and JavaScript inside the same file).
+
+Reader: [who will read it]
+After reading, they should: [the one decision or action]
+
+Rules:
+- Put the full outline in a fixed bar at the top. Clicking an item switches the content in place.
+- Show one section at a time. Each section must fit one phone screen without scrolling.
+- Turn lists into something to tap: steps, tabs or cards that open one layer at a time.
+- Use colours and shapes taken from the topic itself. No stock gradients, no emoji icons.
+- Do not invent numbers, quotes or results. Use only what is in my content.
+
+Content:
+[paste the text from your slides here]</pre>
+<button class="copy" id="copy">Copy the prompt</button>
+
+<h2>Slide file or web page: which one, when?</h2>
+<div class="tw"><table>
+<tr><th></th><th>.pptx attachment</th><th>Web page link</th></tr>
+<tr><td>Opening it</td><td>Download, then open an app</td><td>One tap in any browser</td></tr>
+<tr><td>On a phone</td><td>Pinch and zoom</td><td>Built for the screen it is on</td></tr>
+<tr><td>Updating it</td><td>Send a new file, hope they delete the old one</td><td>Same link, new content</td></tr>
+<tr><td>Reader can interact</td><td>Only in presenter mode</td><td>Tap, filter, flip, fill in</td></tr>
+<tr><td>Best for</td><td>Live talks with a clicker</td><td>Anything people read on their own</td></tr>
+</table></div>
+
+<h2>Questions people ask</h2>
+<details><summary>Can AI convert a .pptx file directly into a web page?</summary><p>Some AI tools accept a .pptx upload, but the result is usually better when you paste the text and let the AI redesign it for the web. A slide layout is built for a projector; a web page is built for a phone.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>No. You describe what you want in plain language and the AI writes the HTML. You only need to open the file, check it, and tell the AI what to change.</p></details>
+<details><summary>Is this free?</summary><p>It can be. Free tiers of AI chatbots can write a single HTML page, and static hosts such as GitHub Pages publish it at no cost. Longer or more complex pages may need a paid AI plan.</p></details>
+<details><summary>When should I still use PowerPoint?</summary><p>When you present live with a clicker, when the audience requires a .pptx file, or when the deck must be edited by colleagues who only use PowerPoint.</p></details>
+
+<div class="end">
+<h2 style="margin-top:0">Want the full method?</h2>
+<p>The first 99 learners get the English handout and videos free. This page is itself made the way the course teaches.</p>
+<p><a class="cta" href="/">Claim a free seat</a></p>
+<p style="margin-top:14px"><a href="https://youtube.com/shorts/2lDaCySKFp0">Watch the 26-second version on YouTube</a></p>
+</div>
+</main>
+<footer>AI Replaces PPT · an online course by <a href="https://flowchaintech.com">Flow Chain Tech</a> · Updated 2026-12-10</footer>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+</body>
+</html>

@@ -14,3 +14,6 @@ The first 99 learners get the English course handout and the video lessons for f
 
 ## Who is behind it
 Flow Chain Tech (https://flowchaintech.com), a Taiwan team with 10+ years of factory process improvement across Asia.
+
+## Guides
+- [How to turn a PowerPoint into a web page with AI](https://ai-replaces-ppt.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
