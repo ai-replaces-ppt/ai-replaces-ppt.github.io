@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Handout v0.1 (2026-12-10): Line 1 of 7 published. Same stage as the landing page: ink-black, lime + pink. */
+/* Handout v0.2 (2026-12-10): Sections 1-2 of 7 published. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
 :root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -82,7 +82,7 @@ h1{font:900 clamp(28px,4vw,50px)/1.05 Inter;letter-spacing:-.035em;margin:4px 0 
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.1 · <a href="./">Back to the site</a></span></div>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.2 · <a href="./">Back to the site</a></span></div>
   <nav class="st" id="st" aria-label="Course outline"></nav>
   <nav class="l2" id="l2" aria-label="Pages in this section"></nav>
 </header>
@@ -110,7 +110,24 @@ const L=[
          ["Make it memorable, make it save","Learning content has to stick in memory, and anything people type into a page has to be really saved.",""],
          ["Start from the full data set","Collect the whole population from an official source first, then choose from it. If you get stuck, stop and check before going on.","Look at a list you work from. Is it everything, or just the few you happened to pick?"],
          ["Update without overwriting","Updates never erase the old version, they leave an update log — and the page must work on both phone and laptop.",""]]}]},
- {n:"Structure",c:"#36e2ff",subs:[]},
+ {n:"Structure",c:"#36e2ff",subs:[
+  {t:"Two outline bars on top",lead:"The top bar holds the sections, the second bar holds the pages. Content is drawn as a <mark>flowchart</mark>, and details appear only when you tap a step.",
+   hook:["A reader who doesn't know which page they are on gets lost.","A document with no outline bar is a subway with no route map: everyone running around the platform."],
+   flow:[["Main outline bar","The top bar: each section is a stop, like the numbered bar at the top of this handout.","Look up: which stop is this handout at right now?"],
+         ["Page bar","The second bar: the pages inside this section, numbered 1, 2, 3. Tap one to jump straight to it.",""],
+         ["Content as a flowchart","Draw the content as a structured flow wherever you can, so order and relationships show at a glance.","Take one paragraph from your own document and rewrite it as a 4-step flow."],
+         ["Tap a step, details open beside it","Don't lay out every detail up front. The detail for a step opens only when the reader taps that step.","The panel you are reading right now is this rule in action."]]},
+  {t:"Tap, and it changes in place",lead:"Every tap <mark>swaps the content in place</mark>, like turning a slide. No scrolling down.",
+   hook:["Scrolling to the bottom and back up to find something is where the time goes.","A web page three metres long that you need a mop to scroll through."],
+   flow:[["One tap","Tap the outline bar, tap a page number, or press the left and right arrow keys.",""],
+         ["Content swaps in place","The screen changes in the same spot, like turning a slide.","On a laptop, press the right arrow key now, then the left one to come back."],
+         ["No scrolling down","The reader's eyes never have to search. The title is always in the same place.",""]]},
+  {t:"Every page has its own link",lead:"One page, one address: <mark>easy to find, to pick up again, and to link to</mark>.",
+   hook:["How do you tell a colleague to look at the table on slide 23?","A document with a single address, and people on the phone shouting: down, further down, too far!"],
+   flow:[["One address per page","Add #p2-3 to the end of the address and it opens section 2, page 3 directly.","Copy the address of this page and send it to yourself. Open it: you land right here."],
+         ["Easy to find","Bookmark one page and open it directly next time.",""],
+         ["Easy to pick up again","Wherever you stopped last time, start from that page.",""],
+         ["Easy to link","A page in this document can link to a page in another document.",""]]}]},
  {n:"Less scrolling",c:"#22c55e",subs:[]},
  {n:"Visuals",c:"#ff8a1f",subs:[]},
  {n:"Learning",c:"#a855f7",subs:[]},
@@ -133,7 +150,7 @@ function render(){const p=P[cur],l=L[p.li],s=l.subs[p.si];
  <p class="hint" id="hint">Tap any step to open its detail.</p>
  <div class="hook">${[["Why this matters to you","Tap to flip",s.hook[0]],["A picture to remember it by","Tap to flip",s.hook[1]]].map(h=>`<button class="flip"><div class="f"><small>${h[0]}</small><span>${h[1]}</span></div><div class="b"><small>${h[0]}</small><span>${esc(h[2])}</span></div></button>`).join("")}</div>
  <div class="pager">${pv?`<a href="#${pv.id}">← Previous</a>`:"<span></span>"}${nx?`<a href="#${nx.id}">Next →</a>`:"<span></span>"}</div>
- ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 2 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
+ ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 3 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
  sel=-1;window.scrollTo(0,0)}
 function pick(i){const s=L[P[cur].li].subs[P[cur].si];const st=$("stage");
  if(i===sel||i<0){sel=-1;st.classList.remove("open");$("side").innerHTML="";$("hint").style.display="";mark();return}
