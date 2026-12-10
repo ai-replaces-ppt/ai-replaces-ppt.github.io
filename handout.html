@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Handout v0.2 (2026-12-10): Sections 1-2 of 7 published. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
+/* Handout v0.3 (2026-12-11): Sections 1-3 of 7 published. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
 :root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -128,7 +128,25 @@ const L=[
          ["Easy to find","Bookmark one page and open it directly next time.",""],
          ["Easy to pick up again","Wherever you stopped last time, start from that page.",""],
          ["Easy to link","A page in this document can link to a page in another document.",""]]}]},
- {n:"Less scrolling",c:"#22c55e",subs:[]},
+ {n:"Less scrolling",c:"#22c55e",subs:[
+  {t:"Every view fits one screen",lead:"If it doesn't fit, <mark>split it into pages</mark> instead of making people scroll down.",
+   hook:["After the second scroll, your reader starts thinking about something else.","A web page so long you need to take the elevator to reach the bottom."],
+   flow:[["List what this page says","Write everything this page has to say as a plain list.",""],
+         ["More than one screen?","Check it twice: one laptop screen, and one phone screen.","Open one of your own pages on your phone. How many swipes to reach the end?"],
+         ["Split it into pages","Whatever doesn't fit moves to the next numbered page.",""],
+         ["Check again","Every page should be readable in a single glance.",""]]},
+  {t:"Four moves that replace a long page",lead:"Use <mark>tabs, steps, page turns and a side panel</mark> to cut a long page short.",
+   hook:["A survey that shows 30 questions at once, or one at a time: which one do you finish?","A questionnaire so long that, printed out, it works as a roll of toilet paper."],
+   flow:[["Tabs in place","Different content switches in the same spot.",""],
+         ["Steps, one question at a time","Surveys and settings ask for one thing at a time.","Take a 10-field form you use and sketch it as one question per screen."],
+         ["Page turns","Left and right, like reading a book.",""],
+         ["Side panel","Details slide out from the side, and slide back when you are done.",""]]},
+  {t:"Open a detail, and the rest shrinks",lead:"Whichever one you tap, <mark>the others make room</mark>.",
+   hook:["A detail pop-up the size of a postage stamp: would you read it?","The lead actor walks on stage, and the rest of the cast refuses to leave the middle."],
+   flow:[["Everything side by side","At first, every item gets an equal share of the space.",""],
+         ["Tap one","The reader picks the one they want to see.",""],
+         ["The others shrink","The other items get narrower and move aside.","When you tapped this step, the flow on the left got narrower."],
+         ["The detail gets the room","The chosen detail has enough space to be explained properly.",""]]}]},
  {n:"Visuals",c:"#ff8a1f",subs:[]},
  {n:"Learning",c:"#a855f7",subs:[]},
  {n:"Principles",c:"#14b8a6",subs:[]},
