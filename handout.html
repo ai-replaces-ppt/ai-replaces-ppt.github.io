@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Handout v0.4 (2026-12-12): Sections 1-4 of 7 published. v0.3 (2026-12-11): Sections 1-3. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
+/* Handout v0.5 (2026-12-12): Sections 1-5 of 7 published. v0.4 (2026-12-12): Sections 1-4. v0.3 (2026-12-11): Sections 1-3. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
 :root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -82,7 +82,7 @@ h1{font:900 clamp(28px,4vw,50px)/1.05 Inter;letter-spacing:-.035em;margin:4px 0 
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.4 · <a href="./">Back to the site</a></span></div>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.5 · <a href="./">Back to the site</a></span></div>
   <nav class="st" id="st" aria-label="Course outline"></nav>
   <nav class="l2" id="l2" aria-label="Pages in this section"></nav>
 </header>
@@ -176,7 +176,31 @@ const L=[
          ["Animation, used sparingly","An animation library such as GSAP. Move only what needs to move.",""],
          ["Design to code","Turn a design mock-up into working page code.",""],
          ["Page to video","Turn a web presentation into a video you can post again elsewhere.",""]]}]},
- {n:"Learning",c:"#a855f7",subs:[]},
+ {n:"Learning",c:"#a855f7",subs:[
+  {t:"Three things that make it stick",lead:"To be remembered, a point needs <mark>meaning, emotion and a strange picture</mark>. The two flip cards under every page of this handout are exactly that.",
+   hook:["A week after your talk, how much of it can anyone still repeat?","A teacher writes the formula on the belly of a dancing penguin."],
+   flow:[["Give it meaning","Answer the reader's first question before anything else: what does this have to do with me, and why does it matter?",""],
+         ["Attach a strong feeling","Surprise, a laugh, a small worry. A point with a feeling attached is far easier to recall than a neutral one.",""],
+         ["Add a strange picture","An ordinary picture is forgotten. An odd one stays.","Pick one point you teach or present often. Write one absurd picture for it in a single sentence."],
+         ["Let them guess first","Flip cards and small animations make the reader think before the answer appears: think, then flip.","Flip the two cards below this page and notice which one you still remember tomorrow."]]},
+  {t:"The map is the table of contents",lead:"Don't build a separate contents page. Draw the structure once and make <mark>every block on it clickable</mark>.",
+   hook:["A contents page kept apart from the content means two things to update every time.","A book whose table of contents is printed in a different book."],
+   flow:[["Draw the whole structure","Put the whole course, report or proposal on one picture: the main parts and how they connect.",""],
+         ["Make every block clickable","Each block on the picture is an entrance, not a decoration.",""],
+         ["A click opens that topic","The reader goes straight to the page for that block. No scrolling, no searching.","Look at the numbered row at the top of this handout. That row is the map, and it is also the menu."],
+         ["Nothing extra to maintain","The map is the contents page, so there is one thing to keep up to date instead of two.","Sketch the map of your next document as five to seven blocks before you write any page."]]},
+  {t:"A different look for every topic",lead:"Give each topic <mark>its own setting</mark>, and keep the ones that worked.",
+   hook:["When every lesson looks the same, nobody can tell which one they are in today.","Every classroom painted the same grey, so students sit through the wrong class and never notice."],
+   flow:[["Topic A gets one setting","A page about a factory can look like a factory floor.",""],
+         ["Topic B gets another","A page about accounting can look like an office tower, floor by floor.",""],
+         ["Keep the good ones","When a layout works, save it as your own template, for example as a Tailwind page you can copy.","Name the setting for your next topic in three words, such as night market stall or airport departure board."],
+         ["Reuse it next time","A saved layout is the starting point for the next page on a similar topic, so you never begin from a blank screen.",""]]},
+  {t:"Two languages side by side",lead:"When a page needs two languages, show them <mark>together, not behind a switch</mark>.",
+   hook:["After you tap the language switch, can you still recall the sentence you just read?","A dictionary where the other language vanishes each time you turn the page."],
+   flow:[["First language","The language most of your readers use is the main line.",""],
+         ["Second language","The second language sits right beside it, or directly underneath on a phone.",""],
+         ["No switch","Both stay visible at the same time, so nobody has to hold a sentence in their head while the page reloads.",""],
+         ["Compare at a glance","Readers check a term in one look. This helps most with glossaries, product names and safety instructions.","Take five key terms from your page and set them out as pairs, one language beside the other."]]}]},
  {n:"Principles",c:"#14b8a6",subs:[]},
  {n:"Skills",c:"#facc15",subs:[]}
 ];
@@ -196,7 +220,7 @@ function render(){const p=P[cur],l=L[p.li],s=l.subs[p.si];
  <p class="hint" id="hint">Tap any step to open its detail.</p>
  <div class="hook">${[["Why this matters to you","Tap to flip",s.hook[0]],["A picture to remember it by","Tap to flip",s.hook[1]]].map(h=>`<button class="flip"><div class="f"><small>${h[0]}</small><span>${h[1]}</span></div><div class="b"><small>${h[0]}</small><span>${esc(h[2])}</span></div></button>`).join("")}</div>
  <div class="pager">${pv?`<a href="#${pv.id}">← Previous</a>`:"<span></span>"}${nx?`<a href="#${nx.id}">Next →</a>`:"<span></span>"}</div>
- ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 5 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
+ ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 6 and 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
  sel=-1;window.scrollTo(0,0)}
 function pick(i){const s=L[P[cur].li].subs[P[cur].si];const st=$("stage");
  if(i===sel||i<0){sel=-1;st.classList.remove("open");$("side").innerHTML="";$("hint").style.display="";mark();return}
