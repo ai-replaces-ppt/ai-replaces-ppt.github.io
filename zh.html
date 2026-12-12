@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Replaces PPT｜免訂閱用 0 元打造互動網頁簡報</title>
+<meta name="description" content="用免費的 AI 把簡報做成會動、可以點的網頁。每天一課，跟著提示一步一步做。Free AI tools, one guided lesson a day.">
+<link rel="canonical" href="https://ai-replaces-ppt.github.io/zh.html">
+<link rel="alternate" hreflang="en" href="https://ai-replaces-ppt.github.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ai-replaces-ppt.github.io/zh.html">
+<meta property="og:title" content="AI Replaces PPT｜免訂閱用 0 元打造互動網頁簡報">
+<meta property="og:description" content="每天一課，跟著提示用免費 AI 做出會動的網頁簡報。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-replaces-ppt.github.io/zh.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI Replaces PPT｜免訂閱用 0 元打造互動網頁簡報","description":"用免費的 AI 把簡報做成會動、可以點的網頁，每天一課的引導式學習。","provider":{"@type":"Organization","name":"Flow Chain Tech","sameAs":"https://flowchaintech.com"},"inLanguage":"zh-Hant"}</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-lime-600: oklch(64.8% 0.2 131.684);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-violet-300: oklch(81.1% 0.111 293.571);
+    --color-rose-300: oklch(81% 0.117 11.638);
+    --color-rose-400: oklch(71.2% 0.194 13.428);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-xl: 36rem;
+    --container-4xl: 56rem;
+    --container-7xl: 80rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-widest: 0.1em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-sm: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-bounce: bounce 1s infinite;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --color-lime: #c6ff3d;
+    --color-pink: #ff3d8b;
+    --color-ink: #07080c;
+    --color-cyan: #36e2ff;
+    --font-zh: "Noto Sans TC",system-ui,sans-serif;
+    --font-en: Inter,system-ui,sans-serif;
+    --font-hand: "LXGW WenKai TC",serif;
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .invisible {
+    visibility: hidden;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
+  .inset-y-0 {
+    inset-block: 0px;
+  }
+  .top-0\.5 {
+    top: calc(var(--spacing) * 0.5);
+  }
+  .top-\[18px\] {
+    top: 18px;
+  }
+  .-right-1 {
+    right: calc(var(--spacing) * -1);
+  }
+  .right-0\.5 {
+    right: calc(var(--spacing) * 0.5);
+  }
+  .right-6 {
+    right: calc(var(--spacing) * 6);
+  }
+  .-bottom-1 {
+    bottom: calc(var(--spacing) * -1);
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-6 {
+    left: calc(var(--spacing) * 6);
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .order-0 {
+    order: 0;
+  }
+  .order-1 {
+    order: 1;
+  }
+  .order-2 {
+    order: 2;
+  }
+  .order-3 {
+    order: 3;
+  }
+  .order-4 {
+    order: 4;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mr-1\.5 {
+    margin-right: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .ml-1 {
+    margin-left: var(--spacing);
+  }
+  .ml-auto {
+    margin-left: auto;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .inline-grid {
+    display: inline-grid;
+  }
+  .table {
+    display: table;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  .h-0\.5 {
+    height: calc(var(--spacing) * 0.5);
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
+  .h-36 {
+    height: calc(var(--spacing) * 36);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[92vh\] {
+    max-height: 92vh;
+  }
+  .min-h-0 {
+    min-height: 0px;
+  }
+  .min-h-\[62vh\] {
+    min-height: 62vh;
+  }
+  .min-h-\[120px\] {
+    min-height: 120px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+  .w-36 {
+    width: calc(var(--spacing) * 36);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
+  .max-w-7xl {
+    max-width: var(--container-7xl);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .flex-none {
+    flex: none;
+  }
+  .scale-110 {
+    --tw-scale-x: 110%;
+    --tw-scale-y: 110%;
+    --tw-scale-z: 110%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .-rotate-90 {
+    rotate: calc(90deg * -1);
+  }
+  .rotate-90 {
+    rotate: 90deg;
+  }
+  .animate-bounce {
+    animation: var(--animate-bounce);
+  }
+  .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .grid-cols-\[96px_1fr\] {
+    grid-template-columns: 96px 1fr;
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .place-items-center {
+    place-items: center;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-px {
+    gap: 1px;
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .gap-x-2 {
+    column-gap: calc(var(--spacing) * 2);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+  .self-end {
+    align-self: flex-end;
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-auto {
+    overflow: auto;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-sm {
+    border-radius: var(--radius-sm);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-white\/10 {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .border-white\/30 {
+    border-color: color-mix(in srgb, #fff 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+    }
+  }
+  .bg-\[\#0a0d14\] {
+    background-color: #0a0d14;
+  }
+  .bg-\[\#0d1a14\]\/95 {
+    background-color: color-mix(in oklab, #0d1a14 95%, transparent);
+  }
+  .bg-\[\#0d1117\] {
+    background-color: #0d1117;
+  }
+  .bg-\[\#ff0033\] {
+    background-color: #ff0033;
+  }
+  .bg-amber-300 {
+    background-color: var(--color-amber-300);
+  }
+  .bg-amber-400\/10 {
+    background-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-400) 10%, transparent);
+    }
+  }
+  .bg-amber-400\/30 {
+    background-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+    }
+  }
+  .bg-amber-400\/80 {
+    background-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-400) 80%, transparent);
+    }
+  }
+  .bg-black\/30 {
+    background-color: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+  .bg-black\/40 {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+  .bg-black\/45 {
+    background-color: color-mix(in srgb, #000 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
+    }
+  }
+  .bg-black\/70 {
+    background-color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
+    }
+  }
+  .bg-cyan {
+    background-color: var(--color-cyan);
+  }
+  .bg-cyan\/10 {
+    background-color: color-mix(in srgb, #36e2ff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan) 10%, transparent);
+    }
+  }
+  .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+  .bg-emerald-400\/15 {
+    background-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-400) 15%, transparent);
+    }
+  }
+  .bg-emerald-400\/20 {
+    background-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-400) 20%, transparent);
+    }
+  }
+  .bg-emerald-500\/15 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 15%, transparent);
+    }
+  }
+  .bg-emerald-950\/80 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 80%, transparent);
+    }
+  }
+  .bg-ink {
+    background-color: var(--color-ink);
+  }
+  .bg-lime {
+    background-color: var(--color-lime);
+  }
+  .bg-lime\/10 {
+    background-color: color-mix(in srgb, #c6ff3d 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime) 10%, transparent);
+    }
+  }
+  .bg-lime\/15 {
+    background-color: color-mix(in srgb, #c6ff3d 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime) 15%, transparent);
+    }
+  }
+  .bg-lime\/25 {
+    background-color: color-mix(in srgb, #c6ff3d 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime) 25%, transparent);
+    }
+  }
+  .bg-pink {
+    background-color: var(--color-pink);
+  }
+  .bg-pink\/10 {
+    background-color: color-mix(in srgb, #ff3d8b 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pink) 10%, transparent);
+    }
+  }
+  .bg-pink\/15 {
+    background-color: color-mix(in srgb, #ff3d8b 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pink) 15%, transparent);
+    }
+  }
+  .bg-rose-500\/30 {
+    background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 30%, transparent);
+    }
+  }
+  .bg-rose-500\/70 {
+    background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 70%, transparent);
+    }
+  }
+  .bg-slate-900\/80 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
+    }
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/5 {
+    background-color: color-mix(in srgb, #fff 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+  .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .bg-white\/20 {
+    background-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .bg-gradient-to-b {
+    --tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-lime {
+    --tw-gradient-from: var(--color-lime);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-lime\/20 {
+    --tw-gradient-from: color-mix(in srgb, #c6ff3d 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-lime) 20%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-lime\/25 {
+    --tw-gradient-from: color-mix(in srgb, #c6ff3d 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-lime) 25%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-pink\/10 {
+    --tw-gradient-via: color-mix(in srgb, #ff3d8b 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-via: color-mix(in oklab, var(--color-pink) 10%, transparent);
+    }
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-lime-600 {
+    --tw-gradient-to: var(--color-lime-600);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .fill-slate-400 {
+    fill: var(--color-slate-400);
+  }
+  .stroke-slate-400 {
+    stroke: var(--color-slate-400);
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .align-middle {
+    vertical-align: middle;
+  }
+  .font-en {
+    font-family: var(--font-en);
+  }
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+  .font-zh {
+    font-family: var(--font-zh);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[9px\] {
+    font-size: 9px;
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .text-\[13px\] {
+    font-size: 13px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-widest {
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
+  .text-\[\#ff6680\] {
+    color: #ff6680;
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-black {
+    color: var(--color-black);
+  }
+  .text-cyan {
+    color: var(--color-cyan);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-ink {
+    color: var(--color-ink);
+  }
+  .text-lime {
+    color: var(--color-lime);
+  }
+  .text-pink {
+    color: var(--color-pink);
+  }
+  .text-rose-300 {
+    color: var(--color-rose-300);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-violet-300 {
+    color: var(--color-violet-300);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .line-through {
+    text-decoration-line: line-through;
+  }
+  .no-underline {
+    text-decoration-line: none;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .accent-emerald-400 {
+    accent-color: var(--color-emerald-400);
+  }
+  .opacity-40 {
+    opacity: 40%;
+  }
+  .opacity-70 {
+    opacity: 70%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-1 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-4 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lime\/20 {
+    --tw-shadow-color: color-mix(in srgb, #c6ff3d 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-lime) 20%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .ring-amber-300\/40 {
+    --tw-ring-color: color-mix(in srgb, oklch(87.9% 0.169 91.605) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-amber-300) 40%, transparent);
+    }
+  }
+  .ring-black {
+    --tw-ring-color: var(--color-black);
+  }
+  .ring-cyan\/40 {
+    --tw-ring-color: color-mix(in srgb, #36e2ff 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-cyan) 40%, transparent);
+    }
+  }
+  .ring-emerald-300 {
+    --tw-ring-color: var(--color-emerald-300);
+  }
+  .ring-emerald-300\/40 {
+    --tw-ring-color: color-mix(in srgb, oklch(84.5% 0.143 164.978) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-emerald-300) 40%, transparent);
+    }
+  }
+  .ring-emerald-300\/50 {
+    --tw-ring-color: color-mix(in srgb, oklch(84.5% 0.143 164.978) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-emerald-300) 50%, transparent);
+    }
+  }
+  .ring-lime\/30 {
+    --tw-ring-color: color-mix(in srgb, #c6ff3d 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-lime) 30%, transparent);
+    }
+  }
+  .ring-lime\/40 {
+    --tw-ring-color: color-mix(in srgb, #c6ff3d 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
+    }
+  }
+  .ring-lime\/50 {
+    --tw-ring-color: color-mix(in srgb, #c6ff3d 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-lime) 50%, transparent);
+    }
+  }
+  .ring-lime\/60 {
+    --tw-ring-color: color-mix(in srgb, #c6ff3d 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-lime) 60%, transparent);
+    }
+  }
+  .ring-pink {
+    --tw-ring-color: var(--color-pink);
+  }
+  .ring-pink\/30 {
+    --tw-ring-color: color-mix(in srgb, #ff3d8b 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-pink) 30%, transparent);
+    }
+  }
+  .ring-pink\/50 {
+    --tw-ring-color: color-mix(in srgb, #ff3d8b 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-pink) 50%, transparent);
+    }
+  }
+  .ring-rose-400 {
+    --tw-ring-color: var(--color-rose-400);
+  }
+  .ring-white {
+    --tw-ring-color: var(--color-white);
+  }
+  .ring-white\/10 {
+    --tw-ring-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .ring-white\/15 {
+    --tw-ring-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+  .ring-white\/20 {
+    --tw-ring-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .ring-white\/30 {
+    --tw-ring-color: color-mix(in srgb, #fff 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+    }
+  }
+  .ring-white\/40 {
+    --tw-ring-color: color-mix(in srgb, #fff 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+  .drop-shadow {
+    --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
+    --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow( 0 1px 1px rgb(0 0 0 / 0.06));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-500 {
+    --tw-duration: 500ms;
+    transition-duration: 500ms;
+  }
+  .duration-1000 {
+    --tw-duration: 1000ms;
+    transition-duration: 1000ms;
+  }
+  @media (hover: hover) {
+    .hover\:bg-white\/5:hover {
+      background-color: color-mix(in srgb, #fff 5%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/5:hover {
+        background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+      }
+    }
+    .hover\:bg-white\/10:hover {
+      background-color: color-mix(in srgb, #fff 10%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/10:hover {
+        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+    .hover\:bg-white\/20:hover {
+      background-color: color-mix(in srgb, #fff 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/20:hover {
+        background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+      }
+    }
+    .hover\:ring-lime:hover {
+      --tw-ring-color: var(--color-lime);
+    }
+  }
+  @media (width >= 40rem) {
+    .sm\:inline {
+      display: inline;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-\[180px_1fr\] {
+      grid-template-columns: 180px 1fr;
+    }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:absolute {
+      position: absolute;
+    }
+    .md\:inset-x-0 {
+      inset-inline: 0px;
+    }
+    .md\:bottom-full {
+      bottom: 100%;
+    }
+    .md\:order-none {
+      order: 0;
+    }
+    .md\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .md\:mb-1\.5 {
+      margin-bottom: calc(var(--spacing) * 1.5);
+    }
+    .md\:block {
+      display: block;
+    }
+    .md\:grid {
+      display: grid;
+    }
+    .md\:inline {
+      display: inline;
+    }
+    .md\:h-screen {
+      height: 100vh;
+    }
+    .md\:max-h-\[58vh\] {
+      max-height: 58vh;
+    }
+    .md\:min-h-0 {
+      min-height: 0px;
+    }
+    .md\:w-16 {
+      width: calc(var(--spacing) * 16);
+    }
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .md\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .md\:grid-cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .md\:grid-cols-\[290px_minmax\(0\,1fr\)\] {
+      grid-template-columns: 290px minmax(0,1fr);
+    }
+    .md\:grid-rows-\[auto_minmax\(0\,1fr\)_auto\] {
+      grid-template-rows: auto minmax(0,1fr) auto;
+    }
+    .md\:overflow-auto {
+      overflow: auto;
+    }
+    .md\:overflow-hidden {
+      overflow: hidden;
+    }
+    .md\:border-r {
+      border-right-style: var(--tw-border-style);
+      border-right-width: 1px;
+    }
+    .md\:border-b-0 {
+      border-bottom-style: var(--tw-border-style);
+      border-bottom-width: 0px;
+    }
+    .md\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    .md\:text-4xl {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    .md\:text-xl {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+  }
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+
+/* VOICE: 給要做簡報的上班族、工廠主管：中文為主、英文小字並列，口語，一步只做一件事
+   IDEA: 「從 PPT 到網頁」的路線：6 章 19 節，每天一課，教練一步一步帶
+   COLOUR and TYPE: 墨黑 #07080c＋萊姆綠 #c6ff3d＋粉紅 #ff3d8b；Noto Sans TC、Inter、霞鶩文楷
+   LAYOUT: 5 區：區1 終點、區2 學習地圖、區3 成長日記、區4 今日課程（引導式）、區5 時事追蹤與影片文章 */
+body{background:#07080c radial-gradient(60% 50% at 85% 0%,rgba(198,255,61,.10),transparent 70%)}
+.glow{box-shadow:0 0 0 3px #ff3d8b,0 0 28px rgba(255,61,139,.55)}
+@keyframes pop{0%{transform:translateY(6px) scale(.8);opacity:0}100%{transform:none;opacity:1}}.pop{animation:pop .4s both}
+@keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}.grow-x{transform-origin:left;animation:gx .7s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="font-zh text-slate-100 text-sm min-h-screen md:h-screen md:overflow-hidden">
+<div id="app" class="max-w-7xl mx-auto p-2 flex flex-col gap-2 md:grid md:grid-cols-[290px_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)_auto] md:h-screen">
+ <button id="goal" class="order-0 relative overflow-hidden rounded-3xl px-4 py-2.5 flex items-center gap-3 text-left bg-gradient-to-br from-lime/25 via-pink/10 to-transparent ring-2 ring-lime/60"></button>
+ <section id="map" class="order-2 md:order-none rounded-3xl bg-black/30 ring-1 ring-white/10 px-2 py-1.5 flex flex-col"></section>
+ <aside id="diary" class="order-3 md:order-none rounded-3xl bg-black/30 ring-1 ring-white/10 p-3 md:overflow-auto"></aside>
+ <section id="stage" class="order-1 md:order-none relative min-h-[62vh] md:min-h-0 rounded-3xl ring-1 ring-lime/30 bg-[#0a0d14] flex flex-col px-4 py-3 overflow-hidden"></section>
+ <section id="news" class="order-4 md:order-none md:col-span-2 relative"></section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 三層：guest 訪客（不記進度、一天選一課）／member 登入 Google（記進度、每天開一課、送一個模板試用）／paid 付費（全部解鎖＋完整模板＋技能包）
+   上線前：登入改接 Google 登入、付費身分由後端確認；下面的 PREVIEW 切換只給創辦人預覽用 */
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let tier=LS.get('arptier')||'guest';
+const today=()=>new Date().toISOString().slice(0,10);
+let st={};if(tier!=='guest'){try{st=JSON.parse(LS.get('arpmap2')||'{}')}catch(e){}}
+const save=()=>{if(tier!=='guest')LS.set('arpmap2',JSON.stringify(st))};
+const SEATCAP=99;let SEATS=0;
+/* 後端：和英文首頁同一個 Apps Script（瀏覽、名額、報名） */
+const API="https://script.google.com/macros/s/AKfycbyKA7urw59GY33s1OH4E657v3iYyQQYHKfA-7UdL6Ev8YyTStZFV_JnL_qtG8q1ZM6P/exec";
+let nt=false,vid="";try{const q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem("arp_nt","1");if(/[?&]nt=0/.test(q))localStorage.removeItem("arp_nt");nt=localStorage.getItem("arp_nt")==="1"||navigator.webdriver===true;vid=localStorage.getItem("arp_vid")||"";if(!/^[a-z0-9]{6,16}$/.test(vid)){vid=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,"")||"v"+Date.now().toString(36);localStorage.setItem("arp_vid",vid)}}catch(_){}
+let TQ=[];function flush(){if(nt||!TQ.length)return;const items=TQ.splice(0,30);fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"batch",vid,items})}).catch(()=>{})}
+function track(k,n){if(nt)return;TQ.push({k,n});if(TQ.length>=20)flush()}
+setInterval(flush,15000);addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+function seatsFrom(r){if(r&&typeof r.left==="number"){SEATS=Math.max(0,SEATCAP-r.left);render()}}
+fetch(API+"?t=seats").then(r=>r.json()).then(seatsFrom).catch(()=>{});
+/* Google 登入：填入用戶端 ID 才會啟用（https://console.cloud.google.com → API 和服務 → 憑證） */
+const GCLIENT="";
+const PREVIEW=/[?&]preview=1/.test(location.search);
+let USER=null;try{USER=JSON.parse(LS.get('arpuser')||'null')}catch(e){}
+if(!PREVIEW&&tier==='paid')tier=USER?'member':'guest';
+if(!PREVIEW&&tier==='member'&&!USER)tier='guest';
+function onCred(resp){try{const b=resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const j=JSON.parse(decodeURIComponent(escape(atob(b))));USER={email:j.email,name:j.name||j.email,pic:j.picture||''};LS.set('arpuser',JSON.stringify(USER));tier='member';LS.set('arptier','member');if(!LS.get('arpjoin'))LS.set('arpjoin',today());try{st=JSON.parse(LS.get('arpmap2')||'{}')}catch(e){st={}}track('click','zh-login');plansOpen=true;render()}catch(e){}}
+function gsiRender(){const el=document.getElementById('gbtn');if(!el)return;if(!GCLIENT){el.innerHTML='<p class="text-xs text-amber-300">Google 登入還在設定中，很快開放。</p>';return}
+ if(!(window.google&&google.accounts&&google.accounts.id)){setTimeout(gsiRender,400);return}
+ if(!window._gsiInit){google.accounts.id.initialize({client_id:GCLIENT,callback:onCred});window._gsiInit=1}
+ google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:'zh-TW'})}
+const reEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const joinDays=()=>{const j=LS.get('arpjoin');if(!j)return 0;return Math.floor((Date.parse(today())-Date.parse(j))/864e5)};
+const guestPick=()=>{try{const g=JSON.parse(LS.get('arpguest')||'null');return g&&g.d===today()?g.i:null}catch(e){return null}};
+/* 這一天能不能看：回傳 null＝可以；否則回傳鎖住的原因 */
+function lockOf(i){if(tier==='paid')return null;
+ if(tier==='member')return i<=joinDays()?null:{t:'member',n:i-joinDays()};
+ const g=guestPick();return g===null||g===i?null:{t:'guest',g};}
+let plansOpen=false;
+const YT='https://www.youtube.com/@AIReplacesPPT';
+const SITE='https://ai-replaces-ppt.github.io/';
+const zn=n=>`<span class="inline-grid place-items-center h-5 px-2 mr-1.5 whitespace-nowrap flex-none rounded-full bg-pink text-white font-en font-black text-[11px] align-middle">區 ${n}</span>`;
+
+/* 6 章 19 節 */
+const CH=[
+ {k:1,zh:'免費 AI 工具',en:'Free AI tools',subs:['為什麼 AI 可以免費用','下載與登入防詐騙','我用過的三家']},
+ {k:2,zh:'請 AI 查資料',en:'Research with AI',subs:['你還在手動做 PPT 嗎','請 AI 生成 PPT','請 AI 生成網頁','比對耗時']},
+ {k:3,zh:'確認 AI 理解',en:'Check AI understood',subs:['生成圖片確認','簡報大綱','PPT 做不到的動畫']},
+ {k:4,zh:'寫成 Skill',en:'Turn it into a Skill',subs:['分別測試各家 AI','三個模板']},
+ {k:5,zh:'模擬發布',en:'Publish it',subs:['認識 GitHub','引導 AI 找資源','讓 AI 指導發布','分享網址']},
+ {k:6,zh:'找 IT（選修）',en:'Bring in IT (optional)',subs:['後端與隱私條款','網域與 App','SEO、AEO、GEO']}];
+const DAYS=[];CH.forEach(c=>c.subs.forEach((s,i)=>DAYS.push({ch:c.k,sec:c.k+'.'+(i+1),t:s})));
+/* 每一節對應的 YouTube Shorts 與官網文章 */
+const VID={'2lDaCySKFp0':'Stop emailing slide decks. Send a link instead.','dSLNPzxsLCU':'Stop making people scroll. One screen, tap to switch.','BfPgvD0FwWs':'"Go to slide 23"? Give every page its own link.','vaYP1DOk9i0':'Nobody reads bullet points. Turn them into tap cards','3_H6vjTAFsU':'Lost on slide 23? Put the agenda on top, tap to jump'};
+const ART={'why-ai-is-free.html':['Why you can use AI for free','待上傳'],'turn-powerpoint-into-web-page-with-ai.html':['How to turn a PowerPoint into a web page with AI',''],'share-powerpoint-as-link.html':['How to share a PowerPoint as a link',''],'link-to-specific-slide.html':['How to link to one specific slide',''],'make-powerpoint-readable-on-phone.html':['How to make a PowerPoint easy to read on a phone','']};
+const MEDIA={0:{a:['why-ai-is-free.html']},5:{a:['turn-powerpoint-into-web-page-with-ai.html']},8:{v:['3_H6vjTAFsU']},9:{v:['dSLNPzxsLCU','vaYP1DOk9i0']},15:{v:['2lDaCySKFp0','BfPgvD0FwWs'],a:['share-powerpoint-as-link.html','link-to-specific-slide.html']}};
+const EXTRA=['make-powerpoint-readable-on-phone.html']; /* 沒有直接對應的小節 */
+const artLink=f=>ART[f][1]==='待上傳'?`<span class="text-slate-300">${ART[f][0]}</span>`:`<a class="text-lime underline" href="${SITE+f}" target="_blank" rel="noopener">${ART[f][0]}</a>`;
+const READY=[0,1,2];
+const TIERNAME={guest:'訪客 Guest',member:'已登入 Member',paid:'付費版 Pro'};
+let cur=0,ls=+st.ls0||0,newsOpen=null;
+
+const doneN=()=>DAYS.filter((_,i)=>st['d'+i]).length;
+function goal(){const p=Math.round(doneN()/DAYS.length*100),R=2*Math.PI*22;
+ return `<svg viewBox="0 0 56 56" class="w-14 h-14 flex-none -rotate-90"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle cx="28" cy="28" r="22" fill="none" stroke="#c6ff3d" stroke-width="7" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${R*(1-p/100)}" class="transition-all duration-1000"/></svg>
+ <span class="min-w-0"><span class="block text-[10px] font-bold tracking-widest text-lime">${zn(1)}終點 ・ 以終為始 <span class="font-en">GOAL</span></span><b class="block font-black text-base leading-tight">0 元，做出第一份會動的網頁簡報</b><span class="block font-en text-[11px] text-slate-400">Build your first interactive web deck — free</span><span class="block text-[11px] text-slate-300">進度 <b class="font-en text-lime">${p}%</b> ・ 已上 <b class="font-en">${doneN()}</b>/${DAYS.length} 課 ・ 資料截至 <span class="font-en">2026.12.12</span></span></span>`}
+function map(){return `<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1"><span class="text-[10px] font-bold text-lime">${zn(2)}學習地圖 ・ 主結構 6 章／次結構 19 節 <span class="font-en">Learning map</span></span><span class="flex flex-wrap gap-1.5 whitespace-nowrap"><a href="./" class="rounded-full bg-white/10 ring-1 ring-white/30 font-bold text-[11px] px-2.5 py-0.5 no-underline text-slate-100">English</a><a href="${YT}" target="_blank" rel="noopener" class="rounded-full bg-[#ff0033] text-white font-black text-[11px] px-2.5 py-0.5 no-underline">▶ YouTube</a><button data-plans class="rounded-full bg-lime text-ink font-black text-[11px] px-2.5 py-0.5">免費講義 已領 <span class="font-en">${SEATS}/${SEATCAP}</span></button><button data-plans class="rounded-full bg-white/10 ring-1 ring-white/30 font-black text-[11px] px-2.5 py-0.5">${TIERNAME[tier]} ▾</button></span></div>
+ <div class="grid grid-cols-3 md:grid-cols-6 gap-1.5 mt-1 flex-1">${CH.map(c=>{const ids=DAYS.map((d,i)=>[d,i]).filter(x=>x[0].ch===c.k),dn=ids.filter(x=>st['d'+x[1]]).length;return `<button data-ch="${c.k}" class="relative overflow-hidden rounded-xl px-2 py-1.5 text-left bg-slate-900/80 ring-1 ring-white/10 hover:ring-lime transition ${DAYS[cur].ch===c.k?'glow':''}"><span class="absolute inset-y-0 left-0 bg-lime/15 transition-all" style="width:${dn/ids.length*100}%"></span><b class="relative block text-[13px] leading-tight">${c.k}. ${c.zh}</b><span class="relative block font-en text-[10px] text-slate-400 truncate">${c.en}</span><span class="relative flex gap-0.5 mt-1">${ids.map(x=>`<i class="block w-2 h-2 rounded-sm ${st['d'+x[1]]?'bg-lime':'bg-white/20'}"></i>`).join('')}</span><span class="relative font-en text-[11px] font-extrabold">${dn}/${ids.length} 節</span></button>`}).join('')}</div>`}
+function diary(){let streak=0;while(st['d'+streak])streak++;
+ return `<div>${zn(3)}<b>成長日記累積</b></div><p class="font-en text-[11px] text-slate-400">Growth diary — all you have done</p>
+ ${tier==='guest'?`<button data-plans class="mt-2 w-full text-left rounded-xl bg-pink/15 ring-1 ring-pink/50 px-2.5 py-2 text-xs"><b class="text-pink">訪客：進度不會記住，一天選一課看</b><span class="block text-slate-300">用 Google 登入，就能記住進度、每天開一課 →</span></button>`:tier==='member'?`<p class="mt-2 rounded-xl bg-cyan/10 ring-1 ring-cyan/40 px-2.5 py-2 text-xs"><b class="text-cyan">已登入：進度會記住</b><span class="block text-slate-300">每天開一課，今天開到 D${Math.min(joinDays()+1,DAYS.length)}；已開的課隨時可以複習</span></p>`:`<p class="mt-2 rounded-xl bg-lime/10 ring-1 ring-lime/40 px-2.5 py-2 text-xs"><b class="text-lime">付費版：全部課程已解鎖</b><span class="block text-slate-300">完整模板與技能包在「方案」裡下載</span></p>`}
+ <div class="grid grid-cols-3 gap-1.5 my-2 text-center">${[[doneN()+'/'+DAYS.length,'完成 Done'],[streak+' 天','連續 Streak'],[READY.length,'課 Lessons']].map(x=>`<div class="rounded-xl bg-black/45 py-1.5"><b class="block font-en text-xl text-lime leading-none">${x[0]}</b><span class="text-[10px]">${x[1]}</span></div>`).join('')}</div>
+ <div class="grid grid-cols-7 gap-1">${DAYS.map((d,i)=>{const m=MEDIA[i];return `<button data-day="${i}" title="D${i+1} ${esc(d.sec+' '+d.t)}" class="relative aspect-square rounded-lg font-en font-black text-[11px] grid place-items-center transition ${st['d'+i]?'bg-emerald-400 text-black':READY.includes(i)&&!lockOf(i)?'bg-amber-400/80 text-black':'bg-white/10 text-slate-400'} ${i===cur?'ring-2 ring-white scale-110 z-10':''}">D${i+1}${lockOf(i)?'<svg viewBox="0 0 10 12" class="absolute top-0.5 right-0.5 w-2.5 h-3 fill-slate-400"><rect x="1" y="5" width="8" height="7" rx="1"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.4" fill="none" class="stroke-slate-400"/></svg>':''}${m?`<span class="absolute -bottom-1 -right-1 flex gap-px">${m.v?'<i class="block w-2.5 h-2.5 rounded-full bg-[#ff0033] ring-1 ring-black"></i>':''}${m.a?'<i class="block w-2.5 h-2.5 rounded-full bg-cyan ring-1 ring-black"></i>':''}</span>`:''}</button>`}).join('')}</div>
+ <p class="text-[10px] text-slate-400 mt-1.5 leading-relaxed">綠＝完成 ・ 黃＝已備課 ・ 灰＝準備中<br><i class="inline-block w-2 h-2 rounded-full bg-[#ff0033]"></i> 有影片　<i class="inline-block w-2 h-2 rounded-full bg-cyan"></i> 有官網文章</p>
+ <p class="mt-2 text-xs rounded-lg bg-white/5 p-1.5">正在看 <b class="font-en text-lime">D${cur+1}</b> ${DAYS[cur].sec} ${esc(DAYS[cur].t)}</p>`}
+
+/* ===== 區 4：引導式課程 D1 ===== */
+const STEPS=[['猜猜看','Guess'],['為什麼','Why'],['動手','Try it'],['記一句','Remember'],['分享','Share']];
+const dk=()=>'d'+cur;
+const g=(k,v)=>{const key='g'+cur+'_'+k;return v===undefined?st[key]:(st[key]=v,save())};
+const coach=(txt,en)=>`<div class="pop flex items-start gap-2 rounded-2xl bg-lime text-ink px-3 py-2 shadow-lg shadow-lime/20"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-lime font-black flex-none">教</span><span><b class="block leading-snug">${txt}</b><span class="font-en text-[11px] opacity-70">${en}</span></span><span class="ml-auto self-end animate-bounce font-black text-lg">↓</span></div>`;
+const good=(txt,en)=>`<div class="pop rounded-2xl bg-emerald-400/15 ring-1 ring-emerald-300/50 px-3 py-2"><b class="text-emerald-300">✓ ${txt}</b><span class="block font-en text-[11px] text-slate-400">${en}</span></div>`;
+const TOP=[['Microsoft','Copilot',370],['OpenAI','ChatGPT',500],['Anthropic','Claude',810]];
+const REST=[['字節跳動','豆包',40],['xAI','Grok',33],['阿里巴巴','通義千問',24],['智譜','智譜清言',18],['DeepSeek','DeepSeek',10],['月之暗面','Kimi',10],['MiniMax','海螺 AI',8],['Mistral','Mistral Vibe',4]];
+const CAP=5;
+const LV1=[
+ {done:()=>g('1')!==undefined,v:()=>`<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">用 AI，要付錢嗎？</h2><p class="font-en text-slate-400">Do you have to pay to use AI?</p>
+ <div class="mt-3">${g('1')===undefined?coach('先猜一個，點下面的按鈕','Pick one below'):good('答案：不用付錢','No. The free plan is enough for this course')}</div>
+ <div class="grid grid-cols-2 gap-3 mt-3">${[['要付錢','Yes, pay'],['不用付錢','No, free']].map((o,i)=>`<button data-g1="${i}" class="rounded-2xl py-6 text-xl font-black transition ${g('1')===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===1?'bg-emerald-400 text-black':g('1')===i?'bg-rose-500/70':'bg-white/5 text-slate-500'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>
+ ${g('1')!==undefined?`<p class="pop mt-3 font-hand text-lg">這門課從頭到尾都用<b class="text-lime">免費版</b>。今天只學一件事：<b>為什麼可以免費。</b></p>`:''}`},
+ {done:()=>(g('2')||0)>=3,v:()=>{const n=g('2')||0;return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">因為他們<span class="bg-lime text-ink px-1">很會賺錢</span></h2><p class="font-en text-slate-400">They make a lot of money elsewhere.</p>
+ <div class="mt-3">${n<3?coach(`點「揭曉」，看賺最多的前 3 名（還剩 ${3-n} 次）`,'Tap reveal to see the top 3'):good('靠付費方案和公司客戶賺錢，所以敢讓你免費用','Paid plans and business customers pay for your free plan')}</div>
+ <div class="grid gap-2 mt-3">${TOP.slice().reverse().map((t,i)=>{const show=n>=3-i;return `<div class="flex items-center gap-2"><span class="w-6 font-en font-black text-lime">${i+1}</span><span class="w-36 truncate">${show?`<b>${t[0]}</b> <span class="text-slate-400 text-xs">${t[1]}</span>`:'<span class="text-slate-600">？？？</span>'}</span><span class="flex-1 h-5 rounded bg-white/5 overflow-hidden">${show?`<i class="grow-x block h-full rounded bg-lime" style="width:${t[2]/810*100}%"></i>`:''}</span><b class="w-20 text-right font-en">${show?t[2]+' 億':''}</b></div>`}).join('')}</div>
+ <div class="flex flex-wrap gap-2 mt-3 items-center">${n<3?`<button data-g2 class="rounded-full bg-lime text-ink font-black px-5 py-2 animate-pulse">揭曉 Reveal</button>`:''}<span class="text-[11px] text-slate-400">單位：億美元，一年的營收規模（2026 年最新公開數字）</span></div>
+ ${n>=3?`<details class="pop mt-2 rounded-xl bg-white/5 p-2 text-xs"><summary class="cursor-pointer font-bold">還有 8 家也在做（點開）</summary><p class="mt-1 leading-relaxed">${REST.map(r=>`${r[0]}（${r[1]}）${r[2]} 億`).join('、')}。Google、Meta 沒有單獨公布。完整表格和來源在下方 區 5 ①。</p></details>`:''}`}},
+ {done:()=>g('3')===2,v:()=>{const used=g('3u')||0,stage=g('3')||0,left=CAP-used;
+ const tip=stage===0?(left>0?coach(`按「問 AI 一題」，把桶子用完（還剩 ${left} 次）`,'Ask until the bucket is empty'):''):stage===1?coach('用完了！帳號沒事。按「等一下」看看','Empty. Now tap “wait a while”'):good('等一下就回來了，免費版就是這樣用','It comes back. That is how the free plan works');
+ return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">免費額度＝一個會自己補滿的桶子</h2><p class="font-en text-slate-400">The free allowance refills itself.</p>
+ <div class="mt-3">${tip}</div>
+ <div class="flex flex-col sm:flex-row gap-4 items-center mt-3">
+  <div class="relative w-28 h-36 rounded-2xl ring-2 ring-white/30 overflow-hidden bg-white/5"><i class="absolute inset-x-0 bottom-0 bg-gradient-to-b from-lime to-lime-600 transition-all duration-500" style="height:${left/CAP*100}%"></i><b class="absolute inset-0 grid place-items-center font-en text-2xl font-black drop-shadow">${left}/${CAP}</b></div>
+  <div class="flex flex-wrap gap-2"><button data-g3="ask" ${left<=0?'disabled':''} class="rounded-full px-5 py-2 font-black transition ${left>0&&stage===0?'bg-lime text-ink ring-4 ring-lime/30 animate-pulse':'bg-white/10 text-slate-500'}">問 AI 一題 Ask</button><button data-g3="wait" class="rounded-full px-5 py-2 font-black transition ${stage===1?'bg-lime text-ink ring-4 ring-lime/30 animate-pulse':'bg-white/10'}">等一下 ⏩ Wait</button></div></div>
+ <p class="text-[11px] text-slate-400 mt-2">桶子大小是示意，各家真正的額度不公開，也會調整。付費方案只是桶子比較大。</p>`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">免費用完，等一下就回來；<br>付錢，只是買一個更大的桶子。</p><p class="font-en text-slate-400 mt-1">Free runs out, then comes back. Paying buys a bigger bucket.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題，選一個','One quick question'):a===1?good('答對了','Correct'):coach('再選一次：想想第 3 步的桶子','Try again: remember the bucket')}</div>
+ <p class="mt-3 font-bold">免費額度用完了，會怎樣？ <span class="font-en font-normal text-slate-400 text-xs">Used it all up — then what?</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['帳號被停用','Account suspended'],['等一下就恢復','It comes back'],['一定要付錢','You must pay']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>`}},
+ {done:()=>!!st.d0,v:()=>{const m=MEDIA[0];return `<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d0?good('D1 完成，已記進成長日記','Day 1 done'):coach('複製這段貼到 Threads 或 X，再勾「完成」','Copy, post, then tick done')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D1：用 AI 要付錢嗎？
+不用。做 AI 的大公司靠付費方案和公司客戶賺錢，
+所以敢讓大家免費用。
+免費用完，等一下就回來；
+付錢，只是買一個更大的桶子。
+
+Day 1: Do you have to pay to use AI? No.
+Free runs out, then comes back.</pre></div>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d0?'checked':''}><b>D1 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 1 done</span></label>
+ ${m&&m.a?`<p class="mt-3 text-xs text-slate-400">延伸閱讀（官網文章）：${m.a.map(f=>`${artLink(f)}${ART[f][1]?`<span class="ml-1 rounded bg-amber-400/30 px-1">即將上線</span>`:''}`).join('、')}</p>`:''}`}}];
+
+
+/* ===== D2 = 1.2 下載與登入防詐騙 ===== */
+const FAKEURL=[['chatgpt.com',1],['chatgpt-free-download.app',0],['claude.ai',1],['gemini-google-ai.net',0]];
+const LV2=[
+ {done:()=>g('1')===0,v:()=>{const a=g('1');return `<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">哪一個才是真的 ChatGPT？</h2><p class="font-en text-slate-400">Which one is the real ChatGPT app?</p>
+ <div class="mt-3">${a===undefined?coach('看清楚每張卡最下面那一行，再點一張','Look at the bottom line of each card'):a===0?good('答對了：看「開發者」是不是 OpenAI','Check the developer name'):coach('再看一次：名字很像，但開發者不是 OpenAI','Same-looking name, wrong developer')}</div>
+ <div class="grid grid-cols-2 gap-3 mt-3">${[['ChatGPT','OpenAI','免費下載','Free'],['ChatGPT AI Chat 4o','Smart Apps Studio','打開就要你先訂閱 每週 9.99','Subscribe first']].map((c,i)=>`<button data-g2a="${i}" class="rounded-2xl p-4 text-left transition ${a===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===0?'bg-emerald-400/20 ring-2 ring-emerald-300':a===i?'bg-rose-500/30 ring-2 ring-rose-400':'bg-white/5'}"><span class="grid place-items-center w-12 h-12 rounded-xl bg-white text-black font-black text-lg">GPT</span><b class="block mt-2 text-lg">${c[0]}</b><span class="block text-xs text-slate-300">${c[2]} <span class="font-en">${c[3]}</span></span><span class="block mt-2 text-xs rounded-lg bg-black/40 px-2 py-1">開發者 Developer：<b class="font-en">${c[1]}</b></span></button>`).join('')}</div>
+ <p class="text-[11px] text-slate-400 mt-2">右邊那張是示意的假 App，名稱為虛構。</p>`}},
+ {done:()=>!!g('2'),v:()=>{const n=g('2');return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">越多人用，越多<span class="bg-pink text-white px-1">假的</span></h2><p class="font-en text-slate-400">Popular apps attract fakes.</p>
+ <div class="mt-3">${n?good('2026 年有 9.2 萬次攻擊假冒成 AI 服務','92,000 attacks disguised as AI services in 2026'):coach('按「揭曉」，看最常被假冒的是誰','Tap reveal')}</div>
+ ${n?`<div class="grid gap-2 mt-3">${[['ChatGPT',49],['Claude',18],['Gemini',18]].map(x=>`<div class="flex items-center gap-2"><span class="w-20 font-bold">${x[0]}</span><span class="flex-1 h-5 rounded bg-white/5 overflow-hidden"><i class="grow-x block h-full rounded bg-pink" style="width:${x[1]*2}%"></i></span><b class="w-12 text-right font-en">${x[1]}%</b></div>`).join('')}</div><p class="text-[11px] text-slate-400 mt-2">資料：卡巴斯基 2026 年統計，經 Business Standard 報導。</p>`:`<button data-g2b class="mt-3 rounded-full bg-lime text-ink font-black px-5 py-2 animate-pulse">揭曉 Reveal</button>`}`}},
+ {done:()=>FAKEURL.every((u,i)=>u[1]||(g('3')||[]).includes(i)),v:()=>{const hit=g('3')||[],left=FAKEURL.filter((u,i)=>!u[1]&&!hit.includes(i)).length,miss=g('3m');return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">網址找碴：點出 2 個假網址</h2><p class="font-en text-slate-400">Tap the two fake addresses.</p>
+ <div class="mt-3">${left?coach(miss?'那個是真的官方網址喔，再找找多了字的那種':`還有 ${left} 個假網址，多一個字、多一個減號的都是假的`,miss?'That one is real. Look for extra words':'Extra words or dashes = fake'):good('全部找到：只認官方網址','Found them all')}</div>
+ <div class="grid sm:grid-cols-2 gap-2 mt-3">${FAKEURL.map((u,i)=>{const found=hit.includes(i);return `<button data-g3u="${i}" class="flex items-center gap-2 rounded-xl px-3 py-3 text-left font-en transition ${found?'bg-rose-500/30 ring-2 ring-rose-400 line-through':left===0&&u[1]?'bg-emerald-400/20 ring-1 ring-emerald-300':'bg-white/10 hover:bg-white/20'}"><span class="text-slate-400 text-xs">https://</span><b class="text-base">${u[0]}</b>${found?'<span class="ml-auto text-xs font-zh no-underline">假的</span>':''}</button>`}).join('')}</div>
+ <p class="text-[11px] text-slate-400 mt-2">兩個假網址是虛構的示意，不要真的去開。</p>`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">只從官方網址和官方商店進去；<br>叫你先付錢、先下載才能用的，先關掉。</p><p class="font-en text-slate-400 mt-1">Official sites and stores only. “Pay first” or “download to continue”? Close it.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題','One quick question'):a===1?good('答對了：關掉，自己去官方下載頁','Close it, go to the official page yourself'):coach('再想一次：真的網址也可能放假頁面','Even a real address can host a fake page')}</div>
+ <p class="mt-3 font-bold">網頁跳出「網站忙碌，請下載桌面版才能繼續」，你要？ <span class="font-en font-normal text-slate-400 text-xs">A page says “download the app to continue”.</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['馬上按下載','Download now'],['關掉，自己去官方下載頁','Close it, go to the official page'],['輸入帳號密碼試試','Type my password']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>`}},
+ {done:()=>!!st.d1,v:()=>`<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d1?good('D2 完成，已記進成長日記','Day 2 done'):coach('把官方入口存起來，複製分享稿，再勾「完成」','Save the table, share, tick done')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3 overflow-x-auto"><b>官方入口 Official links</b><table class="w-full text-[13px] mt-1 font-en"><tr class="text-slate-400 text-left font-zh"><th class="p-1"></th><th class="p-1">網頁</th><th class="p-1">App 開發者</th><th class="p-1">桌面版</th></tr>${[['ChatGPT','chatgpt.com','OpenAI','chatgpt.com/download'],['Gemini','gemini.google.com','Google LLC','gemini.google/desktop'],['Claude','claude.ai','Anthropic PBC','claude.com/download']].map(x=>`<tr class="border-t border-white/10"><td class="p-1 font-bold">${x[0]}</td><td class="p-1">${x[1]}</td><td class="p-1">${x[2]}</td><td class="p-1">${x[3]}</td></tr>`).join('')}</table></div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post2" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post2" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D2：下載 AI 之前先認官方
+2026 年有 9.2 萬次攻擊假冒成 AI 服務。
+看開發者：OpenAI、Google LLC、Anthropic PBC。
+叫你先付錢、先下載才能用的，先關掉。
+萬一被騙，撥 165。
+
+Day 2: Check the developer before you download any AI app.</pre></div>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d1?'checked':''}><b>D2 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 2 done</span></label>
+ <p class="mt-2 text-[11px] text-slate-400">在公司用 AI 前先問公司規定；台灣公務機關全面禁用 DeepSeek（行政院，2025-02-03）。</p>`}];
+
+/* ===== D3 = 1.3 我用過的三家 ===== */
+const AI3=[['ChatGPT','免費版就能生成圖片，畫面生動很酷','調整網頁細節理解不夠透徹，容易鬼打牆、耗額度'],['Gemini','可以解析網頁，也可以解析影片','和 ChatGPT 一樣，改網頁時容易鬼打牆、耗額度'],['Claude','對網頁理解很正確，做得出分層結構（像這個網站的區2、區4）','生成圖片不如 ChatGPT，解析影片不如 Gemini']];
+const JOB=[['生成一張圖片','Make an image',0],['看懂一支影片','Understand a video',1],['做一頁會動的網頁','Build a web page',2]];
+const LV3=[
+ {done:()=>g('1')!==undefined,v:()=>{const a=g('1');return `<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">做網頁，作者最後選了哪一個？</h2><p class="font-en text-slate-400">For web pages, which one did the author pick?</p>
+ <div class="mt-3">${a===undefined?coach('三家都用過，猜一個','Pick one'):good('作者選 Claude：先付費約 600 元，現在升級到約 3000 元','The author chose Claude')}</div>
+ <div class="grid grid-cols-3 gap-3 mt-3">${AI3.map((x,i)=>`<button data-g31="${i}" class="rounded-2xl py-6 text-lg md:text-xl font-black transition ${a===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===2?'bg-emerald-400 text-black':a===i?'bg-white/20 ring-2 ring-white/40':'bg-white/5 text-slate-500'}">${x[0]}</button>`).join('')}</div>
+ ${a!==undefined?`<p class="pop mt-3 font-hand text-lg">不過三家的免費版<b class="text-lime">都能生成網頁</b>，這本書的每一步用免費版就做得到。</p>`:''}`}},
+ {done:()=>(g('2')||[]).length===3,v:()=>{const f=g('2')||[];return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">三家<span class="bg-lime text-ink px-1">各有強項</span></h2><p class="font-en text-slate-400">Each one is good at something different.</p>
+ <div class="mt-3">${f.length<3?coach(`翻開三張卡，看作者的心得（還剩 ${3-f.length} 張）`,'Flip all three cards'):good('沒有一家全能：看你要做什麼','No single winner. It depends on the job')}</div>
+ <div class="grid md:grid-cols-3 gap-3 mt-3">${AI3.map((x,i)=>f.includes(i)?`<div class="pop rounded-2xl bg-black/40 ring-1 ring-white/15 p-3"><b class="text-lg">${x[0]}</b><p class="mt-1 text-sm"><b class="text-emerald-300">好：</b>${x[1]}</p><p class="mt-1 text-sm"><b class="text-rose-300">不好：</b>${x[2]}</p></div>`:`<button data-g32="${i}" class="rounded-2xl bg-white/10 hover:bg-white/20 ring-2 ring-lime/60 p-3 min-h-[120px] text-left"><b class="text-lg">${x[0]}</b><span class="block text-sm text-slate-400 mt-1">點一下翻開 Tap to flip</span></button>`).join('')}</div>
+ <p class="text-[11px] text-slate-400 mt-2">作者個人使用經驗，截至 2026.12.12。</p>`}},
+ {done:()=>JOB.every((j,i)=>(g('3')||{})[i]===j[2]),v:()=>{const m=g('3')||{},left=JOB.filter((j,i)=>m[i]!==j[2]).length;return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">配對：這件事找誰做？</h2><p class="font-en text-slate-400">Match each job to the right AI.</p>
+ <div class="mt-3">${left?coach(`每一列選一家，還有 ${left} 列沒配對好（照第 2 步的心得）`,'Pick one AI for each job'):good('圖片找 ChatGPT、影片找 Gemini、網頁找 Claude','Image, video, web page')}</div>
+ <div class="grid gap-2 mt-3">${JOB.map((j,i)=>`<div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] items-center gap-2 rounded-xl bg-white/5 p-2"><span><b>${j[0]}</b><span class="block font-en text-[11px] text-slate-400">${j[1]}</span></span><span class="flex flex-wrap gap-1.5">${AI3.map((x,k)=>`<button data-g33="${i}-${k}" class="rounded-full px-3 py-1.5 text-sm font-bold transition ${m[i]===k?(k===j[2]?'bg-emerald-400 text-black':'bg-rose-500/70'):'bg-white/10 hover:bg-white/20'}">${x[0]}</button>`).join('')}</span></div>`).join('')}</div>`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">圖片找 ChatGPT，影片找 Gemini，網頁找 Claude；<br>鬼打牆時先停下來，不要一直叫它重改。</p><p class="font-en text-slate-400 mt-1">Images, videos, web pages. Going in circles? Stop first.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題','One quick question'):a===1?good('答對了：先停，讓它說出它理解的是什麼（第 3 章會教）','Stop and ask what it understood'):coach('再想一次：一直重改只會繼續耗額度','Asking again and again burns the allowance')}</div>
+ <p class="mt-3 font-bold">AI 改網頁一直改不對、繞圈圈，你要？ <span class="font-en font-normal text-slate-400 text-xs">The AI keeps going in circles.</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['一直叫它再改一次','Ask again'],['先停，請它說出它理解的內容','Stop, ask what it understood'],['換一個新帳號重來','Open a new account']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>`}},
+ {done:()=>!!st.d2,v:()=>`<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d2?good('D3 完成，第 1 章全部學完','Day 3 done. Chapter 1 complete'):coach('複製分享稿，再勾「完成」','Copy, share, tick done')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post3" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post3" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D3：三家 AI 我都用過
+ChatGPT：免費就能生圖片，很生動
+Gemini：看得懂網頁和影片
+Claude：做網頁理解最正確
+圖片找 ChatGPT，影片找 Gemini，網頁找 Claude。
+鬼打牆時先停下來，不要一直叫它重改。
+（作者個人經驗，截至 2026.12.12）
+
+Day 3: Images, videos, web pages. Pick the right AI for the job.</pre></div>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d2?'checked':''}><b>D3 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 3 done</span></label>`}];
+const LES={0:LV1,1:LV2,2:LV3};
+function media(i){const m=MEDIA[i];if(!m)return '<p class="text-slate-500 text-xs mt-2">這一節還沒有影片或文章。</p>';
+ return `${m.v?`<p class="font-bold mt-3">相關影片 <span class="font-en text-xs text-slate-400">YouTube Shorts</span></p><div class="grid sm:grid-cols-2 gap-2 mt-1">${m.v.map(id=>`<a href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener" class="flex gap-2 items-center rounded-xl bg-white/5 hover:bg-white/10 p-2 no-underline text-slate-100"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" class="w-16 h-20 object-cover rounded-lg bg-black/40" onerror="this.style.display='none'"><span class="text-xs"><b class="text-[#ff6680]">▶ Shorts</b><br>${esc(VID[id])}</span></a>`).join('')}</div>`:''}
+ ${m.a?`<p class="font-bold mt-3">官網文章 <span class="font-en text-xs text-slate-400">Guides</span></p><ul class="mt-1 space-y-1">${m.a.map(f=>`<li>${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}</li>`).join('')}</ul>`:''}`}
+function lockPanel(L){return `<div class="flex items-center gap-2">${zn(4)}<span class="font-en font-black text-2xl text-lime">D${cur+1}</span><span class="text-slate-400">今日課程 Lesson</span></div>
+ <div class="flex-1 overflow-auto mt-3"><div class="pop rounded-2xl bg-black/40 ring-1 ring-white/15 p-5 max-w-xl"><p class="text-xs font-bold text-pink">這一課還沒開 Locked</p><h2 class="font-black text-2xl mt-1">${DAYS[cur].sec} ${esc(DAYS[cur].t)}</h2>
+ <p class="mt-2 text-slate-300">${L.t==='guest'?`訪客一天只能選一課看，你今天選了 <b class="text-lime">D${L.g+1}</b>。明天可以再選一課，或用 Google 登入，記住進度、每天開一課。`:`登入後每天開一課，這一課還要 <b class="text-lime">${L.n}</b> 天才會開。想現在就全部看完、拿完整模板和技能包，可以升級付費版。`}</p>
+ <div class="flex flex-wrap gap-2 mt-4">${L.t==='guest'?`<button data-plans class="rounded-full bg-lime text-ink font-black px-4 py-2">用 Google 登入 Sign in</button><button data-day="${L.g}" class="rounded-full bg-white/10 px-4 py-2 font-bold">回到 D${L.g+1}</button>`:`<button data-plans class="rounded-full bg-lime text-ink font-black px-4 py-2">看付費版 See Pro</button><button data-day="${Math.min(joinDays(),DAYS.length-1)}" class="rounded-full bg-white/10 px-4 py-2 font-bold">回到今天這一課</button>`}</div>${media(cur)}</div></div>`}
+function stage(){
+ const LK=lockOf(cur);if(LK)return lockPanel(LK);
+ if(!READY.includes(cur)){return `<div class="flex items-center gap-2">${zn(4)}<span class="font-en font-black text-2xl text-lime">D${cur+1}</span><span class="text-slate-400">今日課程 Lesson</span></div>
+ <div class="flex-1 overflow-auto mt-3"><div class="rounded-2xl bg-black/40 p-4"><p class="text-xs font-bold text-amber-300">準備中 Coming soon</p><h2 class="font-black text-2xl mt-1">${DAYS[cur].sec} ${esc(DAYS[cur].t)}</h2><p class="text-slate-400 mt-1">這一課還在準備，每天新增一課。先看看已經有的素材：</p>${media(cur)}<button data-day="0" class="mt-4 rounded-full bg-lime text-ink font-black px-4 py-1.5">回到 D1 為什麼 AI 可以免費用</button></div></div>`}
+ const LV=LES[cur],L=LV[ls],ok=L.done(),n=LV.length-1;
+ return `<div class="flex items-center gap-2">${zn(4)}<span class="font-en font-black text-2xl text-lime">D${cur+1}</span>
+ <div class="relative flex-1 h-11"><div class="absolute left-6 right-6 top-[18px] h-0.5 bg-lime/25"></div><div class="relative flex justify-between">${STEPS.map((s,i)=>{const can=i<=ls||LV.slice(0,i).every(x=>x.done());return `<button data-st="${i}" ${can?'':'disabled'} class="flex flex-col items-center w-14 md:w-16 ${can?'':'opacity-40'}"><i class="block w-3.5 h-3.5 mt-3 rounded-full ${LV[i].done()?'bg-lime':i===ls?'bg-pink ring-4 ring-pink/30':'bg-white/20'}"></i><b class="text-[11px] ${i===ls?'text-pink':'text-slate-400'}">${s[0]}</b><span class="font-en text-[9px] text-slate-500 hidden md:block">${s[1]}</span></button>`}).join('')}</div></div></div>
+ <div id="lb" class="flex-1 min-h-0 overflow-auto py-2">${L.v()}</div>
+ <div class="flex justify-between items-center pt-1"><button id="prev" class="rounded-full bg-white/10 px-4 py-2 font-bold ${ls?'':'invisible'}">← 上一步</button><span class="hidden sm:inline text-[11px] text-slate-400">${ok?'':'完成上面的任務，下一步才會亮'}</span><button id="next" ${ok?'':'disabled'} class="whitespace-nowrap rounded-full px-5 py-2 font-black transition ${ok?'bg-lime text-ink':'bg-white/10 text-slate-500'}">${ls===n?(st[dk()]?`D${cur+1} 完成 ✓`:'勾選完成才算數'):'下一步 Next →'}</button></div>`}
+
+function news(){const allV=Object.keys(VID),dayOf=x=>{for(const k in MEDIA){const m=MEDIA[k];if((m.v||[]).includes(x)||(m.a||[]).includes(x))return 'D'+(+k+1)+' '+DAYS[k].sec+' '+DAYS[k].t}return '沒有直接對應的小節，放在補充閱讀'};
+ const DATA=[['Anthropic','美','Claude','約 810 億','a'],['OpenAI','美','ChatGPT','約 500 億','a'],['Microsoft','美','Copilot','超過 370 億（整個 AI 業務）','ms'],['字節跳動','中','豆包','約 40 億（只算模型服務）','ep'],['xAI','美','Grok','約 33 億（第 1 季 × 4）','x'],['阿里巴巴','中','通義千問','約 24 億（只算模型服務）','ep'],['智譜','中','智譜清言','約 18 億','ep'],['DeepSeek','中','DeepSeek','約 10 億','ep'],['月之暗面','中','Kimi','約 10 億','ep'],['MiniMax','中','海螺 AI','約 8 億','ep'],['Mistral','法','Mistral Vibe','約 4 億','mi']];
+ const S={a:'https://finance.yahoo.com/markets/stocks/articles/openai-stalled-near-50-billion-123812026.html',ms:'https://abzglobal.net/technology/the-top-10-ai-software-companies-by-ai-only-revenue-in-q2-2026',ep:'https://epoch.ai/publications/how-do-chinese-ai-companies-make-money',x:'https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html',mi:'https://vishalsingh.org/read/genai-landscape-oct-2026'};
+ const G=[
+ ['rev','① 大模型公司營收表','Revenue & sources',`<div class="overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5">公司</th><th class="p-1.5">免費版 AI</th><th class="p-1.5">營收（年化，美元）</th></tr>${DATA.map(d=>`<tr class="border-t border-white/10"><td class="p-1.5"><a class="text-lime underline" href="${S[d[4]]}" target="_blank" rel="noopener">${d[0]}</a>（${d[1]}）</td><td class="p-1.5">${d[2]}</td><td class="p-1.5">${d[3]}</td></tr>`).join('')}<tr class="border-t border-white/10"><td class="p-1.5">Google、Meta、騰訊、百度</td><td class="p-1.5">Gemini、Meta AI、元寶、文心一言</td><td class="p-1.5">沒有單獨公布</td></tr></table></div><p class="text-[11px] text-slate-400 mt-1">年化營收＝最近一個月營收 × 12；2026 年 1～11 月間最近一次公開的數字。公司名稱連到來源。</p>`],
+ ['ipo','② 大模型公司上市動態','Listings',`<div class="grid gap-1.5">${[['2026-01-08','智譜在香港上市，被稱為全球大模型第一股；隔天 MiniMax 也在香港上市。','https://eu.36kr.com/en/p/3971481903306372'],['2026-11-19','Anthropic 在美國那斯達克上市，12 月納入那斯達克 100 指數。','https://www.caproasia.com/2026/12/12/united-states-1-6-trillion-ai-research-company-anthropic-to-join-ftse-russell-indexes-in-2026-december-14-12-26-nasdaq-100-index-21-12-26-under-fast-entry-rules-anthropic-nasdaq-ipo-share-pric/'],['2027（預計）','OpenAI 總裁說 2027 年上市最有可能；DeepSeek 據報考慮在上海上市。','https://www.distillintelligence.com/briefings/ai-leaders-2026-12-11']].map(x=>`<div class="grid grid-cols-[96px_1fr] gap-2 rounded-xl bg-white/5 p-2"><b class="font-en text-lime text-xs">${x[0]}</b><span>${x[1]} <a class="text-lime underline text-xs" href="${x[2]}" target="_blank" rel="noopener">來源</a></span></div>`).join('')}</div>`],
+ ['free','③ 免費版現況（作者實測）','Free plans, tested',`<p>ChatGPT、Gemini、Claude 三家的免費版都能生成網頁，作者都實際用過（D3）。圖片找 ChatGPT、影片找 Gemini、網頁找 Claude；作者做網頁選 Claude，先付費約 600 元，現在升級到約 3000 元（截至 2026.12.12，作者個人使用經驗）。</p><p class="text-[11px] text-slate-400 mt-1">免費額度和功能會變動，每次改版前重新確認。</p>`],
+ ['lib','④ 全部影片與文章','All videos & guides',`<p class="text-xs text-slate-400 mb-2">每一支影片、每一篇文章對應到哪一課。<a class="text-lime underline" href="${YT}" target="_blank" rel="noopener">YouTube 頻道 @AIReplacesPPT</a></p><div class="grid md:grid-cols-2 gap-3"><div><b>YouTube Shorts</b><ul class="mt-1 space-y-1">${allV.map(id=>`<li class="rounded-lg bg-white/5 p-1.5"><a class="text-lime underline" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${esc(VID[id])}</a><span class="block text-[11px] text-slate-400">→ ${dayOf(id)}</span></li>`).join('')}</ul></div><div><b>官網文章 Guides</b><ul class="mt-1 space-y-1">${Object.keys(ART).map(f=>`<li class="rounded-lg bg-white/5 p-1.5">${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}<span class="block text-[11px] text-slate-400">→ ${dayOf(f)}</span></li>`).join('')}</ul></div></div>`]];
+ const o=G.find(x=>x[0]===newsOpen);
+ return `${o?`<div class="pop md:absolute md:inset-x-0 md:bottom-full md:mb-1.5 md:max-h-[58vh] overflow-auto rounded-3xl bg-[#0d1a14]/95 ring-2 ring-lime/50 shadow-2xl p-4 z-30 mb-2"><div class="flex justify-between items-center mb-2"><b>${o[1]} <span class="font-en text-slate-400 font-normal">${o[2]}</span></b><button data-nw="${o[0]}" class="rounded-full bg-white/10 px-3 py-1 text-xs">▾ 收起</button></div>${o[3]}</div>`:''}
+ <div class="rounded-3xl bg-black/30 ring-1 ring-white/10 overflow-hidden"><div class="flex justify-between items-center px-3 py-1 bg-emerald-950/80 border-b border-white/10"><b>${zn(5)}時事追蹤與素材 <span class="font-en text-slate-400 font-semibold">News, videos & guides</span></b><span class="text-[11px] text-slate-400 hidden md:inline">點 ▸ 展開</span></div>
+ <div class="grid md:grid-cols-4">${G.map((x,i)=>`<button data-nw="${x[0]}" class="flex items-center gap-2 px-3 py-2.5 text-left border-b md:border-b-0 md:border-r border-white/10 hover:bg-white/5 ${newsOpen===x[0]?'bg-lime/10':''}"><span class="w-5 h-5 grid place-items-center rounded border border-white/30 text-[11px] flex-none transition ${newsOpen===x[0]?'rotate-90 bg-lime text-ink':''}">▸</span><span class="min-w-0"><b class="block text-[13px] truncate">${x[1]}</b><span class="font-en text-[11px] text-slate-400">${x[2]}</span></span></button>`).join('')}</div></div>`}
+
+function plans(){if(!plansOpen)return '';const T=[
+ ['guest','訪客','Guest','0 元',['任何一課都能點開看','一天只能選一課','進度不會記住']],
+ ['member','Google 登入','Sign in with Google','0 元',['記住學習進度與連續天數','每天開一課，已開的隨時複習','送一個講義模板試用','前 99 名：完整講義與影片免費（講義完成就開放下載）']],
+ ['paid','付費版','Pro','9.99 美元',['全部課程一次解鎖','完整講義模板','技能包（會持續更新）','14 天內可退費']]];
+ return `<div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm grid place-items-center p-3" data-plansbg><div class="pop w-full max-w-4xl max-h-[92vh] overflow-auto rounded-3xl bg-[#0d1117] ring-2 ring-lime/50 p-5">
+ <div class="flex justify-between items-start gap-3"><div><p class="text-xs font-bold text-lime">方案 Plans</p><h2 class="font-black text-2xl">越投入，拿到越多</h2></div><button data-plansx class="rounded-full bg-white/10 px-3 py-1 text-sm">✕ 關閉</button></div>
+ <div class="mt-3 rounded-2xl bg-lime/10 ring-1 ring-lime/40 p-3"><div class="flex justify-between text-sm"><b>前 99 名免費：完整講義＋影片</b><b class="font-en text-lime">已領 ${SEATS}/${SEATCAP}</b></div><div class="h-2 rounded bg-white/10 mt-2 overflow-hidden"><i class="block h-full bg-lime transition-all" style="width:${SEATS/SEATCAP*100}%"></i></div><p class="text-[11px] text-slate-400 mt-1">講義每天完成一段；全部完成後，前 99 名可以完整下載。不含技能包。</p></div>
+ <div class="grid md:grid-cols-3 gap-3 mt-3">${T.map(x=>`<div class="rounded-2xl p-4 ${x[0]===tier?'ring-2 ring-pink bg-pink/10':'ring-1 ring-white/15 bg-white/5'}"><p class="font-black text-lg">${x[1]}</p><p class="font-en text-xs text-slate-400">${x[2]}</p><p class="font-en font-black text-2xl text-lime mt-1">${x[3]}</p><ul class="mt-2 space-y-1 text-[13px]">${x[4].map(i=>`<li>✓ ${i}</li>`).join('')}</ul>${x[0]==='paid'?'<p class="text-[11px] text-slate-400 mt-2">付費開放日期另行公告。</p>':''}</div>`).join('')}</div>
+ <div class="mt-3 grid md:grid-cols-2 gap-3">
+ <div class="rounded-2xl bg-white/5 ring-1 ring-white/15 p-3"><b>帳號 Account</b>${USER?`<p class="mt-1 text-sm">已用 Google 登入：<b>${esc(USER.name)}</b><span class="block text-xs text-slate-400 font-en">${esc(USER.email)}</span></p><button data-logout class="mt-2 rounded-full bg-white/10 px-3 py-1 text-xs">登出 Sign out</button><p class="text-[11px] text-slate-400 mt-2">進度目前存在這台裝置的瀏覽器；跨裝置同步之後開放。</p>`:`<p class="mt-1 text-sm text-slate-300">用 Google 登入，記住進度、每天開一課。</p><div id="gbtn" class="mt-2"></div>`}</div>
+ <div class="rounded-2xl bg-lime/10 ring-1 ring-lime/40 p-3"><b>領免費名額 Claim a free seat</b><p class="text-[11px] text-slate-400">前 99 名：完整講義＋影片（不含技能包）</p><form id="seatForm" class="mt-2 flex gap-2"><input id="seatEmail" type="email" maxlength="120" value="${USER?esc(USER.email):''}" placeholder="you@company.com" class="flex-1 min-w-0 rounded-full bg-black/40 ring-1 ring-white/20 px-3 py-1.5 text-sm"><input id="seatHp" class="hidden" tabindex="-1" autocomplete="off"><button class="rounded-full bg-lime text-ink font-black px-4 py-1.5 text-sm">領取</button></form><p id="seatMsg" class="text-xs mt-1"></p></div></div>
+ ${PREVIEW?`<div class="mt-4 rounded-2xl bg-amber-400/10 ring-1 ring-amber-300/40 p-3 text-sm"><b class="text-amber-300">預覽用（只有網址加 ?preview=1 才看得到）</b>：用哪個身分看這一頁 <span class="inline-flex gap-1.5 ml-1">${['guest','member','paid'].map(t=>`<button data-tier="${t}" class="rounded-full px-3 py-1 text-xs font-bold ${t===tier?'bg-amber-300 text-black':'bg-white/10'}">${TIERNAME[t]}</button>`).join('')}</span></div>`:''}
+ </div></div>`}
+function render(){$('goal').innerHTML=goal();$('map').innerHTML=map();$('diary').innerHTML=diary();$('stage').innerHTML=stage();$('news').innerHTML=news();let pv=document.getElementById('plansBox');if(!pv){pv=document.createElement('div');pv.id='plansBox';document.body.appendChild(pv)}pv.innerHTML=plans();if(plansOpen)gsiRender()}
+document.addEventListener('submit',async e=>{if(e.target.id!=='seatForm')return;e.preventDefault();const m=document.getElementById('seatMsg'),v=document.getElementById('seatEmail').value.trim();
+ if(!reEmail.test(v)){m.className='text-xs mt-1 text-rose-300';m.textContent='請輸入正確的 Email';return}
+ m.className='text-xs mt-1 text-slate-300';m.textContent='送出中…';
+ try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:'email',email:v,src:'zh',hp:document.getElementById('seatHp').value})})).json();
+  if(r.ok){m.className='text-xs mt-1 text-lime';m.innerHTML=r.full?'99 個免費名額已經領完，你已列入技能包名單。':'領取成功！<a class="underline" href="handout.html">打開講義（英文）→</a>';seatsFrom(r)}else{m.className='text-xs mt-1 text-rose-300';m.textContent=r.error||'送出失敗，請再試一次'}}
+ catch(_){m.className='text-xs mt-1 text-rose-300';m.textContent='連不到伺服器，請再試一次'}});
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(t.closest('[data-logout]')){USER=null;LS.set('arpuser','null');tier='guest';LS.set('arptier','guest');st={};cur=0;ls=0;render();return}
+ if(b=t.closest('[data-track]'))track('click',b.dataset.track);
+ if(b=t.closest('[data-tier]')){tier=b.dataset.tier;LS.set('arptier',tier);if(tier==='member'&&!LS.get('arpjoin'))LS.set('arpjoin',today());st={};if(tier!=='guest'){try{st=JSON.parse(LS.get('arpmap2')||'{}')}catch(x){}}cur=0;ls=+st['ls0']||0;plansOpen=false;render();return}
+ if(t.closest('[data-plansx]')||(t.matches&&t.matches('[data-plansbg]'))){plansOpen=false;render();return}
+ if(t.closest('[data-plans]')){plansOpen=true;render();return}
+ if(b=t.closest('[data-day]')){cur=+b.dataset.day;track('view','zh-d'+(cur+1));if(tier==='guest'&&READY.includes(cur)&&guestPick()===null)LS.set('arpguest',JSON.stringify({d:today(),i:cur}));ls=+st['ls'+cur]||0;render();return}
+ if(b=t.closest('[data-ch]')){cur=DAYS.findIndex(d=>d.ch===+b.dataset.ch);ls=+st['ls'+cur]||0;render();return}
+ if(b=t.closest('[data-st]')){ls=+b.dataset.st;st['ls'+cur]=ls;save();render();return}
+ if(b=t.closest('[data-nw]')){newsOpen=newsOpen===b.dataset.nw?null:b.dataset.nw;$('news').innerHTML=news();return}
+ if(b=t.closest('[data-g1]')){if(g('1')===undefined)g('1',+b.dataset.g1);render();return}
+ if(b=t.closest('[data-g31]')){if(g('1')===undefined)g('1',+b.dataset.g31);render();return}
+ if(b=t.closest('[data-g32]')){const f=g('2')||[],i=+b.dataset.g32;if(!f.includes(i))g('2',[...f,i]);render();return}
+ if(b=t.closest('[data-g33]')){const [i,k]=b.dataset.g33.split('-').map(Number),m={...(g('3')||{})};m[i]=k;g('3',m);render();return}
+ if(b=t.closest('[data-g2a]')){if(g('1')!==0)g('1',+b.dataset.g2a);render();return}
+ if(t.closest('[data-g2b]')){g('2',1);render();return}
+ if(b=t.closest('[data-g3u]')){const i=+b.dataset.g3u;if(FAKEURL[i][1]){g('3m',1)}else{const h=g('3')||[];if(!h.includes(i))g('3',[...h,i]);g('3m',0)}render();return}
+ if(t.closest('[data-g2]')){g('2',Math.min(3,(g('2')||0)+1));render();return}
+ if(b=t.closest('[data-g3]')){const a=b.dataset.g3,u=g('3u')||0;if(a==='ask'&&u<CAP){g('3u',u+1);if(u+1>=CAP&&!(g('3')>=1))g('3',1)}if(a==='wait'){g('3u',0);if(g('3')===1)g('3',2)}render();return}
+ if(b=t.closest('[data-g4]')){g('4',+b.dataset.g4);render();return}
+ if(b=t.closest('[data-cp]')){const txt=$(b.dataset.cp).innerText;try{navigator.clipboard.writeText(txt).then(()=>b.textContent='已複製 Copied',()=>b.textContent='請手動選取')}catch(x){b.textContent='請手動選取'}return}
+ if(t.id==='prev'){ls--;st['ls'+cur]=ls;save();render();return}
+ if(t.id==='next'){const LV=LES[cur];if(LV&&ls<LV.length-1&&LV[ls].done()){ls++;st['ls'+cur]=ls;save();render()}return}
+ if(t.closest('#goal')){cur=0;ls=+st['ls0']||0;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='lesDone'){st[dk()]=e.target.checked;save();render()}});
+if(/^#(seat|5)$/.test(location.hash))plansOpen=true;
+render();track('view','zh-home');setTimeout(flush,1500);
+}
+</script>
+</body>
+</html>
