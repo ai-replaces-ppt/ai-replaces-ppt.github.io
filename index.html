@@ -251,10 +251,12 @@ textarea{min-height:92px;resize:vertical}
 <script>
 const API="https://script.google.com/macros/s/AKfycbyKA7urw59GY33s1OH4E657v3iYyQQYHKfA-7UdL6Ev8YyTStZFV_JnL_qtG8q1ZM6P/exec";
 const ok=API.startsWith("https://");
+/* V5 2026-12-12: our own visits (?nt=1 once per browser, or automated browsers) are not counted; an anonymous random id counts unique visitors */
+let nt=false,vid="";try{const s=location.search;if(/[?&]nt=1/.test(s))localStorage.setItem("arp_nt","1");if(/[?&]nt=0/.test(s))localStorage.removeItem("arp_nt");nt=localStorage.getItem("arp_nt")==="1"||navigator.webdriver===true;vid=localStorage.getItem("arp_vid")||"";if(!/^[a-z0-9]{6,16}$/.test(vid)){vid=Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,"")||"v"+Date.now().toString(36);localStorage.setItem("arp_vid",vid);}}catch(_){}
 let q=[],cur=0;
-function flush(){if(!ok||!q.length)return;const items=q.splice(0,30);
-  fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"batch",items})}).catch(()=>{});}
-function track(k,n){q.push({k,n});if(q.length>=20)flush();}
+function flush(){if(!ok||nt||!q.length)return;const items=q.splice(0,30);
+  fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"batch",vid,items})}).catch(()=>{});}
+function track(k,n){if(nt)return;q.push({k,n});if(q.length>=20)flush();}
 setInterval(flush,15000);
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
 async function post(obj){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)});return r.json();}
