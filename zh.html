@@ -81,6 +81,8 @@
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --animate-bounce: bounce 1s infinite;
     --blur-sm: 8px;
@@ -1312,6 +1314,14 @@
     --tw-duration: 1000ms;
     transition-duration: 1000ms;
   }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
   @media (hover: hover) {
     .hover\:bg-white\/5:hover {
       background-color: color-mix(in srgb, #fff 5%, transparent);
@@ -1694,6 +1704,10 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
 @keyframes pulse {
   50% {
     opacity: 0.5;
@@ -1767,9 +1781,68 @@
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
     }
   }
 }
+
+/* ===== 每日引導效果（D1–D23 各不同） ===== */
+#stage .coach{filter:hue-rotate(var(--h,0deg));transition:filter .4s}
+#stage .tgt{position:relative;isolation:isolate}
+.fxchip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(198,255,61,.14);color:#c6ff3d;box-shadow:inset 0 0 0 1px rgba(198,255,61,.4);vertical-align:middle}
+@keyframes spotIn{from{box-shadow:0 0 0 200vmax rgba(3,4,8,0)}to{box-shadow:0 0 0 200vmax rgba(3,4,8,.74)}}
+#stage[data-fx=spot] .tgt-spot{position:relative;z-index:45;border-radius:18px;box-shadow:0 0 0 200vmax rgba(3,4,8,.74),0 0 0 3px #c6ff3d,0 0 40px 8px rgba(198,255,61,.45);animation:spotIn .7s ease-out}
+#stage[data-fx=spot] .coach,#stage[data-fx=spot] #lb .pop{position:relative;z-index:46}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.25);opacity:0}}
+#stage[data-fx=ripple] .tgt::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #36e2ff;animation:ripple 1.4s ease-out infinite;pointer-events:none}
+@keyframes hand{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+#stage[data-fx=hand] .tgt::after{content:"👆";position:absolute;left:50%;bottom:-30px;font-size:24px;animation:hand .9s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes neon{0%{box-shadow:0 0 12px 2px #ff3d8b}33%{box-shadow:0 0 12px 2px #36e2ff}66%{box-shadow:0 0 12px 2px #c6ff3d}100%{box-shadow:0 0 12px 2px #ff3d8b}}
+#stage[data-fx=neon] .tgt{animation:neon 2.4s linear infinite}
+@keyframes marker{from{background-size:0% 40%}to{background-size:100% 40%}}
+#stage[data-fx=marker] .tgt{background-image:linear-gradient(rgba(255,230,0,.55),rgba(255,230,0,.55));background-repeat:no-repeat;background-position:0 92%;animation:marker 1.2s ease-out infinite alternate}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}
+#stage[data-fx=wiggle] .tgt{animation:wiggle 2.4s ease-in-out infinite}
+@keyframes arrow{0%,100%{transform:translate(0,-50%)}50%{transform:translate(8px,-50%)}}
+#stage[data-fx=arrow] .tgt::before{content:"➜";position:absolute;left:-26px;top:50%;font-size:20px;color:#c6ff3d;animation:arrow .8s ease-in-out infinite;pointer-events:none}
+@keyframes ants{0%,100%{outline-offset:3px}50%{outline-offset:8px}}
+#stage[data-fx=ants] .tgt{outline:2px dashed #c6ff3d;outline-offset:3px;animation:ants 1.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(90deg)}}
+#stage[data-fx=sparkle] .tgt::before,#stage[data-fx=sparkle] .tgt::after{content:"✦";position:absolute;color:#ffe066;font-size:16px;animation:twinkle 1.3s ease-in-out infinite;pointer-events:none}
+#stage[data-fx=sparkle] .tgt::before{top:-10px;left:-8px}#stage[data-fx=sparkle] .tgt::after{bottom:-10px;right:-8px;animation-delay:.6s}
+@keyframes float{0%,100%{transform:translateY(0);box-shadow:0 6px 14px rgba(0,0,0,.4)}50%{transform:translateY(-6px);box-shadow:0 16px 24px rgba(0,0,0,.5)}}
+#stage[data-fx=float] .tgt{animation:float 2s ease-in-out infinite}
+@keyframes flow{to{background-position:300% 0}}
+#stage[data-fx=flow] .tgt::before{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-1;background:linear-gradient(90deg,#c6ff3d,#36e2ff,#ff3d8b,#c6ff3d);background-size:300% 100%;animation:flow 2.5s linear infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#stage[data-fx=breathe] .tgt{animation:breathe 1.8s ease-in-out infinite}
+#stage[data-fx=tag] .tgt::before{content:"點這裡";position:absolute;top:-11px;left:10px;padding:0 6px;border-radius:6px;background:#ff3d8b;color:#fff;font-size:10px;font-weight:900;transform:rotate(-6deg);pointer-events:none;z-index:5}
+@keyframes heart{0%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.06)}20%{transform:scale(.98)}}
+#stage[data-fx=heart] .tgt{animation:heart 1.6s ease-in-out infinite}
+#stage[data-fx=pin] .tgt{transform:rotate(-1deg)}
+#stage[data-fx=pin] .tgt::after{content:"📌";position:absolute;top:-14px;right:-6px;font-size:18px;pointer-events:none;z-index:5}
+@keyframes sonar{0%{box-shadow:0 0 0 0 rgba(54,226,255,.7)}100%{box-shadow:0 0 0 16px rgba(54,226,255,0)}}
+#stage[data-fx=sonar] .tgt{animation:sonar 1.3s ease-out infinite}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}60%{transform:translateY(6px);opacity:1}80%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+#stage[data-fx=drop] .tgt{animation:drop .8s cubic-bezier(.3,1.4,.6,1) both}
+#stage[data-fx=drop] .tgt:nth-child(2){animation-delay:.12s}#stage[data-fx=drop] .tgt:nth-child(3){animation-delay:.24s}
+@keyframes uline{0%{width:0}60%,100%{width:calc(100% - 16px)}}
+#stage[data-fx=uline] .tgt::after{content:"";position:absolute;left:8px;bottom:4px;height:3px;border-radius:3px;background:#ff3d8b;animation:uline 1.6s ease-out infinite;pointer-events:none}
+@keyframes glitch{0%,90%,100%{text-shadow:none;transform:none}92%{text-shadow:2px 0 #ff3d8b,-2px 0 #36e2ff;transform:translateX(1px)}95%{text-shadow:-2px 0 #ff3d8b,2px 0 #36e2ff;transform:translateX(-1px)}}
+#stage[data-fx=glitch] .tgt{animation:glitch 2s steps(1) infinite}
+@keyframes aim{0%,100%{inset:-8px}50%{inset:-3px}}
+#stage[data-fx=aim] .tgt::before,#stage[data-fx=aim] .tgt::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border-color:#c6ff3d;border-style:solid}
+#stage[data-fx=aim] .tgt::before{top:-7px;left:-7px;border-width:3px 0 0 3px}
+#stage[data-fx=aim] .tgt::after{bottom:-7px;right:-7px;border-width:0 3px 3px 0}
+@keyframes rainbow{to{filter:hue-rotate(360deg)}}
+#stage[data-fx=rainbow] .tgt{outline:3px solid #ff3d8b;outline-offset:2px;animation:rainbow 3s linear infinite}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+#stage[data-fx=shine] .tgt{overflow:hidden}
+#stage[data-fx=shine] .tgt::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 2s ease-in-out infinite;pointer-events:none}
+@keyframes party{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+#stage[data-fx=party] .tgt::after{content:"🎉";position:absolute;top:-16px;right:-10px;font-size:20px;animation:party 1s ease-in-out infinite;pointer-events:none;z-index:5}
+#stage[data-fx=party] .tgt{box-shadow:0 0 0 2px #ffe066}
+@media (prefers-reduced-motion:reduce){#stage .tgt,#stage .tgt::before,#stage .tgt::after{animation:none!important}}
 
 /* VOICE: 給要做簡報的上班族、工廠主管：中文為主、英文小字並列，口語，一步只做一件事
    IDEA: 三重功效（HTML 取代 PPT、發布網址與產品、官網＋自動行銷）：7 章 23 節，每天一課，教練一步一步帶
@@ -1871,7 +1944,7 @@ function diary(){let streak=0;while(st['d'+streak])streak++;
 const STEPS=[['猜猜看','Guess'],['為什麼','Why'],['動手','Try it'],['記一句','Remember'],['分享','Share']];
 const dk=()=>'d'+cur;
 const g=(k,v)=>{const key='g'+cur+'_'+k;return v===undefined?st[key]:(st[key]=v,save())};
-const coach=(txt,en)=>`<div class="pop flex items-start gap-2 rounded-2xl bg-lime text-ink px-3 py-2 shadow-lg shadow-lime/20"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-lime font-black flex-none">教</span><span><b class="block leading-snug">${txt}</b><span class="font-en text-[11px] opacity-70">${en}</span></span><span class="ml-auto self-end animate-bounce font-black text-lg">↓</span></div>`;
+const coach=(txt,en)=>`<div class="coach pop flex items-start gap-2 rounded-2xl bg-lime text-ink px-3 py-2 shadow-lg shadow-lime/20"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-lime font-black flex-none">教</span><span><b class="block leading-snug">${txt}</b><span class="font-en text-[11px] opacity-70">${en}</span></span><span class="ml-auto self-end animate-bounce font-black text-lg">↓</span></div>`;
 const good=(txt,en)=>`<div class="pop rounded-2xl bg-emerald-400/15 ring-1 ring-emerald-300/50 px-3 py-2"><b class="text-emerald-300">✓ ${txt}</b><span class="block font-en text-[11px] text-slate-400">${en}</span></div>`;
 const TOP=[['Microsoft','Copilot',370],['OpenAI','ChatGPT',500],['Anthropic','Claude',810]];
 const REST=[['字節跳動','豆包',40],['xAI','Grok',33],['阿里巴巴','通義千問',24],['智譜','智譜清言',18],['DeepSeek','DeepSeek',10],['月之暗面','Kimi',10],['MiniMax','海螺 AI',8],['Mistral','Mistral Vibe',4]];
@@ -2288,7 +2361,20 @@ function plans(){if(!plansOpen)return '';const T=[
  <div class="rounded-2xl bg-lime/10 ring-1 ring-lime/40 p-3"><b>領免費名額 Claim a free seat</b><p class="text-[11px] text-slate-400">前 99 名：完整講義＋影片（不含技能包）</p><form id="seatForm" class="mt-2 flex gap-2"><input id="seatEmail" type="email" maxlength="120" value="${USER?esc(USER.email):''}" placeholder="you@company.com" class="flex-1 min-w-0 rounded-full bg-black/40 ring-1 ring-white/20 px-3 py-1.5 text-sm"><input id="seatHp" class="hidden" tabindex="-1" autocomplete="off"><button class="rounded-full bg-lime text-ink font-black px-4 py-1.5 text-sm">領取</button></form><p id="seatMsg" class="text-xs mt-1"></p></div></div>
  ${PREVIEW?`<div class="mt-4 rounded-2xl bg-amber-400/10 ring-1 ring-amber-300/40 p-3 text-sm"><b class="text-amber-300">預覽用（只有網址加 ?preview=1 才看得到）</b>：用哪個身分看這一頁 <span class="inline-flex gap-1.5 ml-1">${['guest','member','paid'].map(t=>`<button data-tier="${t}" class="rounded-full px-3 py-1 text-xs font-bold ${t===tier?'bg-amber-300 text-black':'bg-white/10'}">${TIERNAME[t]}</button>`).join('')}</span></div>`:''}
  </div></div>`}
-function render(){$('goal').innerHTML=goal();$('map').innerHTML=map();$('diary').innerHTML=diary();$('stage').innerHTML=stage();$('news').innerHTML=news();let pv=document.getElementById('plansBox');if(!pv){pv=document.createElement('div');pv.id='plansBox';document.body.appendChild(pv)}pv.innerHTML=plans();if(plansOpen)gsiRender()}
+/* ===== 每日引導效果：每一課換一種 ===== */
+const FXS=[['spot','聚光燈'],['ripple','漣漪'],['hand','指一指'],['neon','霓虹'],['marker','螢光筆'],['wiggle','搖一搖'],['arrow','箭頭'],['ants','虛線框'],['sparkle','星光'],['float','漂浮'],['flow','流光框'],['breathe','呼吸'],['tag','點這裡'],['heart','心跳'],['pin','便利貼'],['sonar','聲納'],['drop','掉下來'],['uline','畫底線'],['glitch','故障風'],['aim','瞄準框'],['rainbow','彩虹框'],['shine','閃光'],['party','派對']];
+function applyFx(){const S=$('stage'),lb=document.getElementById('lb');if(!S)return;const F=FXS[cur%FXS.length];S.dataset.fx=lb?F[0]:'';S.style.setProperty('--h',(cur*47%360)+'deg');if(!lb)return;
+ const LV=LES[cur],L=LV&&LV[ls];let T=[];
+ if(L&&L.done()){const n=document.getElementById('next');if(n&&!n.disabled)T=[n]}
+ else{const cb=document.getElementById('lesDone');if(cb&&!cb.checked)T=[cb.closest('label')];
+  if(!T.length)T=[...lb.querySelectorAll('button[class*="ring-lime/"],button[class*="animate-pulse"]')];
+  if(!T.length)T=[...lb.querySelectorAll('[data-g4]')];
+  if(!T.length)T=[...lb.querySelectorAll('button:not([data-cp]),input[type=number]')].slice(0,3);}
+ T=T.filter(Boolean).slice(0,8);
+ if(F[0]==='spot'&&T.length){let a=T[0];if(T.length>1){while(a&&a!==lb&&!T.every(x=>a.contains(x)))a=a.parentElement}if(a&&a!==lb)a.classList.add('tgt-spot');else T.forEach(x=>x.classList.add('tgt-spot'))}
+ else T.forEach(x=>x.classList.add('tgt'));
+ const h=lb.querySelector('p');if(h&&!h.querySelector('.fxchip'))h.insertAdjacentHTML('beforeend',`<span class="fxchip">✨ 今日引導：${F[1]}</span>`)}
+function render(){$('goal').innerHTML=goal();$('map').innerHTML=map();$('diary').innerHTML=diary();$('stage').innerHTML=stage();$('news').innerHTML=news();let pv=document.getElementById('plansBox');if(!pv){pv=document.createElement('div');pv.id='plansBox';document.body.appendChild(pv)}pv.innerHTML=plans();if(plansOpen)gsiRender();applyFx()}
 document.addEventListener('submit',async e=>{if(e.target.id!=='seatForm')return;e.preventDefault();const m=document.getElementById('seatMsg'),v=document.getElementById('seatEmail').value.trim();
  if(!reEmail.test(v)){m.className='text-xs mt-1 text-rose-300';m.textContent='請輸入正確的 Email';return}
  m.className='text-xs mt-1 text-slate-300';m.textContent='送出中…';
