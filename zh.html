@@ -1742,7 +1742,7 @@ setInterval(flush,15000);addEventListener("visibilitychange",()=>{if(document.vi
 function seatsFrom(r){if(r&&typeof r.left==="number"){SEATS=Math.max(0,SEATCAP-r.left);render()}}
 fetch(API+"?t=seats").then(r=>r.json()).then(seatsFrom).catch(()=>{});
 /* Google 登入：填入用戶端 ID 才會啟用（https://console.cloud.google.com → API 和服務 → 憑證） */
-const GCLIENT="";
+const GCLIENT="673630534256-7a47rpfabn9tf9947fci5brn0723q47f.apps.googleusercontent.com";
 const PREVIEW=/[?&]preview=1/.test(location.search);
 let USER=null;try{USER=JSON.parse(LS.get('arpuser')||'null')}catch(e){}
 if(!PREVIEW&&tier==='paid')tier=USER?'member':'guest';
