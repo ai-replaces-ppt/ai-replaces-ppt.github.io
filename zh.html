@@ -339,6 +339,9 @@
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
   }
+  .mt-auto {
+    margin-top: auto;
+  }
   .mr-1\.5 {
     margin-right: calc(var(--spacing) * 1.5);
   }
@@ -426,8 +429,17 @@
   .min-h-0 {
     min-height: 0px;
   }
+  .min-h-\[48px\] {
+    min-height: 48px;
+  }
   .min-h-\[62vh\] {
     min-height: 62vh;
+  }
+  .min-h-\[100px\] {
+    min-height: 100px;
+  }
+  .min-h-\[110px\] {
+    min-height: 110px;
   }
   .min-h-\[120px\] {
     min-height: 120px;
@@ -465,6 +477,9 @@
   .w-20 {
     width: calc(var(--spacing) * 20);
   }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
   .w-28 {
     width: calc(var(--spacing) * 28);
   }
@@ -485,6 +500,9 @@
   }
   .min-w-0 {
     min-width: 0px;
+  }
+  .min-w-\[140px\] {
+    min-width: 140px;
   }
   .flex-1 {
     flex: 1;
@@ -521,6 +539,9 @@
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .grid-cols-7 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -649,6 +670,9 @@
   .bg-\[\#0d1117\] {
     background-color: #0d1117;
   }
+  .bg-\[\#0f1a12\] {
+    background-color: #0f1a12;
+  }
   .bg-\[\#ff0033\] {
     background-color: #ff0033;
   }
@@ -691,6 +715,12 @@
       background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
     }
   }
+  .bg-black\/50 {
+    background-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
   .bg-black\/70 {
     background-color: color-mix(in srgb, #000 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -719,6 +749,12 @@
     background-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-emerald-400) 20%, transparent);
+    }
+  }
+  .bg-emerald-400\/30 {
+    background-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-400) 30%, transparent);
     }
   }
   .bg-emerald-500\/15 {
@@ -771,6 +807,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-pink) 15%, transparent);
     }
+  }
+  .bg-rose-400 {
+    background-color: var(--color-rose-400);
   }
   .bg-rose-500\/30 {
     background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 30%, transparent);
@@ -871,6 +910,9 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -915,6 +957,9 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
@@ -1080,6 +1125,9 @@
   .text-white {
     color: var(--color-white);
   }
+  .not-italic {
+    font-style: normal;
+  }
   .line-through {
     text-decoration-line: line-through;
   }
@@ -1091,6 +1139,9 @@
   }
   .accent-emerald-400 {
     accent-color: var(--color-emerald-400);
+  }
+  .opacity-30 {
+    opacity: 30%;
   }
   .opacity-40 {
     opacity: 40%;
@@ -1228,6 +1279,10 @@
     @supports (color: color-mix(in lab, red, red)) {
       --tw-ring-color: color-mix(in oklab, var(--color-white) 40%, transparent);
     }
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
   .drop-shadow {
     --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
@@ -1374,6 +1429,10 @@
     .md\:border-b-0 {
       border-bottom-style: var(--tw-border-style);
       border-bottom-width: 0px;
+    }
+    .md\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
     }
     .md\:text-3xl {
       font-size: var(--text-3xl);
@@ -1533,6 +1592,11 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -1675,6 +1739,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -1767,7 +1832,7 @@ const zn=n=>`<span class="inline-grid place-items-center h-5 px-2 mr-1.5 whitesp
 /* 6 章 19 節 */
 const CH=[
  {k:1,zh:'免費 AI 工具',en:'Free AI tools',subs:['為什麼 AI 可以免費用','下載與登入防詐騙','我用過的三家']},
- {k:2,zh:'請 AI 查資料',en:'Research with AI',subs:['你還在手動做 PPT 嗎','請 AI 生成 PPT','請 AI 生成網頁','比對耗時']},
+ {k:2,zh:'讓 AI 幫你省一個下午',en:'Save an afternoon with AI',subs:['你還在手動做 PPT 嗎？先讓 AI 查資料','同一份大綱，做成 PPT 和網頁','計時挑戰：手動 vs AI']},
  {k:3,zh:'確認 AI 理解',en:'Check AI understood',subs:['生成圖片確認','簡報大綱','PPT 做不到的動畫']},
  {k:4,zh:'寫成 Skill',en:'Turn it into a Skill',subs:['分別測試各家 AI','三個模板']},
  {k:5,zh:'模擬發布',en:'Publish it',subs:['認識 GitHub','引導 AI 找資源','讓 AI 指導發布','分享網址']},
@@ -1776,10 +1841,10 @@ const DAYS=[];CH.forEach(c=>c.subs.forEach((s,i)=>DAYS.push({ch:c.k,sec:c.k+'.'+
 /* 每一節對應的 YouTube Shorts 與官網文章 */
 const VID={'2lDaCySKFp0':'Stop emailing slide decks. Send a link instead.','dSLNPzxsLCU':'Stop making people scroll. One screen, tap to switch.','BfPgvD0FwWs':'"Go to slide 23"? Give every page its own link.','vaYP1DOk9i0':'Nobody reads bullet points. Turn them into tap cards','3_H6vjTAFsU':'Lost on slide 23? Put the agenda on top, tap to jump'};
 const ART={'why-ai-is-free.html':['Why you can use AI for free','待上傳'],'turn-powerpoint-into-web-page-with-ai.html':['How to turn a PowerPoint into a web page with AI',''],'share-powerpoint-as-link.html':['How to share a PowerPoint as a link',''],'link-to-specific-slide.html':['How to link to one specific slide',''],'make-powerpoint-readable-on-phone.html':['How to make a PowerPoint easy to read on a phone','']};
-const MEDIA={0:{a:['why-ai-is-free.html']},5:{a:['turn-powerpoint-into-web-page-with-ai.html']},8:{v:['3_H6vjTAFsU']},9:{v:['dSLNPzxsLCU','vaYP1DOk9i0']},15:{v:['2lDaCySKFp0','BfPgvD0FwWs'],a:['share-powerpoint-as-link.html','link-to-specific-slide.html']}};
+const MEDIA={0:{a:['why-ai-is-free.html']},4:{a:['turn-powerpoint-into-web-page-with-ai.html']},7:{v:['3_H6vjTAFsU']},8:{v:['dSLNPzxsLCU','vaYP1DOk9i0']},14:{v:['2lDaCySKFp0','BfPgvD0FwWs'],a:['share-powerpoint-as-link.html','link-to-specific-slide.html']}};
 const EXTRA=['make-powerpoint-readable-on-phone.html']; /* 沒有直接對應的小節 */
 const artLink=f=>ART[f][1]==='待上傳'?`<span class="text-slate-300">${ART[f][0]}</span>`:`<a class="text-lime underline" href="${SITE+f}" target="_blank" rel="noopener">${ART[f][0]}</a>`;
-const READY=[0,1,2];
+const READY=[0,1,2,3,4,5];
 const TIERNAME={guest:'訪客 Guest',member:'已登入 Member',paid:'付費版 Pro'};
 let cur=0,ls=+st.ls0||0,newsOpen=null;
 
@@ -1787,7 +1852,7 @@ const doneN=()=>DAYS.filter((_,i)=>st['d'+i]).length;
 function goal(){const p=Math.round(doneN()/DAYS.length*100),R=2*Math.PI*22;
  return `<svg viewBox="0 0 56 56" class="w-14 h-14 flex-none -rotate-90"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle cx="28" cy="28" r="22" fill="none" stroke="#c6ff3d" stroke-width="7" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${R*(1-p/100)}" class="transition-all duration-1000"/></svg>
  <span class="min-w-0"><span class="block text-[10px] font-bold tracking-widest text-lime">${zn(1)}終點 ・ 以終為始 <span class="font-en">GOAL</span></span><b class="block font-black text-base leading-tight">0 元，做出第一份會動的網頁簡報</b><span class="block font-en text-[11px] text-slate-400">Build your first interactive web deck — free</span><span class="block text-[11px] text-slate-300">進度 <b class="font-en text-lime">${p}%</b> ・ 已上 <b class="font-en">${doneN()}</b>/${DAYS.length} 課 ・ 資料截至 <span class="font-en">2026.12.12</span></span></span>`}
-function map(){return `<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1"><span class="text-[10px] font-bold text-lime">${zn(2)}學習地圖 ・ 主結構 6 章／次結構 19 節 <span class="font-en">Learning map</span></span><span class="flex flex-wrap gap-1.5 whitespace-nowrap"><a href="./" class="rounded-full bg-white/10 ring-1 ring-white/30 font-bold text-[11px] px-2.5 py-0.5 no-underline text-slate-100">English</a><a href="${YT}" target="_blank" rel="noopener" class="rounded-full bg-[#ff0033] text-white font-black text-[11px] px-2.5 py-0.5 no-underline">▶ YouTube</a><button data-plans class="rounded-full bg-lime text-ink font-black text-[11px] px-2.5 py-0.5">免費講義 已領 <span class="font-en">${SEATS}/${SEATCAP}</span></button><button data-plans class="rounded-full bg-white/10 ring-1 ring-white/30 font-black text-[11px] px-2.5 py-0.5">${TIERNAME[tier]} ▾</button></span></div>
+function map(){return `<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1"><span class="text-[10px] font-bold text-lime">${zn(2)}學習地圖 ・ 主結構 6 章／次結構 ${DAYS.length} 節 <span class="font-en">Learning map</span></span><span class="flex flex-wrap gap-1.5 whitespace-nowrap"><a href="./" class="rounded-full bg-white/10 ring-1 ring-white/30 font-bold text-[11px] px-2.5 py-0.5 no-underline text-slate-100">English</a><a href="${YT}" target="_blank" rel="noopener" class="rounded-full bg-[#ff0033] text-white font-black text-[11px] px-2.5 py-0.5 no-underline">▶ YouTube</a><button data-plans class="rounded-full bg-lime text-ink font-black text-[11px] px-2.5 py-0.5">免費講義 已領 <span class="font-en">${SEATS}/${SEATCAP}</span></button><button data-plans class="rounded-full bg-white/10 ring-1 ring-white/30 font-black text-[11px] px-2.5 py-0.5">${TIERNAME[tier]} ▾</button></span></div>
  <div class="grid grid-cols-3 md:grid-cols-6 gap-1.5 mt-1 flex-1">${CH.map(c=>{const ids=DAYS.map((d,i)=>[d,i]).filter(x=>x[0].ch===c.k),dn=ids.filter(x=>st['d'+x[1]]).length;return `<button data-ch="${c.k}" class="relative overflow-hidden rounded-xl px-2 py-1.5 text-left bg-slate-900/80 ring-1 ring-white/10 hover:ring-lime transition ${DAYS[cur].ch===c.k?'glow':''}"><span class="absolute inset-y-0 left-0 bg-lime/15 transition-all" style="width:${dn/ids.length*100}%"></span><b class="relative block text-[13px] leading-tight">${c.k}. ${c.zh}</b><span class="relative block font-en text-[10px] text-slate-400 truncate">${c.en}</span><span class="relative flex gap-0.5 mt-1">${ids.map(x=>`<i class="block w-2 h-2 rounded-sm ${st['d'+x[1]]?'bg-lime':'bg-white/20'}"></i>`).join('')}</span><span class="relative font-en text-[11px] font-extrabold">${dn}/${ids.length} 節</span></button>`}).join('')}</div>`}
 function diary(){let streak=0;while(st['d'+streak])streak++;
  return `<div>${zn(3)}<b>成長日記累積</b></div><p class="font-en text-[11px] text-slate-400">Growth diary — all you have done</p>
@@ -1916,7 +1981,131 @@ Claude：做網頁理解最正確
 
 Day 3: Images, videos, web pages. Pick the right AI for the job.</pre></div>
  <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d2?'checked':''}><b>D3 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 3 done</span></label>`}];
-const LES={0:LV1,1:LV2,2:LV3};
+/* ===== D4 = 2.1 你還在手動做 PPT 嗎？先讓 AI 查資料 ===== */
+const IND=['鞋業','襪業','包袋業','螺旋槳','保健食品'],TOPIC=['更換材料','產線改善','導入新設備'];
+const promptOf=(a,b)=>`我要向【${a}】工廠的主管提一份【${b}】提案。請幫我：
+1. 上網查這個產業最近的公開資料（產值、趨勢、常見問題），每一條附上來源網址和日期。
+2. 列出這個提案會牽涉哪些部門（例如業務、生管、採購、倉庫、關務、財務、IT），每個部門最在意什麼。
+3. 整理成 6～8 頁的簡報大綱，每一頁用一句話寫出結論。
+4. 找不到來源的數字，寫「查不到」，不要自己編。`;
+const LV4=[
+ {done:()=>g('1')!==undefined,v:()=>{const a=g('1');return `<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">一份跨部門的提案，<br>手動做要多久？</h2><p class="font-en text-slate-400">How long does one proposal deck take by hand?</p>
+ <div class="mt-3">${a===undefined?coach('猜一個時間','Pick one'):good('作者幫製造業主管做提案：5 小時起跳','The author: 5 hours and up, every time')}</div>
+ <div class="grid grid-cols-3 gap-3 mt-3">${['1 小時內','2～3 小時','5 小時以上'].map((o,i)=>`<button data-g41="${i}" class="rounded-2xl py-6 text-lg md:text-xl font-black transition ${a===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===2?'bg-emerald-400 text-black':a===i?'bg-white/20 ring-2 ring-white/40':'bg-white/5 text-slate-500'}">${o}</button>`).join('')}</div>`}},
+ {done:()=>(g('2')||[]).length===3,v:()=>{const f=g('2')||[],C=[['5 小時起跳','作者幫製造業主管做的提案，每一份都要 5 小時以上；鞋業、襪業、包袋業、螺旋槳、保健食品都一樣'],['跨 7 個部門','換一種材料，就牽涉業務、生管、採購、倉庫、關務、財務、IT，每個部門在意的事都不一樣'],['動畫做不出想要的','想在同一頁把這些部門的關係講清楚，PPT 做不出來，只能一直切來切去']];return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">作者遇到的<span class="bg-pink text-white px-1">三個痛點</span></h2><p class="font-en text-slate-400">Three pains from real proposals.</p>
+ <div class="mt-3">${f.length<3?coach(`翻開三張卡（還剩 ${3-f.length} 張）`,'Flip all three'):good('考慮面廣才寫得久：先讓 AI 查資料、列出各部門在意什麼，你只負責判斷','Let AI research and map the departments; you judge')}</div>
+ <div class="grid md:grid-cols-3 gap-3 mt-3">${C.map((x,i)=>f.includes(i)?`<div class="pop rounded-2xl bg-black/40 ring-1 ring-white/15 p-3"><b class="text-lg text-pink">${x[0]}</b><p class="mt-1 text-sm">${x[1]}</p></div>`:`<button data-g42="${i}" class="rounded-2xl bg-white/10 hover:bg-white/20 ring-2 ring-lime/60 p-3 min-h-[110px] text-left"><b class="text-lg">痛點 ${i+1}</b><span class="block text-sm text-slate-400 mt-1">點一下翻開</span></button>`).join('')}</div>`}},
+ {done:()=>!!g('3c'),v:()=>{const a=g('3a'),b=g('3b'),ok=a!==undefined&&b!==undefined;return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">組出你的第一段提示詞</h2><p class="font-en text-slate-400">Build your research prompt.</p>
+ <div class="mt-3">${!ok?coach('選一個產業、一個提案主題','Pick an industry and a topic'):!g('3c')?coach('按「複製提示詞」，貼到任何一家 AI','Copy it into any AI'):good('拿到附來源的大綱，2.2 會用它','Keep the outline for 2.2')}</div>
+ <div class="mt-3 grid gap-2"><div class="flex flex-wrap gap-1.5 items-center"><b class="w-16">產業</b>${IND.map((x,i)=>`<button data-g43a="${i}" class="rounded-full px-3 py-1.5 text-sm font-bold ${a===i?'bg-lime text-ink':'bg-white/10 hover:bg-white/20'}">${x}</button>`).join('')}</div>
+ <div class="flex flex-wrap gap-1.5 items-center"><b class="w-16">主題</b>${TOPIC.map((x,i)=>`<button data-g43b="${i}" class="rounded-full px-3 py-1.5 text-sm font-bold ${b===i?'bg-lime text-ink':'bg-white/10 hover:bg-white/20'}">${x}</button>`).join('')}</div></div>
+ ${ok?`<div class="pop mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>你的提示詞</b><button data-g43c class="rounded-full ${g('3c')?'bg-white/10':'bg-lime text-ink animate-pulse'} font-bold px-3 py-1 text-xs">複製提示詞 Copy</button></div><pre id="p4" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">${esc(promptOf(IND[a],TOPIC[b]))}</pre></div>`:''}`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">叫 AI 查資料，一定要附來源；<br>查不到就寫查不到，不准它自己編。</p><p class="font-en text-slate-400 mt-1">Sources for every number. “Not found” beats made up.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題','One quick question'):a===1?good('答對了：請它附來源，或標「查不到」','Ask for the source, or mark it not found'):coach('再想一次：沒有來源的數字，主管一問就破功','A number without a source falls apart in the meeting')}</div>
+ <p class="mt-3 font-bold">AI 給了一個很漂亮的數字，但沒有附來源，你要？ <span class="font-en font-normal text-slate-400 text-xs">A nice number, no source.</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['直接放進簡報','Use it'],['請它附來源，找不到就標查不到','Ask for a source'],['換一個更漂亮的數字','Find a nicer one']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>
+ <p class="text-[11px] text-slate-400 mt-3">另外記得：客戶名稱、報價、良率這類公司內部資料，不要貼進 AI（D2）。</p>`}},
+ {done:()=>!!st.d3,v:()=>`<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d3?good('D4 完成，明天把大綱做成 PPT 和網頁','Day 4 done'):coach('收到大綱後，用這三點檢查，再勾「完成」','Check the outline, then tick done')}</div>
+ <div class="mt-3 grid md:grid-cols-3 gap-2">${[['每個數字都有來源嗎？','點開來源，確認數字真的在那一頁'],['日期新不新？','太舊的請它再找新的'],['有沒有自己編的？','沒來源又沒寫查不到的，先拿掉']].map((x,i)=>`<div class="rounded-2xl bg-black/40 p-3"><b class="font-en text-lime">${i+1}</b> <b>${x[0]}</b><p class="text-sm text-slate-300 mt-1">${x[1]}</p></div>`).join('')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post4" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post4" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D4：一份跨部門提案 5 小時起跳？
+換一種材料，就牽涉業務、生管、採購、倉庫、關務、財務、IT。
+先讓 AI 上網查資料、列出各部門在意什麼、排成大綱。
+三個規矩：每個數字附來源、日期要新、查不到就寫查不到。
+明天：同一份大綱，做成 PPT 和網頁比一比。
+
+Day 4: Let AI research and outline first. Sources for every number.</pre></div>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d3?'checked':''}><b>D4 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 4 done</span></label>`}];
+/* ===== D5 = 2.2 同一份大綱，做成 PPT 和網頁 ===== */
+const DEPT=[['業務','客戶接不接受新材料、交期會不會變'],['生管','產線要不要調整、試產排在哪一週'],['採購','新材料找誰買、價格和交期穩不穩'],['倉庫','新舊料怎麼放、舊料庫存怎麼消化'],['關務','進口稅則、產地證明有沒有變'],['財務','成本差多少、多久可以回本'],['IT','料號、BOM、系統要改哪裡']];
+const WORDS=['漂亮的','PPT','HTML'];
+const promptB=w=>`把上面的大綱做成一個 ${w} 網頁簡報。請：
+1. 全部放在同一個 HTML 檔，用瀏覽器打開就能看。
+2. 中間放提案主題，周圍放各部門的按鈕；點一個部門，就在同一頁顯示它最在意的事，其他部門留在畫面上。
+3. 每個數字旁邊附上來源。
+4. 字要大，坐在會議室後排也看得清楚。`;
+const LV5=[
+ {done:()=>g('1')!==undefined,v:()=>{const a=g('1');return `<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">只跟 AI 說「做成簡報」，<br>它最可能給你什麼？</h2><p class="font-en text-slate-400">Say only “make a presentation”. What do you get?</p>
+ <div class="mt-3">${a===undefined?coach('猜一個','Pick one'):good('多半是一頁一頁的文字，還要自己貼進 PowerPoint 排版','Mostly slide text you paste in yourself')}</div>
+ <div class="grid sm:grid-cols-3 gap-3 mt-3">${['一個能點的網頁','一頁一頁的文字，要自己排版','一份做好的 PPT 檔'].map((o,i)=>`<button data-g51="${i}" class="rounded-2xl py-5 px-2 text-lg font-black transition ${a===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===1?'bg-emerald-400 text-black':a===i?'bg-white/20 ring-2 ring-white/40':'bg-white/5 text-slate-500'}">${o}</button>`).join('')}</div>
+ ${a!==undefined?`<p class="pop mt-3 font-hand text-xl">要它直接做出能點的網頁，提示詞一定要寫：<b class="bg-lime text-ink px-2 rounded font-en not-italic">HTML</b></p>`:''}`}},
+ {done:()=>(g('2')||[]).length>=3,v:()=>{const f=g('2')||[],p=g('2p')||0,last=f[f.length-1];return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">同一個提案：<span class="bg-pink text-white px-1">切 7 頁</span> vs <span class="bg-lime text-ink px-1">一頁點開</span></h2><p class="font-en text-slate-400">Seven slides, or one page you tap.</p>
+ <div class="mt-3">${f.length<3?coach(`在右邊的網頁版點開 3 個部門（還剩 ${3-f.length} 個），左邊的 PPT 也翻翻看`,'Tap 3 departments on the right'):good('全貌一直在畫面上，聽眾的眼睛跟著你點，不會翻到後面忘了前面','The whole picture stays on screen')}</div>
+ <div class="grid md:grid-cols-2 gap-3 mt-3">
+ <div class="rounded-2xl bg-black/40 ring-1 ring-white/15 p-3"><b class="text-pink">PPT</b><span class="text-xs text-slate-400 ml-1">一頁一個部門</span>
+ <div class="mt-2 h-36 rounded-xl bg-white text-ink p-3 flex flex-col"><span class="font-en text-[10px] text-slate-500">${p+1} / 7</span><b class="text-xl md:text-2xl">${DEPT[p][0]}</b><p class="text-sm mt-1">${DEPT[p][1]}</p><p class="mt-auto text-[10px] text-slate-400">其他 6 個部門，要翻頁才看得到</p></div>
+ <div class="flex justify-between mt-2"><button data-g52p="-1" class="rounded-full bg-white/10 px-3 py-1 text-sm ${p?'':'opacity-30'}">← 上一頁</button><button data-g52p="1" class="rounded-full bg-white/10 px-3 py-1 text-sm ${p<6?'':'opacity-30'}">下一頁 →</button></div></div>
+ <div class="rounded-2xl bg-black/40 ring-1 ring-lime/40 p-3"><b class="text-lime">HTML 網頁</b><span class="text-xs text-slate-400 ml-1">同一頁，點哪個開哪個</span>
+ <div class="mt-2 rounded-xl bg-[#0f1a12] p-3"><p class="text-center font-black">鞋廠・更換材料</p>
+ <div class="grid grid-cols-4 gap-1.5 mt-2">${DEPT.map((d,i)=>`<button data-g52="${i}" class="rounded-lg py-2 text-sm font-bold transition ${i===last?'bg-lime text-ink':f.includes(i)?'bg-emerald-400/30 ring-1 ring-emerald-300':'bg-white/10 hover:bg-white/20 ring-1 ring-lime/40'}">${d[0]}</button>`).join('')}</div>
+ <div class="mt-2 min-h-[48px] rounded-lg bg-black/40 p-2 text-sm">${last===undefined?'<span class="text-slate-400">點一個部門</span>':`<b class="text-lime">${DEPT[last][0]}</b> 在意：${DEPT[last][1]}`}</div></div></div></div>`}},
+ {done:()=>!!g('3c'),v:()=>{const w=g('3w'),ok=w===2;return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">補上那個關鍵字</h2><p class="font-en text-slate-400">Fill in the one word that matters.</p>
+ <div class="mt-3">${!ok?coach(w===undefined?'空格要填哪個字，AI 才會做出能點的網頁？':'再想一次：這個字 AI 不一定會做成網頁','Which word makes a real web page?'):!g('3c')?coach('按「複製提示詞」，貼到 D4 的同一個對話','Copy it into the same chat as Day 4'):good('按對話裡的「預覽」看網頁；看不到就請它「給我完整的 HTML 檔」，存成 .html 用瀏覽器打開','Preview it, or save it as .html')}</div>
+ <div class="flex flex-wrap gap-2 mt-3">${WORDS.map((x,i)=>`<button data-g53w="${i}" class="rounded-full px-4 py-2 font-black font-en ${w===i?(i===2?'bg-lime text-ink':'bg-rose-500/70'):'bg-white/10 hover:bg-white/20 ring-2 ring-lime/50'}">${x}</button>`).join('')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>提示詞 B</b>${ok?`<button data-g53c class="rounded-full ${g('3c')?'bg-white/10':'bg-lime text-ink animate-pulse'} font-bold px-3 py-1 text-xs">複製提示詞 Copy</button>`:''}</div><pre id="p5" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">${esc(promptB(ok?'HTML':'＿＿＿＿'))}</pre></div>
+ <p class="text-[11px] text-slate-400 mt-2">想比較的話，先貼提示詞 A：「把上面的大綱做成 PPT 投影片，每個部門一頁，每頁寫標題和三個重點。」</p>`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">提示詞一定要寫 HTML；<br>一頁講完，不用切來切去。</p><p class="font-en text-slate-400 mt-1">Always say HTML. One page, no flipping.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題','One quick question'):a===1?good('答對了：在同一頁點「倉庫」就好','Just tap Warehouse on the same page'):coach('再想一次：網頁版的全貌一直都在畫面上','Everything is on one page')}</div>
+ <p class="mt-3 font-bold">報告到一半，主管問「這個改了，倉庫怎麼辦？」用 HTML 簡報，你要？ <span class="font-en font-normal text-slate-400 text-xs">“What about the warehouse?”</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['翻回第 5 頁','Flip back to slide 5'],['在同一頁點「倉庫」','Tap Warehouse'],['說會後再補','Answer later']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>`}},
+ {done:()=>!!st.d4,v:()=>`<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d4?good('D5 完成，明天計時比一比','Day 5 done'):coach('把 PPT 和網頁兩個結果都存下來，再勾「完成」','Save both results, then tick done')}</div>
+ <div class="mt-3 overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5"></th><th class="p-1.5 text-pink">PPT</th><th class="p-1.5 text-lime">HTML 網頁</th></tr>${[['講 7 個部門','切 7 頁，一頁一個','同一頁，點哪個開哪個'],['聽眾的注意力','翻到後面，忘了前面','全貌一直在畫面上'],['改內容','一頁一頁自己改','跟 AI 說一句話'],['會後分享','寄一個大檔案','一個檔案，手機也能開']].map(r=>`<tr class="border-t border-white/10"><td class="p-1.5 font-bold">${r[0]}</td><td class="p-1.5">${r[1]}</td><td class="p-1.5">${r[2]}</td></tr>`).join('')}</table></div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post5" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post5" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D5：同一份大綱，PPT 和網頁差在哪？
+跨 7 個部門的提案，PPT 要切 7 頁；
+做成 HTML 網頁，一頁就講完，點哪個部門開哪個。
+關鍵：提示詞一定要寫「HTML」。
+明天：手動 vs AI，計時比一比。
+
+Day 5: Always say HTML. One page, no flipping.</pre></div>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d4?'checked':''}><b>D5 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 5 done</span></label>`}];
+/* ===== D6 = 2.3 計時挑戰：手動 vs AI ===== */
+const RUNS=[['手動做 PPT','自己查資料、排大綱、一頁一頁做','text-rose-300','bg-rose-400'],['AI 做 PPT','2.1 查資料＋提示詞 A，再自己排版','text-amber-300','bg-amber-300'],['AI 做網頁','2.1 查資料＋提示詞 B，按預覽','text-lime','bg-lime']];
+const fmtM=m=>m>=60?`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:''}`:`${m} 分`;
+setInterval(()=>{document.querySelectorAll('[data-tick]').forEach(e=>{const s=Math.floor((Date.now()- +e.dataset.tick)/1000);e.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`})},1000);
+const LV6=[
+ {done:()=>g('1')!==undefined,v:()=>{const a=g('1');return `<p class="text-xs font-bold text-pink">第 1 步 猜猜看 <span class="font-en">Guess</span></p>
+ <h2 class="font-black text-3xl md:text-4xl leading-tight mt-1">用了 AI 之後，<br>哪件事還是要你自己做？</h2><p class="font-en text-slate-400">With AI, what is still your job?</p>
+ <div class="mt-3">${a===undefined?coach('猜一個','Pick one'):good('確認數字和各部門的意見：AI 列的只是草稿','Checking numbers and departments. AI gives a draft')}</div>
+ <div class="grid sm:grid-cols-3 gap-3 mt-3">${['上網查資料','排版、做動畫','確認數字和各部門的意見'].map((o,i)=>`<button data-g61="${i}" class="rounded-2xl py-5 px-2 text-lg font-black transition ${a===undefined?'bg-white/10 hover:bg-white/20 ring-2 ring-lime/60':i===2?'bg-emerald-400 text-black':a===i?'bg-white/20 ring-2 ring-white/40':'bg-white/5 text-slate-500'}">${o}</button>`).join('')}</div>`}},
+ {done:()=>(g('2')||[]).length===3,v:()=>{const f=g('2')||[],C=[['從打開 AI 開始算','到可以拿去報告為止，中間等 AI 的時間也算'],['檢查也要算進去','來源、日期、有沒有自己編的，D4 的三件事做完才算數'],['手動填你平常的時間','填你平常做一份提案要多久；沒做過，可以參考作者的 5 小時起跳']];return `<p class="text-xs font-bold text-cyan">第 2 步 為什麼 <span class="font-en">Why</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">計時的<span class="bg-lime text-ink px-1">三個規則</span></h2><p class="font-en text-slate-400">Three rules so the race is fair.</p>
+ <div class="mt-3">${f.length<3?coach(`翻開三張卡（還剩 ${3-f.length} 張）`,'Flip all three'):good('規則一樣，比出來的時間才準','Same rules, fair numbers')}</div>
+ <div class="grid md:grid-cols-3 gap-3 mt-3">${C.map((x,i)=>f.includes(i)?`<div class="pop rounded-2xl bg-black/40 ring-1 ring-white/15 p-3"><b class="text-lg text-lime">${x[0]}</b><p class="mt-1 text-sm">${x[1]}</p></div>`:`<button data-g62="${i}" class="rounded-2xl bg-white/10 hover:bg-white/20 ring-2 ring-lime/60 p-3 min-h-[100px] text-left"><b class="text-lg">規則 ${i+1}</b><span class="block text-sm text-slate-400 mt-1">點一下翻開</span></button>`).join('')}</div>`}},
+ {done:()=>{const m=g('3m')||{};return m[0]>0&&m[2]>0},v:()=>{const m=g('3m')||{},t=g('3t')||{},mx=Math.max(1,...[0,1,2].map(i=>m[i]||0)),ok=m[0]>0&&m[2]>0;return `<p class="text-xs font-bold text-amber-300">第 3 步 動手 <span class="font-en">Try it</span></p>
+ <h2 class="font-black text-2xl md:text-3xl leading-tight mt-1">計時比一比</h2><p class="font-en text-slate-400">Time it yourself.</p>
+ <div class="mt-3">${!(m[0]>0)?coach('先填手動那一列：你平常做一份提案要幾分鐘？','Fill in your usual manual time'):!(m[2]>0)?coach('做 AI 網頁時按「開始」，做完按「停」；做過了也可以直接填分鐘','Start the timer, or type the minutes'):good(`AI 做網頁比手動少了 ${fmtM(Math.max(0,m[0]-m[2]))}`,'Time saved')}</div>
+ <div class="grid gap-2 mt-3">${RUNS.map((r,i)=>`<div class="rounded-xl bg-white/5 p-2.5"><div class="flex flex-wrap items-center gap-2"><b class="${r[2]} w-24">${r[0]}</b><span class="text-xs text-slate-400 flex-1 min-w-[140px]">${r[1]}</span>
+ ${i===0?`<button data-g63q="300" class="rounded-full bg-white/10 px-2 py-1 text-xs">作者：5 小時</button>`:t[i]?`<b data-tick="${t[i]}" class="font-en text-lime w-14">00:00</b><button data-g63s="${i}" class="rounded-full bg-pink text-white font-bold px-3 py-1 text-xs">停 Stop</button>`:`<button data-g63s="${i}" class="rounded-full bg-lime text-ink font-bold px-3 py-1 text-xs">開始 Start</button>`}
+ <label class="flex items-center gap-1 text-xs"><input data-g63i="${i}" type="number" min="0" inputmode="numeric" value="${m[i]||''}" class="w-20 rounded-lg bg-black/50 ring-1 ring-white/20 px-2 py-1 text-right font-en">分</label></div>
+ <div class="h-3 rounded bg-white/10 mt-2 overflow-hidden"><i class="block h-full ${r[3]} transition-all" style="width:${(m[i]||0)/mx*100}%"></i></div></div>`).join('')}</div>
+ ${ok?`<p class="pop mt-3 font-hand text-xl">省下的時間，拿去找各部門的同事確認 AI 列的重點。</p>`:''}`}},
+ {done:()=>g('4')===1,v:()=>{const a=g('4');return `<p class="text-xs font-bold text-emerald-300">第 4 步 記一句 <span class="font-en">Remember one line</span></p>
+ <div class="mt-2 rounded-3xl bg-gradient-to-br from-lime/20 to-transparent ring-1 ring-lime/50 p-4"><p class="font-hand text-2xl md:text-3xl leading-snug">AI 省下的是做的時間，不是想的時間；<br>省下來的，拿去跟各部門確認。</p><p class="font-en text-slate-400 mt-1">AI saves making time, not thinking time.</p></div>
+ <div class="mt-3">${a===undefined?coach('小測驗：只有一題','One quick question'):a===1?good('答對了：AI 列的是草稿，問過本人才算數','Ask the person who owns it'):coach('再想一次：AI 列的每個部門重點，都只是草稿','It is only a draft')}</div>
+ <p class="mt-3 font-bold">AI 列出「關務最在意產地證明」，你要？ <span class="font-en font-normal text-slate-400 text-xs">AI says customs cares about origin papers.</span></p>
+ <div class="grid sm:grid-cols-3 gap-2 mt-2">${[['直接寫進提案','Put it in'],['問關務的同事確認一次','Ask the customs team'],['看不懂就刪掉','Delete it']].map((o,i)=>`<button data-g4="${i}" class="rounded-xl p-3 font-bold transition ${a===undefined?'bg-white/10 hover:bg-white/20':i===1&&a===1?'bg-emerald-400 text-black':a===i?'bg-rose-500/70':'bg-white/10'}">${o[0]}<span class="block font-en text-xs font-normal">${o[1]}</span></button>`).join('')}</div>`}},
+ {done:()=>!!st.d5,v:()=>{const m=g('3m')||{};const f=i=>m[i]>0?fmtM(m[i]):'＿＿';return `<p class="text-xs font-bold text-violet-300">第 5 步 分享 <span class="font-en">Share</span></p>
+ <div class="mt-2">${st.d5?good('D6 完成，第 2 章全部學完','Day 6 done. Chapter 2 complete'):coach('分享你的計時結果，再勾「完成」','Share your times, then tick done')}</div>
+ <div class="mt-3 rounded-2xl bg-black/40 p-3"><div class="flex items-center justify-between"><b>分享稿 Post</b><button data-cp="post6" class="rounded-full bg-white/10 px-3 py-1 text-xs">複製 Copy</button></div><pre id="post6" class="whitespace-pre-wrap font-zh text-[13px] text-slate-200 mt-2">AI 自學 D6：同一份跨部門提案，我計時比了一下
+手動做 PPT：${f(0)}
+AI 做 PPT：${f(1)}
+AI 做網頁：${f(2)}
+（含檢查來源的時間）
+省下的時間，拿去跟各部門確認重點。
+
+Day 6: I timed it. Manual vs AI.</pre></div>
+ <p class="mt-3 text-sm text-slate-300">下一章：AI 做出來跟你想的不一樣時，先讓它說出它理解的內容，確認對了再做（第 3 章）。</p>
+ <label class="mt-3 flex items-center gap-3 rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-300/40 p-3 cursor-pointer"><input type="checkbox" id="lesDone" class="w-6 h-6 accent-emerald-400" ${st.d5?'checked':''}><b>D6 完成，勾進成長日記</b><span class="font-en text-xs text-slate-400">Mark Day 6 done</span></label>`}}];
+const LES={0:LV1,1:LV2,2:LV3,3:LV4,4:LV5,5:LV6};
 function media(i){const m=MEDIA[i];if(!m)return '<p class="text-slate-500 text-xs mt-2">這一節還沒有影片或文章。</p>';
  return `${m.v?`<p class="font-bold mt-3">相關影片 <span class="font-en text-xs text-slate-400">YouTube Shorts</span></p><div class="grid sm:grid-cols-2 gap-2 mt-1">${m.v.map(id=>`<a href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener" class="flex gap-2 items-center rounded-xl bg-white/5 hover:bg-white/10 p-2 no-underline text-slate-100"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" class="w-16 h-20 object-cover rounded-lg bg-black/40" onerror="this.style.display='none'"><span class="text-xs"><b class="text-[#ff6680]">▶ Shorts</b><br>${esc(VID[id])}</span></a>`).join('')}</div>`:''}
  ${m.a?`<p class="font-bold mt-3">官網文章 <span class="font-en text-xs text-slate-400">Guides</span></p><ul class="mt-1 space-y-1">${m.a.map(f=>`<li>${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}</li>`).join('')}</ul>`:''}`}
@@ -1978,6 +2167,20 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-st]')){ls=+b.dataset.st;st['ls'+cur]=ls;save();render();return}
  if(b=t.closest('[data-nw]')){newsOpen=newsOpen===b.dataset.nw?null:b.dataset.nw;$('news').innerHTML=news();return}
  if(b=t.closest('[data-g1]')){if(g('1')===undefined)g('1',+b.dataset.g1);render();return}
+ if(b=t.closest('[data-g61]')){if(g('1')===undefined)g('1',+b.dataset.g61);render();return}
+ if(b=t.closest('[data-g62]')){const f=g('2')||[],i=+b.dataset.g62;if(!f.includes(i))g('2',[...f,i]);render();return}
+ if(b=t.closest('[data-g63q]')){g('3m',{...(g('3m')||{}),0:+b.dataset.g63q});render();return}
+ if(b=t.closest('[data-g63s]')){const i=+b.dataset.g63s,T={...(g('3t')||{})};if(T[i]){g('3m',{...(g('3m')||{}),[i]:Math.max(1,Math.round((Date.now()-T[i])/60000))});delete T[i]}else T[i]=Date.now();g('3t',T);render();return}
+ if(b=t.closest('[data-g51]')){if(g('1')===undefined)g('1',+b.dataset.g51);render();return}
+ if(b=t.closest('[data-g52p]')){g('2p',Math.max(0,Math.min(6,(g('2p')||0)+(+b.dataset.g52p))));render();return}
+ if(b=t.closest('[data-g52]')){const f=(g('2')||[]).filter(x=>x!==+b.dataset.g52);g('2',[...f,+b.dataset.g52]);render();return}
+ if(b=t.closest('[data-g53w]')){g('3w',+b.dataset.g53w);render();return}
+ if(t.closest('[data-g53c]')){const txt=$('p5').innerText;try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(x){}g('3c',1);render();return}
+ if(b=t.closest('[data-g41]')){if(g('1')===undefined)g('1',+b.dataset.g41);render();return}
+ if(b=t.closest('[data-g42]')){const f=g('2')||[],i=+b.dataset.g42;if(!f.includes(i))g('2',[...f,i]);render();return}
+ if(b=t.closest('[data-g43a]')){g('3a',+b.dataset.g43a);render();return}
+ if(b=t.closest('[data-g43b]')){g('3b',+b.dataset.g43b);render();return}
+ if(t.closest('[data-g43c]')){const txt=$('p4').innerText;try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(x){}g('3c',1);render();return}
  if(b=t.closest('[data-g31]')){if(g('1')===undefined)g('1',+b.dataset.g31);render();return}
  if(b=t.closest('[data-g32]')){const f=g('2')||[],i=+b.dataset.g32;if(!f.includes(i))g('2',[...f,i]);render();return}
  if(b=t.closest('[data-g33]')){const [i,k]=b.dataset.g33.split('-').map(Number),m={...(g('3')||{})};m[i]=k;g('3',m);render();return}
@@ -1991,7 +2194,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.id==='prev'){ls--;st['ls'+cur]=ls;save();render();return}
  if(t.id==='next'){const LV=LES[cur];if(LV&&ls<LV.length-1&&LV[ls].done()){ls++;st['ls'+cur]=ls;save();render()}return}
  if(t.closest('#goal')){cur=0;ls=+st['ls0']||0;render()}});
-document.addEventListener('change',e=>{if(e.target.id==='lesDone'){st[dk()]=e.target.checked;save();render()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.g63i!==undefined){const v=Math.max(0,Math.round(+e.target.value||0));g('3m',{...(g('3m')||{}),[+e.target.dataset.g63i]:v});render();return}if(e.target.id==='lesDone'){st[dk()]=e.target.checked;save();render()}});
 if(/^#(seat|5)$/.test(location.hash))plansOpen=true;
 render();track('view','zh-home');setTimeout(flush,1500);
 }
