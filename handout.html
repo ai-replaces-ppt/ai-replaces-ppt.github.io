@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Handout v0.3 (2026-12-11): Sections 1-3 of 7 published. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
+/* Handout v0.4 (2026-12-12): Sections 1-4 of 7 published. v0.3 (2026-12-11): Sections 1-3. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
 :root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -82,7 +82,7 @@ h1{font:900 clamp(28px,4vw,50px)/1.05 Inter;letter-spacing:-.035em;margin:4px 0 
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.2 · <a href="./">Back to the site</a></span></div>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.4 · <a href="./">Back to the site</a></span></div>
   <nav class="st" id="st" aria-label="Course outline"></nav>
   <nav class="l2" id="l2" aria-label="Pages in this section"></nav>
 </header>
@@ -147,7 +147,35 @@ const L=[
          ["Tap one","The reader picks the one they want to see.",""],
          ["The others shrink","The other items get narrower and move aside.","When you tapped this step, the flow on the left got narrower."],
          ["The detail gets the room","The chosen detail has enough space to be explained properly.",""]]}]},
- {n:"Visuals",c:"#ff8a1f",subs:[]},
+ {n:"Visuals",c:"#ff8a1f",subs:[
+  {t:"Bolder every time",lead:"Each page tries <mark>at least one new technique</mark>, or reuses one that people told you was good.",
+   hook:["Does the tenth document you made look the same as the first?","The same suit worn for ten years, introduced every morning as today's new look."],
+   flow:[["Open the last one","Start by opening the page you made last time and look for one place you could push further.",""],
+         ["Pick one new technique","A new theme metaphor, a small simulation, a transition, flip cards: pick one.","Choose one technique from this list and note where it would go on your own page."],
+         ["Build this one","Put the new technique into this page. One is enough.",""],
+         ["Or reuse what worked","If readers told you a style was good, you can simply use it again.",""]]},
+  {t:"Avoid the look everyone spots as AI",lead:"Take colours and type <mark>from the topic itself</mark>. Any typeface is allowed if the topic calls for it.",
+   hook:["When the reader sees at a glance that AI made it, your effort gets discounted.","A hundred people hand in reports, and every one is cream-coloured with orange cards."],
+   flow:[["No cream background","The off-white background is the first thing AI tools reach for.",""],
+         ["No thin serif headline","Thin, newspaper-style letters used as the big title.",""],
+         ["No rows of orange cards","Row after row of identical orange boxes.",""],
+         ["Colour and type from the topic","A page about a factory uses factory colours. A page about a subway uses the line colours. Choose the typeface the same way.","Write down three colours you would see if you stood inside your topic. Start from those."]]},
+  {t:"A character of your own",lead:"One character or symbol of your own, so <mark>every page is recognisably yours</mark>.",
+   hook:["Do people remember your page, or only what it said?","A fluffy white dog suddenly sitting in the corner of a finance report."],
+   flow:[["One master drawing","Your own character or symbol, kept as a single master picture.",""],
+         ["Keep it hand-drawn","Don't polish it until it is perfect. The hand-drawn feel is what makes it recognisable.",""],
+         ["Put it on every page","As a guide, as a reminder, or as the sign-off at the end.","Think of one character or symbol that could stand for you. Sketch it in 30 seconds."],
+         ["It becomes your signature","People see the character and know who made the page.",""]]},
+  {t:"Eight jobs, one tool each",lead:"Each design helper <mark>does one job</mark>. Reach for the one you need, not for all of them.",
+   hook:["You don't have to work it out alone: these methods are already written down.","A toolbox with eight tools, and you keep driving screws with the hammer."],
+   flow:[["An anti-cliche list","A list of the things AI pages usually look like, so you can avoid them one by one.",""],
+         ["A style library","Look at many styles first, then pick one or mix two.",""],
+         ["Adjustment words","One short instruction, such as bolder or quieter, changes the page without starting over.","Take one of your pages and ask the AI to make it bolder. Then ask for quieter. Keep the one you like."],
+         ["A check before you ship","Go through a checklist item by item before you send the page out.",""],
+         ["Contrast of 4.5 to 1","Text against its background should reach a contrast ratio of at least 4.5 to 1, or it is hard to read.",""],
+         ["Animation, used sparingly","An animation library such as GSAP. Move only what needs to move.",""],
+         ["Design to code","Turn a design mock-up into working page code.",""],
+         ["Page to video","Turn a web presentation into a video you can post again elsewhere.",""]]}]},
  {n:"Learning",c:"#a855f7",subs:[]},
  {n:"Principles",c:"#14b8a6",subs:[]},
  {n:"Skills",c:"#facc15",subs:[]}
@@ -168,7 +196,7 @@ function render(){const p=P[cur],l=L[p.li],s=l.subs[p.si];
  <p class="hint" id="hint">Tap any step to open its detail.</p>
  <div class="hook">${[["Why this matters to you","Tap to flip",s.hook[0]],["A picture to remember it by","Tap to flip",s.hook[1]]].map(h=>`<button class="flip"><div class="f"><small>${h[0]}</small><span>${h[1]}</span></div><div class="b"><small>${h[0]}</small><span>${esc(h[2])}</span></div></button>`).join("")}</div>
  <div class="pager">${pv?`<a href="#${pv.id}">← Previous</a>`:"<span></span>"}${nx?`<a href="#${nx.id}">Next →</a>`:"<span></span>"}</div>
- ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 3 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
+ ${nx?"":'<p class="soon">You have reached the end of what is published so far. Sections 5 to 7 are in preparation and will appear here, at this same link.</p>'}</section>`;
  sel=-1;window.scrollTo(0,0)}
 function pick(i){const s=L[P[cur].li].subs[P[cur].si];const st=$("stage");
  if(i===sel||i<0){sel=-1;st.classList.remove("open");$("side").innerHTML="";$("hint").style.display="";mark();return}

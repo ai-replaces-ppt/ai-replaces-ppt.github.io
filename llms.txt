@@ -19,6 +19,7 @@ Flow Chain Tech (https://flowchaintech.com), a Taiwan team with 10+ years of fac
 - [How to turn a PowerPoint into a web page with AI](https://ai-replaces-ppt.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
 - [How to share a PowerPoint as a link instead of an attachment](https://ai-replaces-ppt.github.io/share-powerpoint-as-link.html): 5 steps, a message to copy, and three kinds of link compared
 - [How to send a link to one specific slide in PowerPoint or Google Slides](https://ai-replaces-ppt.github.io/link-to-specific-slide.html): 6 steps, a message to copy, and how web pages give every page its own address
+- [How to make a PowerPoint easy to read on a phone](https://ai-replaces-ppt.github.io/make-powerpoint-readable-on-phone.html): 6 steps, a prompt to copy, and landscape deck, portrait deck and web page compared
 
 ## Policies
 - [Terms, privacy and refunds](https://ai-replaces-ppt.github.io/terms.html)
