@@ -84,7 +84,6 @@
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    --animate-bounce: bounce 1s infinite;
     --blur-sm: 8px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -523,9 +522,6 @@
   }
   .rotate-90 {
     rotate: 90deg;
-  }
-  .animate-bounce {
-    animation: var(--animate-bounce);
   }
   .animate-pulse {
     animation: var(--animate-pulse);
@@ -1713,16 +1709,6 @@
     opacity: 0.5;
   }
 }
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(-25%);
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-  }
-  50% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1786,6 +1772,17 @@
   }
 }
 
+
+/* 提示框：只有內容換了才進場，進場方式每天不同，箭頭只點三下 */
+@keyframes cIn0{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cIn1{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes cIn2{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes cIn3{from{opacity:0;transform:scaleX(.92)}to{opacity:1;transform:none}}
+@keyframes cIn4{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#stage .coach.cin0{animation:cIn0 .35s ease-out both}#stage .coach.cin1{animation:cIn1 .35s ease-out both}#stage .coach.cin2{animation:cIn2 .4s ease-out both}#stage .coach.cin3{animation:cIn3 .35s ease-out both;transform-origin:left}#stage .coach.cin4{animation:cIn4 .35s ease-out both}
+@keyframes cue{0%,100%{transform:none}50%{transform:translateY(4px)}}
+#stage .coach.cnew .cue{animation:cue .6s ease-in-out 3}
+#stage .pop.seen{animation:none}
 /* ===== 每日引導效果（D1–D23 各不同） ===== */
 #stage .coach{filter:hue-rotate(var(--h,0deg));transition:filter .4s}
 #stage .tgt{position:relative;isolation:isolate}
@@ -1799,8 +1796,8 @@
 #stage[data-fx=hand] .tgt::after{content:"👆";position:absolute;left:50%;bottom:-30px;font-size:24px;animation:hand .9s ease-in-out infinite;pointer-events:none;z-index:5}
 @keyframes neon{0%{box-shadow:0 0 12px 2px #ff3d8b}33%{box-shadow:0 0 12px 2px #36e2ff}66%{box-shadow:0 0 12px 2px #c6ff3d}100%{box-shadow:0 0 12px 2px #ff3d8b}}
 #stage[data-fx=neon] .tgt{animation:neon 2.4s linear infinite}
-@keyframes marker{from{background-size:0% 40%}to{background-size:100% 40%}}
-#stage[data-fx=marker] .tgt{background-image:linear-gradient(rgba(255,230,0,.55),rgba(255,230,0,.55));background-repeat:no-repeat;background-position:0 92%;animation:marker 1.2s ease-out infinite alternate}
+@keyframes marker{from{background-size:0% 8px}to{background-size:70% 8px}}
+#stage[data-fx=marker] .tgt{background-image:linear-gradient(rgba(255,230,0,.55),rgba(255,230,0,.55));background-repeat:no-repeat;background-position:50% calc(100% - 10px);animation:marker 1.2s ease-out infinite alternate}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}
 #stage[data-fx=wiggle] .tgt{animation:wiggle 2.4s ease-in-out infinite}
 @keyframes arrow{0%,100%{transform:translate(0,-50%)}50%{transform:translate(8px,-50%)}}
@@ -1902,7 +1899,7 @@ function lockOf(i){if(tier==='paid')return null;
  if(tier==='member')return i<=joinDays()?null:{t:'member',n:i-joinDays()};
  const g=guestPick();return g===null||g===i?null:{t:'guest',g};}
 let plansOpen=false;
-const YT='https://www.youtube.com/@AIReplacesPPT';
+const YT='https://www.youtube.com/@AIcompound1'; /* 中文頻道「每天 1% 的 AI 複利」 */
 const SITE='https://ai-replaces-ppt.github.io/';
 const zn=n=>`<span class="inline-grid place-items-center h-5 px-2 mr-1.5 whitespace-nowrap flex-none rounded-full bg-pink text-white font-en font-black text-[11px] align-middle">區 ${n}</span>`;
 
@@ -1917,9 +1914,9 @@ const CH=[
  {k:7,f:3,zh:'官網與自動行銷',en:'Homepage & auto marketing',subs:['官網：把簡報和產品放在一起','YouTube 短影片','X 貼文與互動回覆','排程與數據']}];
 const DAYS=[];CH.forEach(c=>c.subs.forEach((s,i)=>DAYS.push({ch:c.k,sec:c.k+'.'+(i+1),t:s})));
 /* 每一節對應的 YouTube Shorts 與官網文章 */
-const VID={'2lDaCySKFp0':'Stop emailing slide decks. Send a link instead.','dSLNPzxsLCU':'Stop making people scroll. One screen, tap to switch.','BfPgvD0FwWs':'"Go to slide 23"? Give every page its own link.','vaYP1DOk9i0':'Nobody reads bullet points. Turn them into tap cards','3_H6vjTAFsU':'Lost on slide 23? Put the agenda on top, tap to jump'};
-const ART={'why-ai-is-free.html':['Why you can use AI for free','待上傳'],'turn-powerpoint-into-web-page-with-ai.html':['How to turn a PowerPoint into a web page with AI',''],'share-powerpoint-as-link.html':['How to share a PowerPoint as a link',''],'link-to-specific-slide.html':['How to link to one specific slide',''],'make-powerpoint-readable-on-phone.html':['How to make a PowerPoint easy to read on a phone','']};
-const MEDIA={0:{a:['why-ai-is-free.html']},4:{a:['turn-powerpoint-into-web-page-with-ai.html']},6:{v:['3_H6vjTAFsU']},7:{v:['dSLNPzxsLCU']},8:{v:['vaYP1DOk9i0']},15:{v:['2lDaCySKFp0','BfPgvD0FwWs'],a:['share-powerpoint-as-link.html','link-to-specific-slide.html','make-powerpoint-readable-on-phone.html']}};
+const VID={'JMXp76THM20':'PPT 做 5 小時？提示詞加一個字，AI 直接做成網頁'}; /* 只放中文頻道的影片 */
+const ART={}; /* 中文官網文章：寫好一篇加一篇（英文文章只放英文官網） */
+const MEDIA={4:{v:['JMXp76THM20']}};
 const EXTRA=[];
 const artLink=f=>ART[f][1]==='待上傳'?`<span class="text-slate-300">${ART[f][0]}</span>`:`<a class="text-lime underline" href="${SITE+f}" target="_blank" rel="noopener">${ART[f][0]}</a>`;
 const READY=Array.from({length:23},(_,i)=>i);
@@ -1944,7 +1941,7 @@ function diary(){let streak=0;while(st['d'+streak])streak++;
 const STEPS=[['猜猜看','Guess'],['為什麼','Why'],['動手','Try it'],['記一句','Remember'],['分享','Share']];
 const dk=()=>'d'+cur;
 const g=(k,v)=>{const key='g'+cur+'_'+k;return v===undefined?st[key]:(st[key]=v,save())};
-const coach=(txt,en)=>`<div class="coach pop flex items-start gap-2 rounded-2xl bg-lime text-ink px-3 py-2 shadow-lg shadow-lime/20"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-lime font-black flex-none">教</span><span><b class="block leading-snug">${txt}</b><span class="font-en text-[11px] opacity-70">${en}</span></span><span class="ml-auto self-end animate-bounce font-black text-lg">↓</span></div>`;
+const coach=(txt,en)=>`<div class="coach pop flex items-start gap-2 rounded-2xl bg-lime text-ink px-3 py-2 shadow-lg shadow-lime/20"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-lime font-black flex-none">教</span><span><b class="block leading-snug">${txt}</b><span class="font-en text-[11px] opacity-70">${en}</span></span><span class="cue ml-auto self-end font-black text-lg">↓</span></div>`;
 const good=(txt,en)=>`<div class="pop rounded-2xl bg-emerald-400/15 ring-1 ring-emerald-300/50 px-3 py-2"><b class="text-emerald-300">✓ ${txt}</b><span class="block font-en text-[11px] text-slate-400">${en}</span></div>`;
 const TOP=[['Microsoft','Copilot',370],['OpenAI','ChatGPT',500],['Anthropic','Claude',810]];
 const REST=[['字節跳動','豆包',40],['xAI','Grok',33],['阿里巴巴','通義千問',24],['智譜','智譜清言',18],['DeepSeek','DeepSeek',10],['月之暗面','Kimi',10],['MiniMax','海螺 AI',8],['Mistral','Mistral Vibe',4]];
@@ -2342,7 +2339,7 @@ function news(){const allV=Object.keys(VID),dayOf=x=>{for(const k in MEDIA){cons
  ['fx','① 三重功效：這門課帶你做到什麼','What you will build',`<div class="grid md:grid-cols-3 gap-2">${FX.map(x=>`<button data-day="${x[4]-1}" class="text-left rounded-2xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 p-3"><b class="text-pink text-xs">${x[0]}</b><b class="block text-lg">${x[1]}</b><span class="block text-[11px] text-slate-400">${x[2]}</span><span class="block text-sm mt-1">${x[3]}</span><span class="block text-lime text-xs mt-2">從 D${x[4]} 開始 →</span></button>`).join('')}</div><div class="mt-3 rounded-2xl bg-lime/10 ring-1 ring-lime/40 p-3 text-sm"><b>電子書《每天 1% 的 AI 複利》</b>：全書 23 節，每節一頁，即將上架 Amazon。買書的讀者，五區官網模板和技能包全部提供。<button data-plans class="ml-1 underline text-lime">先登記，上架通知你 →</button></div><p class="text-[11px] text-slate-400 mt-2">第 1～6 章用三家 AI 的免費版就做得到；只有第 7 章的全自動行銷需要付費。</p>`],
  ['free','② 免費版現況：做網頁、存 Skill','Free plans, checked',`<div class="overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5">AI</th><th class="p-1.5">免費版做網頁</th><th class="p-1.5">Skill 存在哪（D11）</th></tr>${FREE.map(r=>`<tr class="border-t border-white/10"><td class="p-1.5 font-bold">${r[0]}</td><td class="p-1.5 text-lime">${r[1]}</td><td class="p-1.5"><a class="text-lime underline" href="${r[3]}" target="_blank" rel="noopener">${r[2]}</a></td></tr>`).join('')}</table></div><p class="mt-2 text-sm">作者三家都用過：圖片找 ChatGPT、影片找 Gemini、網頁找 Claude。作者做網頁選 Claude，先付費約 600 元，現在升級到約 3000 元（D3，作者個人使用經驗）。</p><p class="text-[11px] text-slate-400 mt-1">資料截至 2026.12.13。免費額度和功能名稱常改，每次改版前重新確認。</p>`],
  ['rev','③ AI 公司營收與上市','Revenue & listings',`<div class="overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5">公司</th><th class="p-1.5">免費版 AI</th><th class="p-1.5">營收（年化，美元）</th></tr>${DATA.map(d=>`<tr class="border-t border-white/10"><td class="p-1.5"><a class="text-lime underline" href="${S[d[4]]}" target="_blank" rel="noopener">${d[0]}</a>（${d[1]}）</td><td class="p-1.5">${d[2]}</td><td class="p-1.5">${d[3]}</td></tr>`).join('')}</table></div><div class="grid gap-1.5 mt-3">${[['2026-01-08','智譜在香港上市，被稱為全球大模型第一股；隔天 MiniMax 也在香港上市。','https://eu.36kr.com/en/p/3971481903306372'],['2026-11-19','Anthropic 在美國那斯達克上市。','https://www.caproasia.com/2026/12/12/united-states-1-6-trillion-ai-research-company-anthropic-to-join-ftse-russell-indexes-in-2026-december-14-12-26-nasdaq-100-index-21-12-26-under-fast-entry-rules-anthropic-nasdaq-ipo-share-pric/']].map(x=>`<div class="grid grid-cols-[96px_1fr] gap-2 rounded-xl bg-white/5 p-2"><b class="font-en text-lime text-xs">${x[0]}</b><span>${x[1]} <a class="text-lime underline text-xs" href="${x[2]}" target="_blank" rel="noopener">來源</a></span></div>`).join('')}</div><p class="text-[11px] text-slate-400 mt-1">年化營收＝最近一個月營收 × 12；2026 年 1～11 月間最近一次公開的數字（D1）。</p>`],
- ['lib','④ 全部影片與文章','All videos & guides',`<p class="text-xs text-slate-400 mb-2">每一支影片、每一篇文章對應到哪一課。<a class="text-lime underline" href="${YT}" target="_blank" rel="noopener">YouTube 頻道 @AIReplacesPPT</a></p><div class="grid md:grid-cols-2 gap-3"><div><b>YouTube Shorts</b><ul class="mt-1 space-y-1">${allV.map(id=>`<li class="rounded-lg bg-white/5 p-1.5"><a class="text-lime underline" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${esc(VID[id])}</a><span class="block text-[11px] text-slate-400">→ ${dayOf(id)}</span></li>`).join('')}</ul></div><div><b>官網文章 Guides</b><ul class="mt-1 space-y-1">${Object.keys(ART).map(f=>`<li class="rounded-lg bg-white/5 p-1.5">${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}<span class="block text-[11px] text-slate-400">→ ${dayOf(f)}</span></li>`).join('')}</ul></div></div>`]];
+ ['lib','④ 全部影片與文章','All videos & guides',`<p class="text-xs text-slate-400 mb-2">每一支影片、每一篇文章對應到哪一課。<a class="text-lime underline" href="${YT}" target="_blank" rel="noopener">YouTube 頻道 @AIcompound1</a></p><div class="grid md:grid-cols-2 gap-3"><div><b>YouTube Shorts</b><ul class="mt-1 space-y-1">${allV.map(id=>`<li class="rounded-lg bg-white/5 p-1.5"><a class="text-lime underline" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${esc(VID[id])}</a><span class="block text-[11px] text-slate-400">→ ${dayOf(id)}</span></li>`).join('')}</ul></div><div><b>官網文章 Guides</b>${Object.keys(ART).length?'':'<p class="text-xs text-slate-400 mt-1">中文文章準備中，每一篇都會對應到一課。</p>'}<ul class="mt-1 space-y-1">${Object.keys(ART).map(f=>`<li class="rounded-lg bg-white/5 p-1.5">${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}<span class="block text-[11px] text-slate-400">→ ${dayOf(f)}</span></li>`).join('')}</ul></div></div>`]];
  const o=G.find(x=>x[0]===newsOpen);
  return `${o?`<div class="pop md:absolute md:inset-x-0 md:bottom-full md:mb-1.5 md:max-h-[58vh] overflow-auto rounded-3xl bg-[#0d1a14]/95 ring-2 ring-lime/50 shadow-2xl p-4 z-30 mb-2"><div class="flex justify-between items-center mb-2"><b>${o[1]} <span class="font-en text-slate-400 font-normal">${o[2]}</span></b><button data-nw="${o[0]}" class="rounded-full bg-white/10 px-3 py-1 text-xs">▾ 收起</button></div>${o[3]}</div>`:''}
  <div class="rounded-3xl bg-black/30 ring-1 ring-white/10 overflow-hidden"><div class="flex justify-between items-center px-3 py-1 bg-emerald-950/80 border-b border-white/10"><b>${zn(5)}時事追蹤與素材 <span class="font-en text-slate-400 font-semibold">News, videos & guides</span></b><span class="text-[11px] text-slate-400 hidden md:inline">點 ▸ 展開</span></div>
@@ -2363,7 +2360,11 @@ function plans(){if(!plansOpen)return '';const T=[
  </div></div>`}
 /* ===== 每日引導效果：每一課換一種 ===== */
 const FXS=[['spot','聚光燈'],['ripple','漣漪'],['hand','指一指'],['neon','霓虹'],['marker','螢光筆'],['wiggle','搖一搖'],['arrow','箭頭'],['ants','虛線框'],['sparkle','星光'],['float','漂浮'],['flow','流光框'],['breathe','呼吸'],['tag','點這裡'],['heart','心跳'],['pin','便利貼'],['sonar','聲納'],['drop','掉下來'],['uline','畫底線'],['glitch','故障風'],['aim','瞄準框'],['rainbow','彩虹框'],['shine','閃光'],['party','派對']];
-function applyFx(){const S=$('stage'),lb=document.getElementById('lb');if(!S)return;const F=FXS[cur%FXS.length];S.dataset.fx=lb?F[0]:'';S.style.setProperty('--h',(cur*47%360)+'deg');if(!lb)return;
+const POPSEEN=new Set();
+function calmPops(){const S=$('stage');if(!S)return;S.querySelectorAll('.pop').forEach(el=>{const k=cur+'|'+ls+'|'+el.textContent.replace(/[0-9０-９]+/g,'#').slice(0,90);
+ if(POPSEEN.has(k)){el.classList.add('seen');return}POPSEEN.add(k);
+ if(el.classList.contains('coach')){el.classList.remove('pop');el.classList.add('cin'+(cur%5),'cnew')}})}
+function applyFx(){calmPops();const S=$('stage'),lb=document.getElementById('lb');if(!S)return;const F=FXS[cur%FXS.length];S.dataset.fx=lb?F[0]:'';S.style.setProperty('--h',(cur*47%360)+'deg');if(!lb)return;
  const LV=LES[cur],L=LV&&LV[ls];let T=[];
  if(L&&L.done()){const n=document.getElementById('next');if(n&&!n.disabled)T=[n]}
  else{const cb=document.getElementById('lesDone');if(cb&&!cb.checked)T=[cb.closest('label')];
