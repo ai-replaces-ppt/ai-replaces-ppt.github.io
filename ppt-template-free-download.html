@@ -46,7 +46,7 @@ nav.route button.on span{color:var(--ink)}
 .eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
 h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
 main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
-section.pg{display:none;flex:1;min-height:0;flex-direction:column;gap:10px;animation:in .3s}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
 section.pg.on{display:flex}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
@@ -77,15 +77,20 @@ footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items
 footer .nav{display:flex;gap:8px}
 footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
 footer .nav button:disabled{opacity:.35;cursor:default}
-.split>div:last-child,.one{display:grid}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
 .card.on{height:100%;align-content:center;font-size:1.12em}
 #s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
 .go button{padding:clamp(10px,2vh,20px) 16px}
 @media (max-width:640px){
  nav.route button span{font-size:11.5px}
  .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
- .pick{grid-template-columns:1fr 1fr}
- .pick button{padding:8px 10px;font-size:14px}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
  .go{grid-template-columns:1fr}
  .go button small{display:inline;margin-left:6px}
  footer span.f{display:none}
