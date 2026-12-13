@@ -1,5 +1,9 @@
 # AI Replaces PPT
-> An online course by Flow Chain Tech (Taiwan) that teaches professionals to turn slide decks, reports and proposals into interactive web pages with AI instead of PowerPoint files.
+> An online course from Taiwan that teaches professionals to turn slide decks, reports and proposals into interactive web pages with AI instead of PowerPoint files.
+
+## Pages
+- [Home](https://ai-replaces-ppt.github.io/): one-screen overview and the three starting points
+- [Course](https://ai-replaces-ppt.github.io/course.html): what the course covers, free sign-up and questions
 
 ## What the course covers
 - From attachment to link: why a web page gets opened, clicked and forwarded more than a .pptx attachment
@@ -10,10 +14,10 @@
 - Publishing for free: a real URL and sign-ups saved to a free spreadsheet
 
 ## Status
-The first 99 learners get the English course handout and the video lessons for free. Sign up at https://ai-replaces-ppt.github.io/#5. The handout is being published section by section. A paid skill pack (USD 9.99) is in preparation.
+The first 99 learners get the English course handout and the video lessons for free. Sign up at https://ai-replaces-ppt.github.io/course.html#5. The handout is being published section by section. A paid skill pack (USD 9.99) is in preparation.
 
 ## Who is behind it
-Flow Chain Tech (https://flowchaintech.com), a Taiwan team with 10+ years of factory process improvement across Asia.
+A small Taiwan team with 10+ years of factory process improvement across Asia.
 
 ## Guides
 - [How to turn a PowerPoint into a web page with AI](https://ai-replaces-ppt.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
