@@ -16,7 +16,7 @@
 <meta property="og:description" content="給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-replaces-ppt.github.io/zh.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AI 做簡報免費課｜每天 1% 的 AI 複利：做簡報、發產品、自動行銷", "description": "給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "台灣上班族、工廠與公司主管、想自學 AI 做簡報的人", "geographicArea": {"@type": "Country", "name": "台灣"}}, "provider": {"@type": "Organization", "name": "賦產科技 Flow Chain Tech", "sameAs": ["https://flowchaintech.com", "https://www.youtube.com/@AIcompound1"]}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10M"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AI 做簡報免費課｜每天 1% 的 AI 複利：做簡報、發產品、自動行銷", "description": "給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": true, "audience": {"@type": "Audience", "audienceType": "台灣上班族、工廠與公司主管、想自學 AI 做簡報的人", "geographicArea": {"@type": "Country", "name": "台灣"}}, "provider": {"@type": "Organization", "name": "賦產科技 Flow Chain Tech", "sameAs": ["https://flowchaintech.com", "https://www.youtube.com/@AIcompound1", "https://line.me/R/ti/p/@693mrvku"]}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10M"}}</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
@@ -302,11 +302,11 @@
   .z-10 {
     z-index: 10;
   }
-  .z-30 {
-    z-index: 30;
-  }
   .z-50 {
     z-index: 50;
+  }
+  .z-\[60\] {
+    z-index: 60;
   }
   .order-0 {
     order: 0;
@@ -674,6 +674,9 @@
   }
   .bg-\[\#0f1a12\] {
     background-color: #0f1a12;
+  }
+  .bg-\[\#06C755\] {
+    background-color: #06C755;
   }
   .bg-\[\#ff0033\] {
     background-color: #ff0033;
@@ -1076,6 +1079,9 @@
   .whitespace-pre-wrap {
     white-space: pre-wrap;
   }
+  .text-\[\#06C755\] {
+    color: #06C755;
+  }
   .text-\[\#ff6680\] {
     color: #ff6680;
   }
@@ -1414,11 +1420,14 @@
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .md\:grid-cols-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
     .md\:grid-cols-7 {
       grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .md\:grid-cols-\[1fr_auto\] {
+      grid-template-columns: 1fr auto;
     }
     .md\:grid-cols-\[290px_minmax\(0\,1fr\)\] {
       grid-template-columns: 290px minmax(0,1fr);
@@ -2335,6 +2344,8 @@ function stage(){
  <div id="lb" class="flex-1 min-h-0 overflow-auto py-2">${L.v()}</div>
  <div class="flex justify-between items-center pt-1"><button id="prev" class="rounded-full bg-white/10 px-4 py-2 font-bold ${ls?'':'invisible'}">← 上一步</button><span class="hidden sm:inline text-[11px] text-slate-400">${ok?'':'完成上面的任務，下一步才會亮'}</span><button id="next" ${ok?'':'disabled'} class="whitespace-nowrap rounded-full px-5 py-2 font-black transition ${ok?'bg-lime text-ink':'bg-white/10 text-slate-500'}">${ls===n?(st[dk()]?`D${cur+1} 完成 ✓`:'勾選完成才算數'):'下一步 Next →'}</button></div>`}
 
+const LINEURL='https://line.me/R/ti/p/@693mrvku';
+const lineBtn=(t,c)=>`<a data-line href="${LINEURL}" target="_blank" rel="noopener" class="inline-flex flex-none whitespace-nowrap items-center gap-1.5 rounded-full bg-[#06C755] text-white font-black ${c||'px-4 py-2 text-sm'}"><b class="font-en text-[10px] bg-white text-[#06C755] rounded px-1">LINE</b>${t}</a>`;
 function news(){const allV=Object.keys(VID),dayOf=x=>{for(const k in MEDIA){const m=MEDIA[k];if((m.v||[]).includes(x)||(m.a||[]).includes(x))return 'D'+(+k+1)+' '+DAYS[k].sec+' '+DAYS[k].t}return '沒有直接對應的小節，放在補充閱讀'};
  const DATA=[['Anthropic','美','Claude','約 810 億','a'],['OpenAI','美','ChatGPT','約 500 億','a'],['Microsoft','美','Copilot','超過 370 億（整個 AI 業務）','ms'],['字節跳動','中','豆包','約 40 億（只算模型服務）','ep'],['xAI','美','Grok','約 33 億（第 1 季 × 4）','x'],['阿里巴巴','中','通義千問','約 24 億（只算模型服務）','ep'],['智譜','中','智譜清言','約 18 億','ep'],['DeepSeek','中','DeepSeek','約 10 億','ep'],['月之暗面','中','Kimi','約 10 億','ep'],['MiniMax','中','海螺 AI','約 8 億','ep'],['Mistral','法','Mistral Vibe','約 4 億','mi']];
  const S={a:'https://finance.yahoo.com/markets/stocks/articles/openai-stalled-near-50-billion-123812026.html',ms:'https://abzglobal.net/technology/the-top-10-ai-software-companies-by-ai-only-revenue-in-q2-2026',ep:'https://epoch.ai/publications/how-do-chinese-ai-companies-make-money',x:'https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html',mi:'https://vishalsingh.org/read/genai-landscape-oct-2026'};
@@ -2345,10 +2356,11 @@ function news(){const allV=Object.keys(VID),dayOf=x=>{for(const k in MEDIA){cons
  ['free','② 免費版現況：做網頁、存 Skill','Free plans, checked',`<div class="overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5">AI</th><th class="p-1.5">免費版做網頁</th><th class="p-1.5">Skill 存在哪（D11）</th></tr>${FREE.map(r=>`<tr class="border-t border-white/10"><td class="p-1.5 font-bold">${r[0]}</td><td class="p-1.5 text-lime">${r[1]}</td><td class="p-1.5"><a class="text-lime underline" href="${r[3]}" target="_blank" rel="noopener">${r[2]}</a></td></tr>`).join('')}</table></div><p class="mt-2 text-sm">作者三家都用過：圖片找 ChatGPT、影片找 Gemini、網頁找 Claude。作者做網頁選 Claude，先付費約 600 元，現在升級到約 3000 元（D3，作者個人使用經驗）。</p><p class="text-[11px] text-slate-400 mt-1">資料截至 2026.12.13。免費額度和功能名稱常改，每次改版前重新確認。</p>`],
  ['rev','③ AI 公司營收與上市','Revenue & listings',`<div class="overflow-x-auto"><table class="w-full text-[13px]"><tr class="text-slate-400 text-left"><th class="p-1.5">公司</th><th class="p-1.5">免費版 AI</th><th class="p-1.5">營收（年化，美元）</th></tr>${DATA.map(d=>`<tr class="border-t border-white/10"><td class="p-1.5"><a class="text-lime underline" href="${S[d[4]]}" target="_blank" rel="noopener">${d[0]}</a>（${d[1]}）</td><td class="p-1.5">${d[2]}</td><td class="p-1.5">${d[3]}</td></tr>`).join('')}</table></div><div class="grid gap-1.5 mt-3">${[['2026-01-08','智譜在香港上市，被稱為全球大模型第一股；隔天 MiniMax 也在香港上市。','https://eu.36kr.com/en/p/3971481903306372'],['2026-11-19','Anthropic 在美國那斯達克上市。','https://www.caproasia.com/2026/12/12/united-states-1-6-trillion-ai-research-company-anthropic-to-join-ftse-russell-indexes-in-2026-december-14-12-26-nasdaq-100-index-21-12-26-under-fast-entry-rules-anthropic-nasdaq-ipo-share-pric/']].map(x=>`<div class="grid grid-cols-[96px_1fr] gap-2 rounded-xl bg-white/5 p-2"><b class="font-en text-lime text-xs">${x[0]}</b><span>${x[1]} <a class="text-lime underline text-xs" href="${x[2]}" target="_blank" rel="noopener">來源</a></span></div>`).join('')}</div><p class="text-[11px] text-slate-400 mt-1">年化營收＝最近一個月營收 × 12；2026 年 1～11 月間最近一次公開的數字（D1）。</p>`],
  ['lib','④ 全部影片與文章','All videos & guides',`<p class="text-xs text-slate-400 mb-2">每一支影片、每一篇文章對應到哪一課。<a class="text-lime underline" href="${YT}" target="_blank" rel="noopener">YouTube 頻道 @AIcompound1</a></p><div class="grid md:grid-cols-2 gap-3"><div><b>YouTube Shorts</b><ul class="mt-1 space-y-1">${allV.map(id=>`<li class="rounded-lg bg-white/5 p-1.5"><a class="text-lime underline" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${esc(VID[id])}</a><span class="block text-[11px] text-slate-400">→ ${dayOf(id)}</span></li>`).join('')}</ul></div><div><b>官網文章 Guides</b>${Object.keys(ART).length?'':'<p class="text-xs text-slate-400 mt-1">中文文章準備中，每一篇都會對應到一課。</p>'}<ul class="mt-1 space-y-1">${Object.keys(ART).map(f=>`<li class="rounded-lg bg-white/5 p-1.5">${artLink(f)}${ART[f][1]?`<span class="ml-1 text-[11px] rounded bg-amber-400/30 px-1">即將上線</span>`:''}<span class="block text-[11px] text-slate-400">→ ${dayOf(f)}</span></li>`).join('')}</ul></div></div>`]];
+ G.push(['line','⑤ LINE 真人服務：問問題、代做、教學','Talk to a real person',`<div class="grid md:grid-cols-[1fr_auto] gap-3 items-start"><div class="grid sm:grid-cols-3 gap-2">${[['真人回覆','買了電子書或付費版，卡住直接傳 LINE 問，真人回覆。'],['簡報代做','不想自己做？我們用同一套方法幫你做，價格是市場行情的 3 成。'],['線上教學','一對一或公司內訓，線上帶你做一次，價格面議。']].map(x=>`<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-3"><b class="text-lime">${x[0]}</b><p class="text-sm mt-1">${x[1]}</p></div>`).join('')}</div><div class="text-center">${lineBtn('加 LINE 好友','px-5 py-3 text-base')}<p class="text-[11px] text-slate-400 mt-1 font-en">@693mrvku</p></div></div><p class="text-[11px] text-slate-400 mt-2">加好友後傳訊息說明需求；代做請附上主題、頁數和期限，我們回覆報價。</p>`]);
  const o=G.find(x=>x[0]===newsOpen);
- return `${o?`<div class="pop md:absolute md:inset-x-0 md:bottom-full md:mb-1.5 md:max-h-[58vh] overflow-auto rounded-3xl bg-[#0d1a14]/95 ring-2 ring-lime/50 shadow-2xl p-4 z-30 mb-2"><div class="flex justify-between items-center mb-2"><b>${o[1]} <span class="font-en text-slate-400 font-normal">${o[2]}</span></b><button data-nw="${o[0]}" class="rounded-full bg-white/10 px-3 py-1 text-xs">▾ 收起</button></div>${o[3]}</div>`:''}
- <div class="rounded-3xl bg-black/30 ring-1 ring-white/10 overflow-hidden"><div class="flex justify-between items-center px-3 py-1 bg-emerald-950/80 border-b border-white/10"><b>${zn(5)}時事追蹤與素材 <span class="font-en text-slate-400 font-semibold">News, videos & guides</span></b><span class="text-[11px] text-slate-400 hidden md:inline">點 ▸ 展開</span></div>
- <div class="grid md:grid-cols-4">${G.map((x,i)=>`<button data-nw="${x[0]}" class="flex items-center gap-2 px-3 py-2.5 text-left border-b md:border-b-0 md:border-r border-white/10 hover:bg-white/5 ${newsOpen===x[0]?'bg-lime/10':''}"><span class="w-5 h-5 grid place-items-center rounded border border-white/30 text-[11px] flex-none transition ${newsOpen===x[0]?'rotate-90 bg-lime text-ink':''}">▸</span><span class="min-w-0"><b class="block text-[13px] truncate">${x[1]}</b><span class="font-en text-[11px] text-slate-400">${x[2]}</span></span></button>`).join('')}</div></div>`}
+ return `${o?`<div class="pop md:absolute md:inset-x-0 md:bottom-full md:mb-1.5 md:max-h-[58vh] overflow-auto rounded-3xl bg-[#0d1a14]/95 ring-2 ring-lime/50 shadow-2xl p-4 z-[60] mb-2"><div class="flex justify-between items-center mb-2"><b>${o[1]} <span class="font-en text-slate-400 font-normal">${o[2]}</span></b><button data-nw="${o[0]}" class="rounded-full bg-white/10 px-3 py-1 text-xs">▾ 收起</button></div>${o[3]}</div>`:''}
+ <div class="rounded-3xl bg-black/30 ring-1 ring-white/10 overflow-hidden"><div class="flex justify-between items-center px-3 py-1 bg-emerald-950/80 border-b border-white/10"><b>${zn(5)}時事追蹤與素材 <span class="font-en text-slate-400 font-semibold">News, videos & guides</span></b><span class="flex items-center gap-2"><span class="text-[11px] text-slate-400 hidden md:inline">點 ▸ 展開</span>${lineBtn('LINE 問問題','px-2.5 py-0.5 text-xs')}</span></div>
+ <div class="grid md:grid-cols-5">${G.map((x,i)=>`<button data-nw="${x[0]}" class="flex items-center gap-2 px-3 py-2.5 text-left border-b md:border-b-0 md:border-r border-white/10 hover:bg-white/5 ${newsOpen===x[0]?'bg-lime/10':''}"><span class="w-5 h-5 grid place-items-center rounded border border-white/30 text-[11px] flex-none transition ${newsOpen===x[0]?'rotate-90 bg-lime text-ink':''}">▸</span><span class="min-w-0"><b class="block text-[13px] truncate">${x[1]}</b><span class="font-en text-[11px] text-slate-400">${x[2]}</span></span></button>`).join('')}</div></div>`}
 
 function plans(){if(!plansOpen)return '';const T=[
  ['guest','訪客','Guest','0 元',['任何一課都能點開看','一天只能選一課','進度不會記住']],
@@ -2361,6 +2373,7 @@ function plans(){if(!plansOpen)return '';const T=[
  <div class="mt-3 grid md:grid-cols-2 gap-3">
  <div class="rounded-2xl bg-white/5 ring-1 ring-white/15 p-3"><b>帳號 Account</b>${USER?`<p class="mt-1 text-sm">已用 Google 登入：<b>${esc(USER.name)}</b><span class="block text-xs text-slate-400 font-en">${esc(USER.email)}</span></p><button data-logout class="mt-2 rounded-full bg-white/10 px-3 py-1 text-xs">登出 Sign out</button><p class="text-[11px] text-slate-400 mt-2">進度目前存在這台裝置的瀏覽器；跨裝置同步之後開放。</p>`:`<p class="mt-1 text-sm text-slate-300">用 Google 登入，記住進度、每天開一課。</p><div id="gbtn" class="mt-2"></div>`}</div>
  <div class="rounded-2xl bg-lime/10 ring-1 ring-lime/40 p-3"><b>領免費名額 Claim a free seat</b><p class="text-[11px] text-slate-400">前 99 名：完整講義＋影片（不含技能包）</p><form id="seatForm" class="mt-2 flex gap-2"><input id="seatEmail" type="email" maxlength="120" value="${USER?esc(USER.email):''}" placeholder="you@company.com" class="flex-1 min-w-0 rounded-full bg-black/40 ring-1 ring-white/20 px-3 py-1.5 text-sm"><input id="seatHp" class="hidden" tabindex="-1" autocomplete="off"><button class="rounded-full bg-lime text-ink font-black px-4 py-1.5 text-sm">領取</button></form><p id="seatMsg" class="text-xs mt-1"></p></div></div>
+ <div class="mt-3 rounded-2xl bg-white/5 ring-1 ring-white/15 p-3 flex flex-wrap items-center justify-between gap-2"><span class="text-sm"><b>有問題、想找人代做或約線上教學？</b><span class="block text-[11px] text-slate-400">真人回覆｜代做是市場行情的 3 成｜教學價格面議</span></span>${lineBtn('加 LINE 好友')}</div>
  ${PREVIEW?`<div class="mt-4 rounded-2xl bg-amber-400/10 ring-1 ring-amber-300/40 p-3 text-sm"><b class="text-amber-300">預覽用（只有網址加 ?preview=1 才看得到）</b>：用哪個身分看這一頁 <span class="inline-flex gap-1.5 ml-1">${['guest','member','paid'].map(t=>`<button data-tier="${t}" class="rounded-full px-3 py-1 text-xs font-bold ${t===tier?'bg-amber-300 text-black':'bg-white/10'}">${TIERNAME[t]}</button>`).join('')}</span></div>`:''}
  </div></div>`}
 /* ===== 每日引導效果：每一課換一種 ===== */
@@ -2388,6 +2401,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='seatForm')return;
   if(r.ok){m.className='text-xs mt-1 text-lime';m.innerHTML=r.full?'99 個免費名額已經領完，你已列入技能包名單。':'領取成功！<a class="underline" href="handout.html">打開講義（英文）→</a>';seatsFrom(r)}else{m.className='text-xs mt-1 text-rose-300';m.textContent=r.error||'送出失敗，請再試一次'}}
  catch(_){m.className='text-xs mt-1 text-rose-300';m.textContent='連不到伺服器，請再試一次'}});
 document.addEventListener('click',e=>{const t=e.target;let b;
+ if(t.closest('[data-line]')){track('click','zh-line');return}
  if(t.closest('[data-logout]')){USER=null;LS.set('arpuser','null');tier='guest';LS.set('arptier','guest');st={};cur=0;ls=0;render();return}
  if(b=t.closest('[data-track]'))track('click',b.dataset.track);
  if(b=t.closest('[data-tier]')){tier=b.dataset.tier;LS.set('arptier',tier);if(tier==='member'&&!LS.get('arpjoin'))LS.set('arpjoin',today());st={};if(tier!=='guest'){try{st=JSON.parse(LS.get('arpmap2')||'{}')}catch(x){}}cur=0;ls=+st['ls0']||0;plansOpen=false;render();return}
