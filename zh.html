@@ -80,5 +80,6 @@ track("view","zh-home");setTimeout(flush,1500);
  for(let i=0;i<28;i++){const s=document.createElement("span"),a=Math.random()*Math.PI*2,d=120+Math.random()*260;
   s.className="absolute block rounded-full animate-spark";s.style.cssText=`width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;background:${c[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;box-shadow:0 0 12px ${c[i%5]}`;box.appendChild(s);}})();
 </script>
+<script>(function(){try{var S='arp-zh',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>
 </html>

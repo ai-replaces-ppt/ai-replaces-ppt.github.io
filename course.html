@@ -340,5 +340,6 @@ document.getElementById("fQuote").onsubmit=async e=>{e.preventDefault();const m=
     if(r.ok){post({t:"email",email:v,src:"en-quote",service:sv,slides:pg,deadline:dl,hp}).catch(()=>{});m.className="msg ok";m.textContent="Got it. A real person will reply by email. No charge before a quote.";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong, please try again.";}}
   catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
 </script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>
 </html>
