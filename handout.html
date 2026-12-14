@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Handout v0.6 (2026-12-13): Sections 1-6 of 7 published. v0.5 (2026-12-12): Sections 1-5. v0.4 (2026-12-12): Sections 1-4. v0.3 (2026-12-11): Sections 1-3. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
+/* Handout v0.7 (2026-12-14): all 7 sections published. v0.6 (2026-12-13): Sections 1-6 of 7 published. v0.5 (2026-12-12): Sections 1-5. v0.4 (2026-12-12): Sections 1-4. v0.3 (2026-12-11): Sections 1-3. v0.2 (2026-12-10): Sections 1-2. v0.1 (2026-12-10): Section 1. Same stage as the landing page: ink-black, lime + pink. */
 :root{color-scheme:dark;--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--c:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -82,7 +82,7 @@ h1{font:900 clamp(28px,4vw,50px)/1.05 Inter;letter-spacing:-.035em;margin:4px 0 
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.6 · <a href="./">Back to the site</a></span></div>
+  <div class="brand"><b>AI <span>Replaces</span> PPT</b><span>Course handout · v0.7 · <a href="./">Back to the site</a></span></div>
   <nav class="st" id="st" aria-label="Course outline"></nav>
   <nav class="l2" id="l2" aria-label="Pages in this section"></nav>
 </header>
@@ -225,7 +225,22 @@ const L=[
          ["Free tools first","GitHub Pages, Apps Script and Google Sheets cover a great deal before you need to pay for anything.",""],
          ["Keep data in a real database","Course records should not live only inside the page. Put them in a database so they can grow and be updated.",""],
          ["Private details and amounts stay offline","Family, personal details and company figures never go on a public page.","Read your page once as a stranger would. Remove anything you would not print on a poster."]]}]},
- {n:"Skills",c:"#facc15",subs:[]}
+ {n:"Skills",c:"#facc15",subs:[
+  {t:"Put your rules into skills",lead:"Rules you have already explained go into a <mark>skill</mark>, so you never have to explain them again.",
+   hook:["How many times have you told an AI the same thing?","A teacher who introduces themselves to the same class every single morning."],
+   flow:[["A web style skill","Structure, look, working method and adjustment commands. Most of the rules in this handout live here.",""],
+         ["A micro-lesson skill","Every lesson in three acts, each one picking up where the last left off, with a topic route on top.",""],
+         ["Publish to GitHub Pages","Upload, switch on Pages, check it is live. If it gets stuck, stop.",""],
+         ["Save data from a page","First decide which kind of database fits, then set it up.",""],
+         ["Run a free website","GitHub Pages, Apps Script, Google Sheets, a social account and a weekly schedule.",""],
+         ["Turn work videos into AI tests","Sort process videos into question sets that compare how well different AIs answer.","Write down one rule you keep repeating to an AI. That is your first skill."]]},
+  {t:"One run: from rules to a live page",lead:"Before the class ends, <mark>everyone puts one page online</mark>.",
+   hook:["What you learn today should be a link you can send today.","At the end of class, everyone's phone holds a website they built themselves."],
+   flow:[["Write down your rules","List the rules from today that you want to keep.",""],
+         ["Turn them into a skill","Hand them to the AI to remember, so next time you do not repeat yourself.",""],
+         ["Make one web page","Use the skill to build your first page.","Build it now, in class."],
+         ["Publish it","Put it on GitHub Pages and get a link.",""],
+         ["Make the next one bolder","Next time, push one step further.",""]]}]}
 ];
 const P=[];L.forEach((l,li)=>l.subs.forEach((s,si)=>P.push({li,si,id:`p${li+1}-${si+1}`})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -243,7 +258,7 @@ function render(){const p=P[cur],l=L[p.li],s=l.subs[p.si];
  <p class="hint" id="hint">Tap any step to open its detail.</p>
  <div class="hook">${[["Why this matters to you","Tap to flip",s.hook[0]],["A picture to remember it by","Tap to flip",s.hook[1]]].map(h=>`<button class="flip"><div class="f"><small>${h[0]}</small><span>${h[1]}</span></div><div class="b"><small>${h[0]}</small><span>${esc(h[2])}</span></div></button>`).join("")}</div>
  <div class="pager">${pv?`<a href="#${pv.id}">← Previous</a>`:"<span></span>"}${nx?`<a href="#${nx.id}">Next →</a>`:"<span></span>"}</div>
- ${nx?"":'<p class="soon">You have reached the end of what is published so far. Section 7 is in preparation and will appear here, at this same link.</p>'}</section>`;
+ ${nx?"":'<p class="soon">That is the whole handout: 7 sections. Video lessons are added as they are released, at <a href="https://www.youtube.com/@AIReplacesPPT">our YouTube channel</a>.</p>'}</section>`;
  sel=-1;window.scrollTo(0,0)}
 function pick(i){const s=L[P[cur].li].subs[P[cur].si];const st=$("stage");
  if(i===sel||i<0){sel=-1;st.classList.remove("open");$("side").innerHTML="";$("hint").style.display="";mark();return}

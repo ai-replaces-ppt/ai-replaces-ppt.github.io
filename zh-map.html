@@ -1928,9 +1928,9 @@ const CH=[
  {k:7,f:3,zh:'官網與自動行銷',en:'Homepage & auto marketing',subs:['官網：把簡報和產品放在一起','YouTube 短影片','X 貼文與互動回覆','排程與數據']}];
 const DAYS=[];CH.forEach(c=>c.subs.forEach((s,i)=>DAYS.push({ch:c.k,sec:c.k+'.'+(i+1),t:s})));
 /* 每一節對應的 YouTube Shorts 與官網文章 */
-const VID={'JMXp76THM20':'PPT 做 5 小時？提示詞加一個字，AI 直接做成網頁','uOAfTZ4MHcQ':'PPT 模板免費下載哪裡找？4 個來源一次看'}; /* 只放中文頻道的影片 */
+const VID={'JMXp76THM20':'PPT 做 5 小時？提示詞加一個字，AI 直接做成網頁','uOAfTZ4MHcQ':'PPT 模板免費下載哪裡找？4 個來源一次看','ojU0ZJrCVVk':'簡報代做一頁多少錢？2026 行情一次看'}; /* 只放中文頻道的影片 */
 const ART={'ppt-template-free-download.html':['PPT 模板免費下載哪裡找？',''],'ppt-design-price-per-page.html':['簡報代做一頁多少錢？','']}; /* 中文官網文章：寫好一篇加一篇（英文文章只放英文官網） */
-const MEDIA={4:{v:['JMXp76THM20','uOAfTZ4MHcQ'],a:['ppt-template-free-download.html']},5:{a:['ppt-design-price-per-page.html']}};
+const MEDIA={4:{v:['JMXp76THM20','uOAfTZ4MHcQ'],a:['ppt-template-free-download.html']},5:{v:['ojU0ZJrCVVk'],a:['ppt-design-price-per-page.html']}};
 const FAQ=[["PPT 模板免費下載哪裡找？", "先看 PowerPoint 內建的範本（檔案 > 新增），不用註冊、字型也不會跑掉。想要更多選擇，可以到 Canva、SlidesCarnival、Slidesgo 這三個網站找。下載前先看兩件事：授權有沒有要求保留出處，以及免費帳號一個月能下載幾個。", "ppt-template-free-download.html"],["簡報代做一頁多少錢？", "照 PRO360 公開的 2026 價格頁，代做 PPT 每頁約 200 元、600 元、1,000 元三個級距（2026-12-14 查閱）。差別在要不要幫你整理內容、找資料、做專屬模板：只做美化排版每頁約 100–150 元，從零做模板每頁 200–1,000 元。一份 20 頁的簡報，依需求大約 4,000 到 20,000 元。", "ppt-design-price-per-page.html"]]; /* 常見問答：每寫一篇文章加一題，文字要和 head 裡的 FAQPage 結構化資料一致 */
 const EXTRA=[];
 const artLink=f=>ART[f][1]==='待上傳'?`<span class="text-slate-300">${ART[f][0]}</span>`:`<a class="text-lime underline" href="${SITE+f}" target="_blank" rel="noopener">${ART[f][0]}</a>`;
