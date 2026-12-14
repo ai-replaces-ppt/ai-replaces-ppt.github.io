@@ -2401,7 +2401,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='seatForm')return;
  if(!reEmail.test(v)){m.className='text-xs mt-1 text-rose-300';m.textContent='請輸入正確的 Email';return}
  m.className='text-xs mt-1 text-slate-300';m.textContent='送出中…';
  try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:'email',email:v,src:'zh',hp:document.getElementById('seatHp').value})})).json();
-  if(r.ok){m.className='text-xs mt-1 text-lime';m.innerHTML=r.full?'99 個免費名額已經領完，你已列入技能包名單。':'領取成功！<a class="underline" href="handout.html">打開講義（英文）→</a>';seatsFrom(r)}else{m.className='text-xs mt-1 text-rose-300';m.textContent=r.error||'送出失敗，請再試一次'}}
+  if(r.ok){m.className='text-xs mt-1 text-lime';m.innerHTML=r.full?'99 個免費名額已經領完，你已列入技能包名單。':'領取成功！<button data-day="0" class="underline">從第 1 課開始 →</button>';seatsFrom(r)}else{m.className='text-xs mt-1 text-rose-300';m.textContent=r.error||'送出失敗，請再試一次'}}
  catch(_){m.className='text-xs mt-1 text-rose-300';m.textContent='連不到伺服器，請再試一次'}});
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.closest('[data-line]')){track('click','zh-line');return}
