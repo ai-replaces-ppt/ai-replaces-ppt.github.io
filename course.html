@@ -31,7 +31,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:10;padding:12px clamp(12px,3vw,32
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand .home{color:inherit;text-decoration:none}.brand b{font:900 18px Inter;letter-spacing:-.02em}.brand b span{color:var(--lime)}
 .brand .cta{padding:8px 16px;border-radius:99px;background:var(--lime);color:#0b0d06;font-weight:800;font-size:14px}
-.syl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.syl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
 .syl::before{content:"";position:absolute;left:4%;right:4%;top:19px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--lime),var(--cy));opacity:.35}
 .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 2px;color:var(--mut);font-size:12.5px;font-weight:600;text-align:center;line-height:1.25}
 .st i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#12141c;border:2px solid var(--line);font:22px Anton;font-style:normal;color:var(--mut);transition:.35s}
@@ -124,8 +124,8 @@ footer{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-betwee
 /* S5 join */
 form{display:grid;gap:12px;margin-top:20px;max-width:520px}
 label{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.04em}
-input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#10121a;color:var(--ink);font:inherit}
-input:focus,textarea:focus{border-color:var(--lime);outline:none}
+input,textarea,select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#10121a;color:var(--ink);font:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--lime);outline:none}
 textarea{min-height:92px;resize:vertical}
 .hp{position:absolute;left:-9999px}
 .msg{min-height:22px;font-weight:700}
@@ -144,6 +144,7 @@ textarea{min-height:92px;resize:vertical}
     <button class="st" data-go="3"><i>3</i><span>What you'll learn</span></button>
     <button class="st" data-go="4"><i>4</i><span>This page is the proof</span></button>
     <button class="st" data-go="5"><i>5</i><span>Join</span></button>
+    <button class="st" data-go="6"><i>6</i><span>Hire us</span></button>
     <div id="slide"></div>
   </nav>
 </header>
@@ -245,9 +246,35 @@ textarea{min-height:92px;resize:vertical}
     </div>
   </div>
 </section>
+<section id="p6" data-n="6">
+  <div class="two">
+    <div class="panel">
+      <div class="eye">Step 6 · Hire us</div>
+      <h3 style="margin-top:6px">Request a quote / support / lessons</h3>
+      <p class="small" style="margin-top:6px">Three services: <b>slide design</b> at about 30% of the usual freelance rate (freelancers charge about $15–100 a slide; ours is usually about $5–30, often around $12), <b>real-person message support</b> after you buy, and <b>live online lessons</b> (price on request).</p>
+      <p class="small hl" style="margin-top:6px;font-weight:800">A real person replies. No charge before a quote.</p>
+      <p class="small" style="margin-top:4px;opacity:.85">We use your email only to reply to this request. <a href="terms.html">Terms &amp; privacy</a> · <a href="presentation-design-cost-per-slide.html">What slide design costs elsewhere</a></p>
+    </div>
+    <div class="panel">
+      <form id="fQuote" novalidate style="margin-top:0">
+        <label for="qm">Your email</label>
+        <input id="qm" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="120">
+        <label for="qs">Which service?</label>
+        <select id="qs"><option value="design">Slide design</option><option value="support">Message support after purchase</option><option value="lessons">Live online lessons</option></select>
+        <label for="qp">How many slides, or what topic?</label>
+        <input id="qp" maxlength="200" placeholder="e.g. 20 slides, quarterly sales review">
+        <label for="qd">When do you need it?</label>
+        <input id="qd" maxlength="80" placeholder="e.g. by 15 January">
+        <input class="hp" id="hp3" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="big-btn" type="submit" data-track="quote-submit" style="margin-top:4px;background:var(--cy)">Send my request →</button>
+        <div class="msg" id="m3" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><span>Guides: <a href="turn-powerpoint-into-web-page-with-ai.html">PPT to web page</a> · <a href="share-powerpoint-as-link.html">Share as a link</a> · <a href="link-to-specific-slide.html">Link to one slide</a> · <a href="make-powerpoint-readable-on-phone.html">Readable on a phone</a> · <a href="where-to-find-free-powerpoint-templates.html">Free templates</a> · <a href="https://www.youtube.com/@AIReplacesPPT" target="_blank" rel="noopener">YouTube</a></span><span class="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></footer>
+<footer><span>Guides: <a href="turn-powerpoint-into-web-page-with-ai.html">PPT to web page</a> · <a href="share-powerpoint-as-link.html">Share as a link</a> · <a href="link-to-specific-slide.html">Link to one slide</a> · <a href="make-powerpoint-readable-on-phone.html">Readable on a phone</a> · <a href="where-to-find-free-powerpoint-templates.html">Free templates</a> · <a href="presentation-design-cost-per-slide.html">Design cost per slide</a> · <a href="https://www.youtube.com/@AIReplacesPPT" target="_blank" rel="noopener">YouTube</a></span><span class="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></footer>
 
 <script>
 const API="https://script.google.com/macros/s/AKfycbyKA7urw59GY33s1OH4E657v3iYyQQYHKfA-7UdL6Ev8YyTStZFV_JnL_qtG8q1ZM6P/exec";
@@ -264,7 +291,7 @@ async function post(obj){const r=await fetch(API,{method:"POST",headers:{"Conten
 
 /* navigation */
 const secs=[...document.querySelectorAll("section")],sts=[...document.querySelectorAll(".st")],slide=document.getElementById("slide");
-function go(n,push=true){n=Math.max(1,Math.min(5,n));if(n===cur)return;cur=n;
+function go(n,push=true){n=Math.max(1,Math.min(secs.length,n));if(n===cur)return;cur=n;
   secs.forEach(s=>s.classList.toggle("on",+s.dataset.n===n));
   sts.forEach((s,i)=>{s.classList.toggle("on",i+1===n);s.classList.toggle("done",i+1<n);});
   const b=sts[n-1];slide.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";
@@ -304,6 +331,13 @@ document.getElementById("fQ").onsubmit=async e=>{e.preventDefault();const m=docu
   m.className="msg";m.textContent="Sending…";
   try{const r=await post({t:"question",text:t,email:em,hp:document.getElementById("hp2").value});
     if(r.ok){m.className="msg ok";m.textContent="Got it — thank you!";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong.";}}
+  catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
+document.getElementById("fQuote").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("m3"),v=document.getElementById("qm").value.trim(),sv=document.getElementById("qs").value,pg=document.getElementById("qp").value.trim(),dl=document.getElementById("qd").value.trim(),hp=document.getElementById("hp3").value;
+  if(!re.test(v)){m.className="msg err";m.textContent="Please enter a valid email.";return;}
+  if(!ok){m.className="msg err";m.textContent="Not connected yet.";return;}
+  m.className="msg";m.textContent="Sending…";
+  try{const r=await post({t:"question",text:"[en-quote] service: "+sv+" | slides/topic: "+(pg||"-")+" | deadline: "+(dl||"-"),email:v,hp});
+    if(r.ok){post({t:"email",email:v,src:"en-quote",service:sv,slides:pg,deadline:dl,hp}).catch(()=>{});m.className="msg ok";m.textContent="Got it. A real person will reply by email. No charge before a quote.";e.target.reset();}else{m.className="msg err";m.textContent=r.error||"Something went wrong, please try again.";}}
   catch(_){m.className="msg err";m.textContent="Couldn't reach the server, please try again.";}};
 </script>
 </body>
