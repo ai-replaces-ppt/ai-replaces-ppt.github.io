@@ -3,18 +3,16 @@
 
 ## Pages
 - [Home](https://ai-replaces-ppt.github.io/): one-screen overview and the three starting points
-- [Course](https://ai-replaces-ppt.github.io/course.html): what the course covers, free sign-up and questions
+- [Course map](https://ai-replaces-ppt.github.io/course.html): all 23 lessons on a five-zone learning map, free seats and quote requests
 
 ## What the course covers
-- From attachment to link: why a web page gets opened, clicked and forwarded more than a .pptx attachment
-- Structure: a fixed outline on top, content as flowcharts, tap a step to see details
-- One screen, no scrolling: tabs, one-question steps, page flips and side panels
-- Visuals that don't look AI-generated: colours and type taken from the topic itself
-- Making it stick: meaning, emotion and absurd images, with flip cards and animation
-- Publishing for free: a real URL and sign-ups saved to a free spreadsheet
+A free course in 7 chapters and 23 daily lessons, using only the free tiers of ChatGPT, Gemini and Claude for chapters 1–6. It has three payoffs:
+- Payoff 1, HTML replaces PPT (chapters 1–4): free AI tools and staying safe, research with sources, the same outline as a PPT and as a web page, numbered two-level structure, two kinds of pages, interactions, saving rules as a Skill, and an offline one-file version
+- Payoff 2, publish and share (chapters 5–6): GitHub Pages, sharing a link to one slide and a QR code, and building a small web product such as a calculator, then collecting feedback
+- Payoff 3, website and automated marketing (chapter 7): a five-zone website, YouTube Shorts, X posts and replies, scheduling and weekly data review
 
 ## Status
-The first 99 learners get the English course handout and the video lessons for free. Sign up at https://ai-replaces-ppt.github.io/course.html#5. Slide design, message support and live lessons can be requested at https://ai-replaces-ppt.github.io/course.html#6 (a real person replies; no charge before a quote). The handout is complete (7 sections); video lessons are added as they are released. A paid skill pack (USD 9.99) is in preparation.
+The course map with all 23 lessons is at https://ai-replaces-ppt.github.io/course.html. The first 99 learners get the course handout and video lessons for free (https://ai-replaces-ppt.github.io/course.html#5). Done-for-you decks, message support and online coaching can be requested at https://ai-replaces-ppt.github.io/course.html#6 (a real person replies; no charge before a quote). An English eBook (USD 9.99) with the five-zone site template and skill pack is coming soon.
 
 ## Who is behind it
 A small Taiwan team with 10+ years of factory process improvement across Asia.
