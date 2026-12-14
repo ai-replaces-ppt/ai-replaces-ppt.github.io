@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Replaces PPT — Stop sending decks. Send a link.</title>
-<meta name="description" content="Turn PowerPoint decks into web pages with AI. Free guides and 99 free course seats. One link, readable on any phone.">
+<meta name="description" content="Turn PowerPoint decks into web pages with AI. Free guides and 23 free lessons. One link, readable on any phone.">
 <link rel="canonical" href="https://ai-replaces-ppt.github.io/">
 <meta property="og:title" content="AI Replaces PPT">
 <meta property="og:description" content="Stop sending decks. Send a link.">
@@ -50,7 +50,7 @@
     <div class="text-left font-extrabold leading-tight text-[clamp(15px,1.6vw,19px)]">free lessons<br><span class="text-white/60 font-bold text-[.85em]">one a day · free AI tools only</span></div>
     <a href="course.html" data-track="home-cta" class="rounded-2xl bg-lime text-ink font-black px-8 py-4 text-[clamp(17px,1.8vw,21px)] animate-pulse2 hover:-rotate-2 hover:scale-105 transition">Start lesson 1 →</a>
   </div>
-  <p class="text-sm font-bold text-white/80"><a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener" data-track="home-ebook" class="inline-block rounded-full bg-hot text-ink font-black px-4 py-1.5 mr-2 hover:scale-105 transition">📘 eBook US$9.99 →</a>with the five-zone template + skill pack · <a href="course.html#5" data-track="home-cta-seat" class="underline text-cy"><span id="left">99</span> <span id="leftTxt">free seats for the handout</span></a></p>
+  <p class="text-sm font-bold text-white/80"><a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener" data-track="home-ebook" class="inline-block rounded-full bg-hot text-ink font-black px-4 py-1.5 mr-2 hover:scale-105 transition">📘 eBook US$9.99 →</a>with both web page templates + the concept-to-launch skill</p>
 
   <nav aria-label="Pick what you need">
     <p class="text-xs font-bold tracking-[.2em] uppercase text-white/50 mb-2">Which one is you?</p>
@@ -77,8 +77,6 @@ addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")
 document.addEventListener("click",e=>{const t=e.target.closest("[data-track]");if(t)track("click",t.dataset.track);
   const v=e.target.closest("[data-vote]");if(v){track("vote",v.dataset.vote);flush();}});
 track("view","home");setTimeout(flush,1500);
-/* live seat count, shown only when the backend reports one */
-if(ok)fetch(API+"?t=seats").then(r=>r.json()).then(r=>{if(r&&typeof r.left==="number"){document.getElementById("left").textContent=r.left;document.getElementById("leftTxt").innerHTML=r.left>0?"free seats left for the handout":"free seats left — all taken";}}).catch(()=>{});
 /* sparks burst when LINK slams in */
 (()=>{const box=document.getElementById("sparks"),c=["#c6ff3d","#36e2ff","#ff3d8b","#8b5cff","#fff"];
  for(let i=0;i<28;i++){const s=document.createElement("span"),a=Math.random()*Math.PI*2,d=120+Math.random()*260;
