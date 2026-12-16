@@ -25,6 +25,7 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 - [Where to find free PowerPoint templates](https://ai-replaces-ppt.github.io/where-to-find-free-powerpoint-templates.html): 5 steps, four free sources compared by licence and limits, and a prompt to copy
 - [How much does presentation design cost per slide?](https://ai-replaces-ppt.github.io/presentation-design-cost-per-slide.html): 2026 prices by provider type, 5 steps to a fair quote, and a brief to copy
 - [How to write a prompt for AI slides](https://ai-replaces-ppt.github.io/how-to-write-a-prompt-for-ai-slides.html): 5 steps, a prompt to copy, and vague lines next to clear ones
+- [How to use the Morph transition in PowerPoint](https://ai-replaces-ppt.github.io/how-to-use-morph-transition-in-powerpoint.html): 5 steps, which versions have Morph, and why it can be missing or only fade
 
 ## Policies
 - [Terms, privacy and refunds](https://ai-replaces-ppt.github.io/terms.html)
