@@ -26,6 +26,7 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 - [How much does presentation design cost per slide?](https://ai-replaces-ppt.github.io/presentation-design-cost-per-slide.html): 2026 prices by provider type, 5 steps to a fair quote, and a brief to copy
 - [How to write a prompt for AI slides](https://ai-replaces-ppt.github.io/how-to-write-a-prompt-for-ai-slides.html): 5 steps, a prompt to copy, and vague lines next to clear ones
 - [How to use the Morph transition in PowerPoint](https://ai-replaces-ppt.github.io/how-to-use-morph-transition-in-powerpoint.html): 5 steps, which versions have Morph, and why it can be missing or only fade
+- [What to prepare before hiring a presentation designer](https://ai-replaces-ppt.github.io/what-to-prepare-before-hiring-a-presentation-designer.html): 6 things to have ready, a brief to copy, and what missing pieces cost
 
 ## Policies
 - [Terms, privacy and refunds](https://ai-replaces-ppt.github.io/terms.html)
