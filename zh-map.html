@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI 做簡報免費課・23 課學習地圖｜每天 1% 的 AI 複利</title>
 <meta name="description" content="給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。">
 <link rel="canonical" href="https://ai-replaces-ppt.github.io/zh-map.html">
@@ -1864,6 +1864,88 @@ body{background:#07080c radial-gradient(60% 50% at 85% 0%,rgba(198,255,61,.10),t
 @keyframes pop{0%{transform:translateY(6px) scale(.8);opacity:0}100%{transform:none;opacity:1}}.pop{animation:pop .4s both}
 @keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}.grow-x{transform-origin:left;animation:gx .7s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 手機模式：直式、橫式都是一個畫面，不上下捲動 ===== */
+#tabs{display:none}
+@media (max-width:767px),(max-height:560px){
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;height:100dvh;min-height:0}
+#app{display:flex;flex-direction:column;gap:6px;max-width:none;height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+#app>div:first-child{order:0;flex:none;gap:6px!important}
+#app>div:first-child>a{min-height:36px;display:flex;align-items:center;padding:0 6px!important}
+#goal{display:none;flex:none!important}
+#map,#diary,#stage,#news{display:none;order:1;flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
+body[data-tab=lesson] #stage,body[data-tab=map] #map,body[data-tab=diary] #diary,body[data-tab=more] #news{display:flex;flex-direction:column}
+body[data-tab=map] #goal{display:flex}
+#tabs{order:9;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 -8px;padding:4px 8px max(4px,env(safe-area-inset-bottom));background:#0d1117;border-top:1px solid rgba(255,255,255,.14)}
+#tabs button{min-height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:900;color:#aab4c4}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-selected=true]{background:#c6ff3d;color:#07080c}
+#stage{padding:4px 12px 8px;border-radius:20px}
+#stage>div:first-child>span:first-child,#stage .fxchip{display:none}
+#lb{overflow:hidden;padding:4px 2px 8px;min-height:0}
+#lb h2{font-size:24px}
+#lb p.font-en.text-slate-400{display:none}
+#lb .mt-3{margin-top:10px}
+#lb .py-6{padding-block:18px}
+#prev,#next,.pg button{min-height:44px}
+#map{padding:8px}
+#map>div:first-child>span:first-child{display:none}
+#map>div:first-child>span:last-child{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#map>div:first-child>span:last-child>*{min-height:40px;display:flex;align-items:center;justify-content:center}
+#map>.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0;margin-top:8px;gap:8px}
+#map>.grid>button{font-size:14px;min-height:0}
+#diary{padding:12px;justify-content:space-evenly}
+#diary>*{flex:none}
+#news>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
+#news .g6{flex:1;min-height:0;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
+#news>div:first-child:nth-last-child(2)~div{display:none}
+#news .panel{position:static;inset:auto;margin:0;flex:1;min-height:0;max-height:none}
+.panel{display:flex;flex-direction:column;overflow:hidden!important;padding:10px 12px!important}
+.panel>.pbody{flex:1 1 0;min-height:0;overflow:hidden;padding:2px 2px 8px}
+.panel>:first-child{flex:none}
+.panel>:first-child button{min-height:44px;padding-inline:14px;flex:none}
+#plansBox .panel{height:calc(100dvh - 24px);max-height:none}
+#plansBox h2{font-size:19px}
+.pg{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.pg button{border-radius:999px;padding:0 18px;font-weight:900;background:#c6ff3d;color:#07080c}
+.pg button:disabled{opacity:.25}
+.pgoff{display:none!important}
+#stage .tgt-spot{box-shadow:0 0 0 3px rgba(198,255,61,.55),0 0 28px rgba(198,255,61,.35)!important}
+#lb.mid{display:flex;flex-direction:column;justify-content:center}
+#lb.mid>*{flex:none}
+#stage>div:first-child>div{min-width:0}
+#stage>div:first-child [data-st]{width:auto!important;min-width:44px;flex:none}
+#stage [data-st] span{display:none!important}
+#news .panel{z-index:auto}
+#lb table,.pbody table{font-size:12px}
+}
+/* 橫式：分頁列移到左邊，上課左邊題目、右邊動手 */
+@media (max-height:560px) and (orientation:landscape){
+#app{flex-direction:row;padding-bottom:max(6px,env(safe-area-inset-bottom));padding-top:6px;padding-left:max(6px,env(safe-area-inset-left))}
+#app>div:first-child{position:relative;order:1}
+#app>div:first-child>a{display:none}
+body:not([data-tab=map]) #app>div:first-child{display:none!important}
+body[data-tab=map] #app>div:first-child{width:30%}
+#goal{flex:1!important;flex-direction:column;justify-content:center;text-align:center;padding:8px}
+#map,#diary,#stage,#news{order:2}
+#tabs{order:0;width:56px;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);margin:0;padding:0;border:0;background:none}
+#tabs button{min-height:0}
+#tabs svg{width:20px;height:20px}
+#map>.grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;gap:6px}
+#map>.grid>button{font-size:12px}
+#lb.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding-block:2px}
+#lb.two>div{min-height:0;min-width:0;overflow:hidden;padding:2px 3px 8px}
+#lb h2{font-size:21px}
+#stage{padding:2px 12px 4px}
+#prev,#next{min-height:40px;padding-block:0}
+#diary{display:none}
+body[data-tab=diary] #diary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:16px;align-content:center}
+#diary>*{grid-column:1}
+#diary>.grid-cols-7{grid-column:2;grid-row:1/9;grid-template-columns:repeat(8,minmax(0,1fr));align-self:center}
+#diary>p.font-en{display:none}
+#news .g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body class="font-zh text-slate-100 text-sm min-h-screen md:h-screen md:overflow-hidden">
@@ -1873,6 +1955,7 @@ body{background:#07080c radial-gradient(60% 50% at 85% 0%,rgba(198,255,61,.10),t
  <aside id="diary" class="order-3 md:order-none rounded-3xl bg-black/30 ring-1 ring-white/10 p-3 md:overflow-auto"></aside>
  <section id="stage" class="order-1 md:order-none relative min-h-[62vh] md:min-h-0 rounded-3xl ring-1 ring-lime/30 bg-[#0a0d14] flex flex-col px-4 py-3 overflow-hidden"></section>
  <section id="news" class="order-4 md:order-none md:col-span-2 relative"></section>
+ <nav id="tabs" aria-label="分頁"><button data-tab="lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>上課</button><button data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>地圖</button><button data-tab="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>日記</button><button data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>更多</button></nav>
 </div>
 <script>
 {
@@ -2393,7 +2476,7 @@ function applyFx(){calmPops();const S=$('stage'),lb=document.getElementById('lb'
  if(F[0]==='spot'&&T.length){let a=T[0];if(T.length>1){while(a&&a!==lb&&!T.every(x=>a.contains(x)))a=a.parentElement}if(a&&a!==lb)a.classList.add('tgt-spot');else T.forEach(x=>x.classList.add('tgt-spot'))}
  else T.forEach(x=>x.classList.add('tgt'));
  const h=lb.querySelector('p');if(h&&!h.querySelector('.fxchip'))h.insertAdjacentHTML('beforeend',`<span class="fxchip">✨ 今日引導：${F[1]}</span>`)}
-function render(){$('goal').innerHTML=goal();$('map').innerHTML=map();$('diary').innerHTML=diary();$('stage').innerHTML=stage();$('news').innerHTML=news();let pv=document.getElementById('plansBox');if(!pv){pv=document.createElement('div');pv.id='plansBox';document.body.appendChild(pv)}pv.innerHTML=plans();if(plansOpen)gsiRender();applyFx()}
+function render(){$('goal').innerHTML=goal();$('map').innerHTML=map();$('diary').innerHTML=diary();$('stage').innerHTML=stage();$('news').innerHTML=news();let pv=document.getElementById('plansBox');if(!pv){pv=document.createElement('div');pv.id='plansBox';document.body.appendChild(pv)}pv.innerHTML=plans();if(plansOpen)gsiRender();applyFx();phoneFit()}
 document.addEventListener('submit',async e=>{if(e.target.id!=='seatForm')return;e.preventDefault();const m=document.getElementById('seatMsg'),v=document.getElementById('seatEmail').value.trim();
  if(!reEmail.test(v)){m.className='text-xs mt-1 text-rose-300';m.textContent='請輸入正確的 Email';return}
  m.className='text-xs mt-1 text-slate-300';m.textContent='送出中…';
@@ -2410,7 +2493,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-day]')){cur=+b.dataset.day;track('view','zh-d'+(cur+1));if(tier==='guest'&&READY.includes(cur)&&guestPick()===null)LS.set('arpguest',JSON.stringify({d:today(),i:cur}));ls=+st['ls'+cur]||0;render();return}
  if(b=t.closest('[data-ch]')){cur=DAYS.findIndex(d=>d.ch===+b.dataset.ch);ls=+st['ls'+cur]||0;render();return}
  if(b=t.closest('[data-st]')){ls=+b.dataset.st;st['ls'+cur]=ls;save();render();return}
- if(b=t.closest('[data-nw]')){newsOpen=newsOpen===b.dataset.nw?null:b.dataset.nw;$('news').innerHTML=news();return}
+ if(b=t.closest('[data-nw]')){newsOpen=newsOpen===b.dataset.nw?null:b.dataset.nw;$('news').innerHTML=news();phoneFit();return}
  if(b=t.closest('[data-g1]')){if(g('1')===undefined)g('1',+b.dataset.g1);render();return}
  if(b=t.closest('[data-x1]')){if(g('1')===undefined)g('1',+b.dataset.x1);render();return}
  if(b=t.closest('[data-x2]')){const f=g('2')||[],i=+b.dataset.x2;if(!f.includes(i))g('2',[...f,i]);render();return}
@@ -2443,6 +2526,56 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.id==='next'){const LV=LES[cur];if(LV&&ls<LV.length-1&&LV[ls].done()){ls++;st['ls'+cur]=ls;save();render()}return}
  if(t.closest('#goal')){cur=0;ls=+st['ls0']||0;render()}});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.g63i!==undefined){const v=Math.max(0,Math.round(+e.target.value||0));g('3m',{...(g('3m')||{}),[+e.target.dataset.g63i]:v});render();return}if(e.target.id==='lesDone'){st[dk()]=e.target.checked;save();render()}});
+
+/* ===== 手機模式：分頁＋放不下就左右翻頁（不上下捲動） ===== */
+const PH=matchMedia('(max-width:767px),(max-height:560px)'),LAND=matchMedia('(max-height:560px) and (orientation:landscape)');
+let tab=(location.hash.match(/^#t-(lesson|map|diary|more)$/)||[])[1]||'lesson';
+const PG={};let lesPages=null;
+function setTab(t){tab=t;document.body.dataset.tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-selected',b.dataset.tab===t)})}
+/* 把 box 的內容切成一頁一頁；key 相同時停在原本那一頁 */
+function paginate(box,key){
+ const H=box.clientHeight,over=()=>box.scrollHeight>H+3,wraps=[],leaves=[];
+ const solid=/^(BUTTON|LABEL|P|PRE|A|H2|TR|LI|svg|DETAILS|INPUT|FORM|UL)$/;
+ (function walk(el){for(const c of [...el.children]){if(c.offsetHeight>H*.6&&c.children.length>1&&!solid.test(c.tagName)&&!c.classList.contains('coach')&&getComputedStyle(c).position!=='relative'){wraps.push(c);walk(c)}
+  else if(c.offsetHeight>H*.6&&c.children.length===1&&!solid.test(c.tagName)){wraps.push(c);walk(c)}else if(c.offsetHeight)leaves.push(c)}})(box);
+ if(!over()){if(box.id==='lb'){box.classList.add('mid');if(over())box.classList.remove('mid')}return {n:1,p:0,go(){}}}
+ const show=on=>{leaves.forEach(l=>l.classList.toggle('pgoff',!on.has(l)));wraps.forEach(w=>w.classList.toggle('pgoff',!leaves.some(l=>on.has(l)&&w.contains(l))))};
+ const pages=[];let on=new Set();
+ for(const l of leaves){on.add(l);show(on);if(over()&&on.size>1){on.delete(l);pages.push(on);on=new Set([l]);show(on)}
+  if(over()&&on.size===1){for(let z=.95;z>=.6&&over();z-=.05)l.style.zoom=z}}
+ pages.push(on);
+ const o={n:pages.length,p:Math.min(PG[key]||0,pages.length-1),go(i){o.p=Math.max(0,Math.min(o.n-1,i));PG[key]=o.p;show(pages[o.p])}};o.go(o.p);return o}
+function bar(panel,o){if(o.n<2)return;const b=document.createElement('div');b.className='pg';
+ const draw=()=>{b.innerHTML=`<button data-pg="-1" ${o.p?'':'disabled'} aria-label="上一頁">←</button><b class="font-en">${o.p+1} / ${o.n}</b><button data-pg="1" ${o.p<o.n-1?'':'disabled'} aria-label="下一頁">→</button>`};draw();
+ b.addEventListener('click',e=>{const t=e.target.closest('[data-pg]');if(t){e.stopPropagation();o.go(o.p+ +t.dataset.pg);draw()}});panel.appendChild(b);panel._pg=d=>{o.go(o.p+d);draw()}}
+function panelFit(panel,key){if(!panel||panel.classList.contains('panel'))return;panel.classList.add('panel');const body=document.createElement('div');body.className='pbody';[...panel.children].slice(1).forEach(c=>body.appendChild(c));panel.appendChild(body);
+ if(body.scrollHeight<=body.clientHeight+3)return;
+ const sp=document.createElement('div');sp.className='pg';sp.style.height='48px';panel.appendChild(sp);const o=paginate(body,key);sp.remove();bar(panel,o)}
+function lesBtns(){if(!lesPages||lesPages.n<2)return;const n=$('next'),p=$('prev'),o=lesPages;if(!n)return;
+ if(!n.dataset.t){n.dataset.t=n.innerHTML;n.dataset.c=n.className;n.dataset.d=n.disabled?1:0;p.dataset.c=p.className}
+ const more=o.p<o.n-1;n.innerHTML=more?`還有 ${o.p+1}/${o.n} →`:n.dataset.t;n.disabled=more?false:n.dataset.d==='1';n.className=more?n.dataset.c.replace('bg-white/10 text-slate-500','bg-lime text-ink'):n.dataset.c;p.className=o.p?p.dataset.c.replace('invisible',''):p.dataset.c}
+function phoneFit(){setTab(tab);lesPages=null;if(!PH.matches)return;
+ const lb=$('lb');
+ if(tab==='lesson'){
+  if(lb){let box=lb;
+   if(LAND.matches){const k=[...lb.children],i=k.findIndex(c=>c.matches('.coach')||c.querySelector('.coach')||/bg-emerald-400\/15/.test(c.innerHTML.slice(0,200)));
+    if(i>0&&i<k.length-1){const a=document.createElement('div'),b=document.createElement('div');k.forEach((c,j)=>(j<=i?a:b).appendChild(c));lb.append(a,b);lb.classList.add('two');box=b;if(a.scrollHeight>a.clientHeight)for(let z=.95;z>=.6&&a.scrollHeight>a.clientHeight+3;z-=.05)[...a.children].forEach(c=>c.style.zoom=z)}}
+   lesPages=paginate(box,'L'+cur+'|'+ls);lesBtns()}
+  else{const s=$('stage');if(s.children.length&&s.scrollHeight>s.clientHeight+3||s.querySelector('.overflow-auto')){const w=document.createElement('div');w.style.cssText='flex:1;min-height:0';[...s.children].forEach(c=>w.appendChild(c));s.appendChild(w);panelFit(w,'K'+cur)}}}
+ if(tab==='more'&&newsOpen)panelFit($('news').firstElementChild,'N'+newsOpen);
+ if(plansOpen)panelFit(document.querySelector('#plansBox [data-plansbg]>div'),'P')}
+document.addEventListener('click',e=>{const t=e.target,b=t.closest&&t.closest('#tabs [data-tab]');
+ if(b){if(b.dataset.tab===tab&&tab==='more')newsOpen=null;tab=b.dataset.tab;try{history.replaceState(null,'','#t-'+tab)}catch(x){}render();e.stopPropagation();return}
+ if(PH.matches&&t.closest('[data-day],[data-ch],#goal'))tab='lesson';
+ if(PH.matches&&lesPages&&lesPages.n>1){if(t.closest('#next')&&lesPages.p<lesPages.n-1){e.stopPropagation();lesPages.go(lesPages.p+1);lesBtns()}
+  else if(t.closest('#prev')&&lesPages.p>0){e.stopPropagation();lesPages.go(lesPages.p-1);lesBtns()}}},true);
+/* 左右滑也能翻頁 */
+let tx=null,ty=0;addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||!PH.matches)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;const d=dx<0?1:-1,pn=e.target.closest&&e.target.closest('.panel');
+ if(pn&&pn._pg)pn._pg(d);else if(e.target.closest&&e.target.closest('#stage')&&lesPages&&lesPages.n>1){lesPages.go(lesPages.p+d);lesBtns()}},{passive:true});
+let rz,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&innerWidth===lw)return;if(innerWidth===lw&&innerHeight===lh)return;lw=innerWidth;lh=innerHeight;render()},150)});
+document.addEventListener('toggle',e=>{if(PH.matches&&e.target.tagName==='DETAILS'&&lesPages&&lesPages.n===1){const l=$('lb');if(l&&l.scrollHeight>l.clientHeight+3){lesPages=paginate(l,'L'+cur+'|'+ls);lesBtns()}}},true);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(PH.matches&&!plansOpen)render()});
 if(/^#(seat|5)$/.test(location.hash))plansOpen=true;
 render();track('view','zh-map');setTimeout(flush,1500);
 }
